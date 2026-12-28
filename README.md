@@ -10,6 +10,7 @@ A little universe of connected ideas. WonderBrain is an installable learning app
 - A redesigned home with featured discoveries, clear pathways, a focused library, and a brain/orbit/spark visual identity.
 - Original introductions, a thought experiment or activity, and further-reading sources for every discovery.
 - A saved collection and exploration progress kept in the current browser.
+- A **Copy link** button on every discovery, and an **Explore this discovery** link after each quiz answer.
 - Four untimed games: **Curiosity quiz**, **Connection match**, **Time traveler**, and **Element lab**.
 - Keyboard controls, light/dark/device appearance, three text sizes, higher contrast, roomier reading, and reduced motion controls.
 - App installation support with WonderBrain icons, a separate app window, and offline access after a complete first online visit.
