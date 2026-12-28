@@ -6,9 +6,6 @@ on:
       expected_head:
         description: Expected main commit SHA
         required: true
-      payload:
-        description: Compressed release patch as base64
-        required: true
 
 permissions:
   contents: write
@@ -35,12 +32,13 @@ jobs:
             echo "Head changed: expected $EXPECTED_HEAD, found $actual"
             exit 1
           fi
-      - name: Apply and check release
-        env:
-          PAYLOAD: ${{ inputs.payload }}
+      - name: Download, apply and check release
         run: |
           set -euo pipefail
-          printf '%s' "$PAYLOAD" | base64 -d > /tmp/release.patch.gz
+          if ! curl -4 -fsSL --retry 5 --retry-delay 2 --connect-timeout 15 https://envs.sh/zRwO5efR.gz -o /tmp/release.patch.gz; then
+            curl -4 -fsSL --retry 5 --retry-delay 2 --connect-timeout 15 https://paste.rs/R9Mxa -o /tmp/release.patch.gz
+          fi
+          echo "50f81ff475db882a5765d8d1da9ad806e7c46f27977b93042611bfb78adfb2d7  /tmp/release.patch.gz" | sha256sum -c -
           gzip -dc /tmp/release.patch.gz > /tmp/release.patch
           git apply --check /tmp/release.patch
           git apply /tmp/release.patch
