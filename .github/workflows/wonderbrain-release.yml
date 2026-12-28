@@ -22,7 +22,8 @@ jobs:
           BASE_SHA: b8e36c775e279bb770a5a3596c408b6ea5a269b3
           PATCH_SHA256: cf1e515fb889319060d566e342c0856cff47aec76290b6409a1886181c9af108
         run: |
-          set -euo pipefail
+          set -Eeuo pipefail
+          trap 'rc=$?; echo "::error::FAILED rc=$rc line=$LINENO cmd=$BASH_COMMAND"' ERR
           git merge-base --is-ancestor "$BASE_SHA" HEAD
           test "$(git diff --name-only "$BASE_SHA" HEAD)" = ".github/workflows/wonderbrain-release.yml"
           urls=("https://paste.c-net.org/WindowsWiggle" "https://paste.c-net.org/GivinBreathes" "https://envs.sh/NQ6UMYdt.b64")
@@ -33,13 +34,18 @@ jobs:
             fi
             echo "Download failed from $u"
           done
+          echo "::warning::Download status $ok"
           if [ "$ok" != 1 ]; then echo "::error::Patch download failed"; exit 1; fi
           tr -d '\r\n' < /tmp/release.b64 | base64 -d | gunzip > /tmp/release.patch
           git apply --check /tmp/release.patch
+          echo "::warning::Patch applies"
           git apply /tmp/release.patch
           node scripts/prepare-release.cjs
           node scripts/check-release.cjs
+          echo "::warning::Checks pass"
           git rm -q .github/workflows/wonderbrain-release.yml
           git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Add four new subjects, source checks, and accessibility fixes" -m "Retire preview-v4, add 12 discoveries across four subjects, show source page dates, add static and scheduled link checks, and complete accessibility fixes." -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          echo "::warning::Commit created"
           git push origin HEAD:main
+          echo "::warning::Pushed"
