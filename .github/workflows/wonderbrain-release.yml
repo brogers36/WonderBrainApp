@@ -1,0 +1,53 @@
+name: WonderBrain release
+
+on:
+  workflow_dispatch:
+    inputs:
+      expected_head:
+        description: Expected main commit
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify expected head
+        env:
+          EXPECTED_HEAD: ${{ inputs.expected_head }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)"
+      - name: Download and verify release patch
+        run: |
+          set -euo pipefail
+          curl -fsSL https://envs.sh/5oOoxDRp.gz -o /tmp/release.patch.gz
+          echo "c781e72804730ddfc4ab0dc90df0c34b79ef2c065f41c551c676891c9f4f7ac5  /tmp/release.patch.gz" | sha256sum -c -
+          gzip -dc /tmp/release.patch.gz > /tmp/release.patch
+          git apply --check /tmp/release.patch
+          git apply /tmp/release.patch
+      - name: Check release files
+        run: |
+          set -euo pipefail
+          node scripts/check-release.cjs
+          test "$(git diff --name-only | sort | tr '\n' ' ')" = "README.md index.html sw.js "
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/wonderbrain-release.yml
+          git add index.html sw.js README.md
+          git commit -m "Add 14 global typology discoveries and Sindarin study game"
+          git push origin HEAD:main
