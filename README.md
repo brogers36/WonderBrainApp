@@ -4,12 +4,14 @@ A little universe of connected ideas. WonderBrain is an installable learning app
 
 ## Explore
 
-- **65 discoveries across 18 subjects**: science, Earth science, astronomy, astrophysics, quantum physics, math, chemistry, linguistics, history, archaeology, biology, cell biology, immune biology, ecology, sharks, Tolkien lore, D&D lore, and mythology.
-- **1,170 rabbit-hole connections** (18 per discovery), a guided **12-stop rabbit hole** from every topic, plus full-text search, four discovery areas, and subject filters.
+- **80 discoveries across 19 subjects**: science, Earth science, astronomy, astrophysics, quantum physics, math, chemistry, linguistics, linguistic typology, history, archaeology, biology, cell biology, immune biology, ecology, sharks, Tolkien lore, D&D lore, and mythology.
+- **1,440 rabbit-hole connections** (18 per discovery), a guided **12-stop rabbit hole** from every topic, plus full-text search, four discovery areas, and subject filters.
+- A **Linguistic typology** subject on how languages organize morphology, phonology, phonetics, syntax and morphosyntax, semantics, and prosody, with nine Mapudungun discoveries drawn from research on its verb, associated motion, intonational plateaus, and contact with Spanish.
 - A dedicated **Shark Lab** with 14 source-linked deep dives and six quick facts, grouped into senses and survival, extraordinary species, and life and conservation.
 - A bright, lively home with sunlit colors, sticker-style cards, rainbow card art, featured discoveries, clear pathways, and a brain/orbit/spark visual identity.
 - Original introductions, a thought experiment or activity, and further-reading sources for every discovery.
 - A saved collection and exploration progress kept in the current browser, plus a **Continue** card that remembers your last discovery and a **Next unseen** button that moves to the next unread topic.
+- **Export my progress** and **Import backup** buttons in Settings that save saved topics, explored topics, and display settings to a backup file and restore them later.
 - A **Copy link** button on every discovery, and an **Explore this discovery** link after each quiz answer.
 - Source links that show the website and the page date when the source provides one. A weekly check looks for broken links.
 - Four untimed games: **Curiosity quiz**, **Connection match**, **Time traveler**, and **Element lab**.
@@ -59,6 +61,8 @@ The URL becomes available after Pages has been enabled and deployed successfully
 ## Your data
 
 WonderBrain sends no analytics and uses no external scripts. Bookmarks, explored discoveries, and display settings are stored under `wonderbrain-v3.1` in browser local storage. They do not sync across devices. Clearing site data removes them. If storage is blocked, the app still works for the current visit and reports that progress may not persist. The offline cache contains only this app's HTML, manifest, and icons; external reading sources are not cached. Following a source link visits the external source's website.
+
+To move or protect progress, open Settings and choose **Export my progress**. WonderBrain downloads a backup file named `wonderbrain-backup-YYYY-MM-DD.json` with your saved topics, explored topics, last discovery, and display settings. Choose **Import backup** to restore a backup file on this device or another one. WonderBrain checks the file first: a damaged or unrelated file changes nothing. A valid backup replaces the saved topics, explored topics, and display settings on that device, so export your current progress first if you want to keep it. Older save files without the newest fields are still accepted. Backup files stay on your device; nothing is uploaded.
 
 ## About this release
 
