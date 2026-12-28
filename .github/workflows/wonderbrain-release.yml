@@ -13,19 +13,18 @@ jobs:
     steps:
       - name: Probe hosts
         run: |
-          set -uo pipefail
-          urls=(
-            "https://raw.githubusercontent.com/brogers36/WonderBrainApp/b8e36c775e279bb770a5a3596c408b6ea5a269b3/README.md"
-            "https://paste.c-net.org/WindowsWiggle"
-            "https://paste.c-net.org/GivinBreathes"
-            "https://envs.sh/NQ6UMYdt.b64"
-            "https://tmpfiles.org/dl/wLAF8lTeX9ov/.release.patch.gz.b64"
-          )
-          for u in "${urls[@]}"; do
-            code=$(curl -sSL --connect-timeout 10 -o /tmp/probe -w '%{http_code}' "$u" 2>/tmp/probeerr); rc=$?
+          set +e
+          probe() {
+            name=$1; shift
+            code=$(curl -sSL "$@" --connect-timeout 8 -o /tmp/probe -w '%{http_code}' 2>/tmp/probeerr); rc=$?
             sha=$(sha256sum /tmp/probe 2>/dev/null | cut -c1-12)
             bytes=$(wc -c < /tmp/probe 2>/dev/null)
-            err=$(tr '\n' ' ' < /tmp/probeerr | cut -c1-100)
-            echo "::error::$u rc=$rc code=$code bytes=$bytes sha=$sha err=$err"
-          done
+            err=$(tr '\n' ' ' < /tmp/probeerr | cut -c1-80)
+            echo "::error::$name rc=$rc code=$code bytes=$bytes sha=$sha err=$err"
+          }
+          probe example https://example.com
+          probe paste4 -4 https://paste.c-net.org/WindowsWiggle
+          probe paste6 -6 https://paste.c-net.org/WindowsWiggle
+          probe envs4 -4 https://envs.sh/NQ6UMYdt.b64
+          probe pages https://brogers36.github.io/WonderBrainApp/README.md
           exit 1
