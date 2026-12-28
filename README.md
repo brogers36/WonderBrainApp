@@ -4,9 +4,9 @@ A little universe of connected ideas. WonderBrain is an installable learning app
 
 ## Explore
 
-- **80 discoveries across 19 subjects**: science, Earth science, astronomy, astrophysics, quantum physics, math, chemistry, linguistics, linguistic typology, history, archaeology, biology, cell biology, immune biology, ecology, sharks, Tolkien lore, D&D lore, and mythology.
-- **1,440 rabbit-hole connections** (18 per discovery), a guided **12-stop rabbit hole** from every topic, plus full-text search, four discovery areas, and subject filters.
-- A **Linguistic typology** subject on how languages organize morphology, phonology, phonetics, syntax and morphosyntax, semantics, and prosody, with nine Mapudungun discoveries drawn from research on its verb, associated motion, intonational plateaus, and contact with Spanish.
+- **94 discoveries across 19 subjects**: science, Earth science, astronomy, astrophysics, quantum physics, math, chemistry, linguistics, linguistic typology, history, archaeology, biology, cell biology, immune biology, ecology, sharks, Tolkien lore, D&D lore, and mythology.
+- **1,692 rabbit-hole connections** (18 per discovery), a guided **12-stop rabbit hole** from every topic, plus full-text search, four discovery areas, and subject filters.
+- A **Linguistic typology** subject with 29 discoveries on how languages organize morphology, phonology, phonetics, syntax and morphosyntax, semantics, and prosody. It surveys under-documented languages from around the world—Taa, Hadza and Sandawe, Ubykh, Archi, Yélî Dnye, Pirahã, Hup, Ainu, Burushaski, Kusunda, Ket, Yuchi, Basque, Dyirbal and Warlpiri—plus nine Mapudungun discoveries drawn from research on its verb, associated motion, intonational plateaus, and contact with Spanish.
 - A dedicated **Shark Lab** with 14 source-linked deep dives and six quick facts, grouped into senses and survival, extraordinary species, and life and conservation.
 - A bright, lively home with sunlit colors, sticker-style cards, rainbow card art, featured discoveries, clear pathways, and a brain/orbit/spark visual identity.
 - Original introductions, a thought experiment or activity, and further-reading sources for every discovery.
@@ -14,7 +14,7 @@ A little universe of connected ideas. WonderBrain is an installable learning app
 - **Export my progress** and **Import backup** buttons in Settings that save saved topics, explored topics, and display settings to a backup file and restore them later.
 - A **Copy link** button on every discovery, and an **Explore this discovery** link after each quiz answer.
 - Source links that show the website and the page date when the source provides one. A weekly check looks for broken links.
-- Four untimed games: **Curiosity quiz**, **Connection match**, **Time traveler**, and **Element lab**.
+- Five untimed games: **Curiosity quiz**, **Connection match**, **Time traveler**, **Element lab**, and **Sindarin study**. The Sindarin study game teaches Elvish words, plurals, soft mutation and attested phrases with a quick-reference guide.
 - Keyboard controls, light/dark/device appearance, three text sizes, higher contrast, roomier reading, and reduced motion controls.
 - App installation support with WonderBrain icons, a separate app window, and offline access after a complete first online visit.
 
@@ -38,7 +38,7 @@ The final installation type depends on the phone and browser. Chrome on devices 
 
 **iPhone/iPad:** In Safari use **Share → Add to Home Screen**, enable **Open as Web App** if shown, then **Add**.
 
-**Offline:** After the installation-help dialog says **Ready for offline exploring**, the library and all four games can open without an internet connection. External sources require internet. The app saves its small set of local files in this browser's cache. Browsers can reclaim cached files; reconnect and open the app to restore them. Saved discoveries and settings remain in local storage and are separate from the offline cache. Storage is specific to a browser or installed-app context, so a new context may begin with an empty collection.
+**Offline:** After the installation-help dialog says **Ready for offline exploring**, the library and all five games can open without an internet connection. External sources require internet. The app saves its small set of local files in this browser's cache. Browsers can reclaim cached files; reconnect and open the app to restore them. Saved discoveries and settings remain in local storage and are separate from the offline cache. Storage is specific to a browser or installed-app context, so a new context may begin with an empty collection.
 
 **Updates:** Requested changes made in this chat are tested and published to `main`; GitHub Pages deploys that branch automatically. Installed copies check for current content when opened online. They also check for newer offline files when the app resumes, the connection returns, and periodically while the app is visible. A complete newer offline copy activates without interrupting a game or an open discovery. Reopen or reload to display the newest content; no reinstall is needed for app-content updates. Offline devices keep the last complete saved copy. Hosting propagation and browser scheduling can affect when an update arrives.
 
@@ -81,6 +81,6 @@ The first command checks the discovery data, unique IDs, at least 15 rabbit-hole
 
 ## Editing
 
-The HTML includes its own styles and scripts. `KNOWLEDGE` holds the discovery entries. Each entry has an ID, subject, title, hook, explanatory paragraphs, activity, 18 related discovery IDs, and source links. A source link may also include a page `date`. Preserve IDs to keep existing bookmarks and shared discovery links working. Test search, article links, all four games, saved progress, display settings, and a narrow phone layout after changing the file.
+The HTML includes its own styles and scripts. `KNOWLEDGE` holds the discovery entries. Each entry has an ID, subject, title, hook, explanatory paragraphs, activity, 18 related discovery IDs, and source links. A source link may also include a page `date`. Preserve IDs to keep existing bookmarks and shared discovery links working. Test search, article links, all five games, saved progress, display settings, and a narrow phone layout after changing the file.
 
 After editing hosted app files, run `node scripts/prepare-release.cjs` from the repository root and commit the generated `sw.js` with the changed files. The script derives the offline-cache revision from the actual app content, including its icons and service-worker code, so a release does not depend on someone remembering to change a version number. The same inputs produce the same revision. See `AGENTS.md` for the standing publishing preference and verification requirements.
