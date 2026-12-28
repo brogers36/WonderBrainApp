@@ -4,9 +4,9 @@ A little universe of connected ideas. WonderBrain is an installable learning app
 
 ## Explore
 
-- **60 discoveries across 18 subjects**: science, Earth science, astronomy, astrophysics, quantum physics, math, chemistry, linguistics, history, archaeology, biology, cell biology, immune biology, ecology, sharks, Tolkien lore, D&D lore, and mythology.
-- **1,080 rabbit-hole connections** (18 per discovery), a guided **12-stop rabbit hole** from every topic, plus full-text search, four discovery areas, and subject filters.
-- A dedicated **Shark Lab** with nine source-linked deep dives, grouped into senses and survival, extraordinary species, and life and conservation.
+- **65 discoveries across 18 subjects**: science, Earth science, astronomy, astrophysics, quantum physics, math, chemistry, linguistics, history, archaeology, biology, cell biology, immune biology, ecology, sharks, Tolkien lore, D&D lore, and mythology.
+- **1,170 rabbit-hole connections** (18 per discovery), a guided **12-stop rabbit hole** from every topic, plus full-text search, four discovery areas, and subject filters.
+- A dedicated **Shark Lab** with 14 source-linked deep dives and six quick facts, grouped into senses and survival, extraordinary species, and life and conservation.
 - A bright, lively home with sunlit colors, sticker-style cards, rainbow card art, featured discoveries, clear pathways, and a brain/orbit/spark visual identity.
 - Original introductions, a thought experiment or activity, and further-reading sources for every discovery.
 - A saved collection and exploration progress kept in the current browser.
@@ -28,7 +28,7 @@ Open `index.html` in a current browser. Everything needed for the app is in that
 
 ## Install on your phone
 
-Open [WonderBrain](https://brogers36.github.io/WonderBrainApp/) in your phone's browser after the GitHub Pages deployment completes. The download-arrow button beside the display settings opens installation help. When the browser offers an installation prompt, the dialog includes an **Install WonderBrain** button.
+Open [WonderBrain](https://brogers36.github.io/WonderBrainApp/) in your phone's browser after the GitHub Pages deployment completes. The **Install** button beside the display settings opens installation help. The dialog shows the steps for your phone and lets you switch between iPhone/iPad and Android. When the browser offers an installation prompt, the dialog also includes an **Install WonderBrain** button.
 
 **Android:** Use Chrome, open the browser's **⋮** menu, and choose **Install app**. Depending on Chrome's version, that choice may be under **Add to Home screen** or **Install and create shortcut**. Select the **Install** option when available. A compatible Chrome/Android installation uses WonderBrain's own icon and opens a separate app window. After the installed app appears, remove any older website shortcut with the Chrome badge.
 
