@@ -4,18 +4,21 @@ A little universe of connected ideas. WonderBrain is an installable learning app
 
 ## Explore
 
-- **48 discoveries** across science, linguistics, history, astronomy, astrophysics, biology, quantum physics, cell biology, immune biology, math, chemistry, Tolkien lore, D&D lore, and sharks.
-- **144 rabbit-hole connections**, plus full-text search, four discovery areas, and subject filters.
+- **60 discoveries across 18 subjects**: science, Earth science, astronomy, astrophysics, quantum physics, math, chemistry, linguistics, history, archaeology, biology, cell biology, immune biology, ecology, sharks, Tolkien lore, D&D lore, and mythology.
+- **180 rabbit-hole connections**, plus full-text search, four discovery areas, and subject filters.
 - A dedicated **Shark Lab** with nine source-linked deep dives, grouped into senses and survival, extraordinary species, and life and conservation.
 - A redesigned home with featured discoveries, clear pathways, a focused library, and a brain/orbit/spark visual identity.
 - Original introductions, a thought experiment or activity, and further-reading sources for every discovery.
 - A saved collection and exploration progress kept in the current browser.
 - A **Copy link** button on every discovery, and an **Explore this discovery** link after each quiz answer.
+- Source links that show the website and the page date when the source provides one. A weekly check looks for broken links.
 - Four untimed games: **Curiosity quiz**, **Connection match**, **Time traveler**, and **Element lab**.
 - Keyboard controls, light/dark/device appearance, three text sizes, higher contrast, roomier reading, and reduced motion controls.
 - App installation support with WonderBrain icons, a separate app window, and offline access after a complete first online visit.
 
 The discovery areas are **Cosmos & matter**, **Life & oceans**, **Language & time**, and **Imagined worlds**. The library begins with a varied selection of twelve discoveries; **Show more discoveries** reveals the rest. Original discovery IDs and saved collections remain compatible. Shark stories also connect back into the wider library.
+
+The unfinished `preview-v4.html` prototype is retired. It now redirects to the main app and asks search engines not to list it.
 
 Fictional worlds are identified in the app. D&D rules references specify the 2024 rules where relevant; details can differ by edition and setting. WonderBrain is an independent project and is not affiliated with Tolkien's estate or the publishers of Dungeons & Dragons.
 
@@ -61,8 +64,19 @@ WonderBrain sends no analytics and uses no external scripts. Bookmarks, explored
 
 Version 3.1 was rebuilt as a self-contained app because the earlier chat's downloadable files were unavailable. The destination repository was inspected before publishing and was empty; no previous repository files were replaced. All factual entries include links for further study. Summaries are introductions, and the source material provides fuller context.
 
+## Checks
+
+Run the release checks before publishing:
+
+```sh
+node scripts/check-release.cjs
+node scripts/check-release.cjs --links
+```
+
+The first command checks the discovery data, unique IDs, three rabbit-hole links per discovery, subject families, manifest identity, local icons, inline script syntax, and the generated service-worker revision. It needs no internet connection. The second command checks every external source link; sites that block automated checks are reported as warnings. GitHub Actions runs the static checks on pushes to `main` and pull requests. It runs the source link check every Monday and on demand from the Actions tab.
+
 ## Editing
 
-The HTML includes its own styles and scripts. `KNOWLEDGE` holds the discovery entries. Each entry has an ID, subject, title, hook, explanatory paragraphs, activity, three related discovery IDs, and source links. Preserve IDs to keep existing bookmarks and shared discovery links working. Test search, article links, all four games, saved progress, display settings, and a narrow phone layout after changing the file.
+The HTML includes its own styles and scripts. `KNOWLEDGE` holds the discovery entries. Each entry has an ID, subject, title, hook, explanatory paragraphs, activity, three related discovery IDs, and source links. A source link may also include a page `date`. Preserve IDs to keep existing bookmarks and shared discovery links working. Test search, article links, all four games, saved progress, display settings, and a narrow phone layout after changing the file.
 
 After editing hosted app files, run `node scripts/prepare-release.cjs` from the repository root and commit the generated `sw.js` with the changed files. The script derives the offline-cache revision from the actual app content, including its icons and service-worker code, so a release does not depend on someone remembering to change a version number. The same inputs produce the same revision. See `AGENTS.md` for the standing publishing preference and verification requirements.

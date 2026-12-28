@@ -48,4 +48,4 @@ function prepareRelease(root = path.resolve(__dirname, '..')) {
 }
 
 if (require.main === module) console.log(JSON.stringify(prepareRelease()));
-module.exports = {releaseVersion, stampWorker, prepareRelease};
+module.exports = {APP_FILES, releaseVersion, stampWorker, prepareRelease};
