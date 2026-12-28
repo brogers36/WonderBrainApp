@@ -304,6 +304,16 @@ dialog::backdrop{background:rgba(10,16,42,.62);backdrop-filter:blur(5px)}
 @media(max-width:760px){.header-right .install-open{min-height:44px!important;padding:0 12px!important;font-size:.72rem}.install-dialog .dialog-body{padding:22px 18px 24px}.install-tab{font-size:.74rem;padding:9px 8px}}
 @media(max-width:620px){.shark-facts{grid-template-columns:1fr}.shark-stats strong{font-size:1.35rem}}
 @media(max-width:350px){.header-right .install-open{font-size:.64rem;padding:0 9px!important;gap:5px}.header-right .install-open svg{width:14px;height:14px}}
+.continue-card{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:23px 26px;margin:24px 0 0;border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:20px;background:linear-gradient(120deg,#fff0b3,var(--paper) 62%);box-shadow:0 12px 32px #1c353514}
+.continue-card-copy{min-width:0}
+.continue-card .eyebrow{color:var(--accent);margin-bottom:6px;font-weight:750}
+.continue-card h2{font-size:clamp(1.55rem,2.7vw,2.25rem);letter-spacing:-.03em;line-height:1.2;margin-bottom:7px;overflow-wrap:anywhere}
+.continue-note{font-size:.82rem;line-height:1.65;color:var(--muted);max-width:70ch}
+.continue-actions{display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0}
+.continue-actions .button{white-space:nowrap}
+:root[data-theme=dark] .continue-card{background:linear-gradient(120deg,#355548,var(--paper) 62%);box-shadow:0 12px 32px #0003}
+@media(max-width:760px){.continue-card{align-items:stretch;flex-direction:column;gap:17px;padding:20px}.continue-actions .button{flex:1 1 auto}}
+@media(max-width:440px){.continue-actions{flex-direction:column}.continue-actions .button{width:100%}}
 </style>
 </head>
 <body>
@@ -326,6 +336,10 @@ dialog::backdrop{background:rgba(10,16,42,.62);backdrop-filter:blur(5px)}
 <div class="header-right"><button type="button" id="install-open" class="button secondary small install-open" data-install-open aria-label="Install WonderBrain" aria-haspopup="dialog" title="Install WonderBrain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg><span>Install</span></button><button type="button" id="settings-open" class="icon-button" aria-label="Accessibility and display settings" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="m4 8 8 2 8-2M12 10v5m0-2-5 8m5-8 5 8"/></svg></button></div>
 </div></header>
 <main id="main" tabindex="-1"><div id="explore-view" class="wrap">
+<section class="continue-card" id="continue-card" aria-labelledby="continue-title">
+<div class="continue-card-copy"><p class="eyebrow" id="continue-eyebrow">Start exploring</p><h2 id="continue-title">Pick your first discovery.</h2><p class="continue-note" id="continue-note">65 discoveries are waiting. Start anywhere and WonderBrain will remember where you left off.</p></div>
+<div class="continue-actions"><button type="button" id="continue-open" class="button" hidden>Continue reading <span aria-hidden="true">→</span></button><button type="button" id="next-unseen" class="button" data-next-unseen>Next unseen <span aria-hidden="true">→</span></button></div>
+</section>
 <section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><div class="eyebrow">An everyday adventure for your mind</div><h1 id="hero-title">Let one question<br> lead to <em>another.</em></h1><p>From the stars above to the sharks below. Find fascinating ideas, follow long rabbit holes, and see how everything connects.</p><div class="hero-actions"><button type="button" id="surprise" class="button">Surprise me <span aria-hidden="true">↗</span></button><a href="#discoveries" class="button secondary">Explore the library <span aria-hidden="true">↓</span></a></div><div class="hero-foot"><span id="world-count">18 worlds to explore</span><span>4 ways to play</span><span>Made to connect</span></div></div><div class="wonder-system" role="img" aria-label="A creative brain and orbit emblem surrounded by connected ideas"><span class="wonder-ring"></span><span class="wonder-ring second"></span><div class="hero-mark"><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" role="img" aria-label="WonderBrain" focusable="false">
   <ellipse cx="64" cy="65" rx="56" ry="22" transform="rotate(-28 64 65)" stroke="#112c38" stroke-width="8"/>
   <ellipse cx="64" cy="65" rx="56" ry="22" transform="rotate(-28 64 65)" stroke="#ef9273" stroke-width="4.8"/>
@@ -1483,11 +1497,12 @@ const featuredIds = ['shark-whale-shark','starlight','elvish','black-holes','mem
 const orderedKnowledge = [...featuredIds.map(id => byId.get(id)).filter(Boolean),...KNOWLEDGE.filter(entry => !featuredIds.includes(entry.id))];
 const STORE_KEY = 'wonderbrain-v3.1';
 let storageAvailable = true;
-const defaults = {saved:[], read:[], settings:{theme:'system', text:'standard', contrast:false, spacing:false, motion:false}};
+const defaults = {saved:[], read:[], lastId:null, settings:{theme:'system', text:'standard', contrast:false, spacing:false, motion:false}};
 let state;
 try {
   const raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-  state = {saved:[...new Set((Array.isArray(raw?.saved) ? raw.saved : []).filter(id => byId.has(id)))], read:[...new Set((Array.isArray(raw?.read) ? raw.read : []).filter(id => byId.has(id)))], settings:{...defaults.settings}};
+  const read = [...new Set((Array.isArray(raw?.read) ? raw.read : []).filter(id => byId.has(id)))];
+  state = {saved:[...new Set((Array.isArray(raw?.saved) ? raw.saved : []).filter(id => byId.has(id)))], read, lastId:byId.has(raw?.lastId) ? raw.lastId : (read.length ? read[read.length - 1] : null), settings:{...defaults.settings}};
   const settings = raw?.settings;
   if (settings && typeof settings === 'object') {
     if (['system','light','dark'].includes(settings.theme)) state.settings.theme = settings.theme;
@@ -1544,6 +1559,7 @@ function updateStats() {
   $('#stat-saved').textContent = String(state.saved.length);
   $('#stat-read').textContent = String(state.read.length);
   $('#stat-subjects').textContent = String(new Set(state.read.map(id => byId.get(id).subject)).size);
+  renderContinue();
 }
 function card(entry) {
   const index = subjects.indexOf(entry.subject);
@@ -1648,6 +1664,40 @@ function sourceHost(url) {
   try { return new URL(url).hostname.replace(/^www\./, ''); }
   catch { return ''; }
 }
+function nextUnseenFrom(id = state.lastId) {
+  const startIndex = id ? orderedKnowledge.findIndex(entry => entry.id === id) : -1;
+  for (let offset = 1; offset <= orderedKnowledge.length; offset++) {
+    const entry = orderedKnowledge[(startIndex + offset + orderedKnowledge.length) % orderedKnowledge.length];
+    if (entry && !state.read.includes(entry.id)) return entry;
+  }
+  return null;
+}
+function renderContinue() {
+  const last = state.lastId ? byId.get(state.lastId) : null;
+  const next = nextUnseenFrom();
+  const explored = state.read.length, total = KNOWLEDGE.length;
+  const continueButton = $('#continue-open'), nextButton = $('#next-unseen');
+  $('#continue-eyebrow').textContent = last ? `Continue · ${last.subject}` : 'Start exploring';
+  $('#continue-title').textContent = last ? last.title : 'Pick your first discovery.';
+  $('#continue-note').textContent = !last
+    ? `${total} discoveries are waiting. Start anywhere and WonderBrain will remember where you left off.`
+    : next
+      ? `${explored} of ${total} discoveries explored. Next unseen: ${next.title}.`
+      : `All ${total} discoveries explored. Reopen this one whenever you like.`;
+  continueButton.hidden = !last;
+  continueButton.disabled = !last;
+  if (last) continueButton.setAttribute('aria-label', `Continue reading ${last.title}`);
+  nextButton.hidden = !next;
+  nextButton.disabled = !next;
+  nextButton.classList.toggle('secondary', Boolean(last));
+  if (next) {
+    nextButton.dataset.nextUnseen = next.id;
+    nextButton.setAttribute('aria-label', `Next unseen: ${next.title}`);
+  } else {
+    delete nextButton.dataset.nextUnseen;
+    nextButton.removeAttribute('aria-label');
+  }
+}
 async function copyDiscoveryLink(id) {
   if (!byId.has(id)) return;
   const url = location.href.split('#')[0] + '#topic=' + encodeURIComponent(id);
@@ -1723,8 +1773,9 @@ function startRabbitGuide(startId) {
 }
 function articleMarkup(entry) {
   const saved = state.saved.includes(entry.id);
+  const nextUnseen = nextUnseenFrom(entry.id);
   const crumbs = trail.slice(-5);
-  return `${guideMarkup(entry)}<nav class="trail" aria-label="Your rabbit hole trail">${crumbs.length > 1 ? 'Your trail: ' + crumbs.map((id,index) => index === crumbs.length - 1 ? escapeHTML(byId.get(id).title) : `<button type="button" data-trail="${id}">${escapeHTML(byId.get(id).title)}</button>`).join(' <span aria-hidden="true">→</span> ') : 'A new rabbit hole begins here.'}</nav><p class="eyebrow" style="margin-top:22px">${escapeHTML(entry.subject)}${entry.subject.includes('lore') ? ' · Fictional worlds' : ''}</p><h2 id="article-title" tabindex="-1">${escapeHTML(entry.title)}</h2><p class="article-hook">${escapeHTML(entry.hook)}</p><div class="article-copy">${entry.body.map(p => `<p>${escapeHTML(p)}</p>`).join('')}</div><div class="article-tools"><button type="button" class="button secondary article-save" data-save="${entry.id}" aria-pressed="${saved}" aria-label="${saved ? 'Unsave' : 'Save'} ${escapeHTML(entry.title)}">${bookmarkIcon}${saved ? 'Saved to collection' : 'Save discovery'}</button><button type="button" class="button secondary article-copy-link" data-copy-link="${entry.id}">${copyIcon}<span class="copy-label">Copy link</span></button></div><aside class="thought"><h3>Pause & wonder</h3><p>${escapeHTML(entry.tryIt)}</p></aside>${longRouteMarkup(entry)}<section class="rabbit-section" aria-labelledby="rabbit-title"><p class="eyebrow">Pick your own door</p><h3 id="rabbit-title">${entry.links.length} connected ideas.</h3><p>Some share a method. Some share a mystery. Follow whichever one pulls you in.</p><div class="rabbit-links">${entry.links.map((id, index) => {const related = byId.get(id); return `<a class="rabbit-link" href="#topic=${id}"><span class="rabbit-num" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><span class="rabbit-copy"><small>${escapeHTML(related.subject)}</small><strong>${escapeHTML(related.title)}</strong></span><span class="rabbit-go" aria-hidden="true">↗</span></a>`;}).join('')}</div></section><div class="sources"><strong>Go a little deeper</strong><ul>${entry.sources.map(source => { const host = sourceHost(source.url); const date = source.date || SOURCE_DATES.get(source.url); const meta = [host, date ? 'Page date: ' + date : ''].filter(Boolean).join(' · '); return `<li><a href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source.label)} <span class="sr-only">(opens in a new tab)</span><span aria-hidden="true">↗</span></a>${meta ? `<small class="source-meta">${escapeHTML(meta)}</small>` : ''}</li>`; }).join('')}</ul><p>WonderBrain summaries are original introductions. Follow the sources for context and detail.</p></div>`;
+  return `${guideMarkup(entry)}<nav class="trail" aria-label="Your rabbit hole trail">${crumbs.length > 1 ? 'Your trail: ' + crumbs.map((id,index) => index === crumbs.length - 1 ? escapeHTML(byId.get(id).title) : `<button type="button" data-trail="${id}">${escapeHTML(byId.get(id).title)}</button>`).join(' <span aria-hidden="true">→</span> ') : 'A new rabbit hole begins here.'}</nav><p class="eyebrow" style="margin-top:22px">${escapeHTML(entry.subject)}${entry.subject.includes('lore') ? ' · Fictional worlds' : ''}</p><h2 id="article-title" tabindex="-1">${escapeHTML(entry.title)}</h2><p class="article-hook">${escapeHTML(entry.hook)}</p><div class="article-copy">${entry.body.map(p => `<p>${escapeHTML(p)}</p>`).join('')}</div><div class="article-tools"><button type="button" class="button secondary article-save" data-save="${entry.id}" aria-pressed="${saved}" aria-label="${saved ? 'Unsave' : 'Save'} ${escapeHTML(entry.title)}">${bookmarkIcon}${saved ? 'Saved to collection' : 'Save discovery'}</button><button type="button" class="button secondary article-copy-link" data-copy-link="${entry.id}">${copyIcon}<span class="copy-label">Copy link</span></button>${nextUnseen ? `<button type="button" class="button article-next-unseen" data-next-unseen="${nextUnseen.id}" aria-label="Next unseen: ${escapeHTML(nextUnseen.title)}">Next unseen <span aria-hidden="true">→</span></button>` : ''}</div><aside class="thought"><h3>Pause & wonder</h3><p>${escapeHTML(entry.tryIt)}</p></aside>${longRouteMarkup(entry)}<section class="rabbit-section" aria-labelledby="rabbit-title"><p class="eyebrow">Pick your own door</p><h3 id="rabbit-title">${entry.links.length} connected ideas.</h3><p>Some share a method. Some share a mystery. Follow whichever one pulls you in.</p><div class="rabbit-links">${entry.links.map((id, index) => {const related = byId.get(id); return `<a class="rabbit-link" href="#topic=${id}"><span class="rabbit-num" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><span class="rabbit-copy"><small>${escapeHTML(related.subject)}</small><strong>${escapeHTML(related.title)}</strong></span><span class="rabbit-go" aria-hidden="true">↗</span></a>`;}).join('')}</div></section><div class="sources"><strong>Go a little deeper</strong><ul>${entry.sources.map(source => { const host = sourceHost(source.url); const date = source.date || SOURCE_DATES.get(source.url); const meta = [host, date ? 'Page date: ' + date : ''].filter(Boolean).join(' · '); return `<li><a href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source.label)} <span class="sr-only">(opens in a new tab)</span><span aria-hidden="true">↗</span></a>${meta ? `<small class="source-meta">${escapeHTML(meta)}</small>` : ''}</li>`; }).join('')}</ul><p>WonderBrain summaries are original introductions. Follow the sources for context and detail.</p></div>`;
 }
 function setTopicURL(id, replace) {
   const url = location.pathname + location.search + '#topic=' + encodeURIComponent(id);
@@ -1748,7 +1799,9 @@ function openArticle(id, opener = null) {
   if (earlier === -1) trail.push(id);
   else trail = trail.slice(0, earlier + 1);
   currentArticleId = id;
-  if (!state.read.includes(id)) { state.read.push(id); persist(); }
+  const newlyExplored = !state.read.includes(id);
+  if (newlyExplored) state.read.push(id);
+  if (newlyExplored || state.lastId !== id) { state.lastId = id; persist(); }
   $('#article-content').innerHTML = articleMarkup(entry);
   if (!articleDialog.open) articleDialog.showModal();
   articleDialog.scrollTop = 0;
@@ -1790,7 +1843,8 @@ articleDialog.addEventListener('close', () => {
   const opener = dialogOpener;
   const openerHref = opener?.getAttribute('href');
   renderCards();
-  if (opener?.isConnected) opener.focus({preventScroll:true});
+  if (opener?.isConnected && !opener.hidden) opener.focus({preventScroll:true});
+  else if (opener?.id === 'next-unseen') $('#continue-open').focus({preventScroll:true});
   else if (openerHref?.startsWith('#topic=')) {
     const links = $$('a[href]', $('#' + currentView + '-view'));
     (links.find(link => link.getAttribute('href') === openerHref) || $('#main')).focus({preventScroll:true});
@@ -1811,7 +1865,8 @@ $('#load-more').addEventListener('click',() => {
   // Move focus to the first new discovery so keyboard users continue naturally.
   $('#discovery-cards').children[firstNew]?.querySelector('h3 a')?.focus({preventScroll:true});
 });
-$('#clear-filters').addEventListener('click',() => { clearFilters(); $('#search').focus(); });
+$('#clear-filters').addEventListener('click', () => { clearFilters(); $('#search').focus(); });
+$('#continue-open').addEventListener('click', () => { if (state.lastId && byId.has(state.lastId)) navigateTopic(state.lastId, $('#continue-open')); });
 $('#surprise').addEventListener('click', () => { const unread = KNOWLEDGE.filter(entry => !state.read.includes(entry.id)); const pool = unread.length ? unread : KNOWLEDGE; const entry = pool[Math.floor(Math.random()*pool.length)]; navigateTopic(entry.id); });
 $('#shark-surprise').addEventListener('click', () => { const entries = KNOWLEDGE.filter(entry => entry.subject === 'Sharks'); const unread = entries.filter(entry => !state.read.includes(entry.id)); const pool = unread.length ? unread : entries; navigateTopic(pool[Math.floor(Math.random()*pool.length)].id); });
 document.addEventListener('click',event => {
@@ -1823,6 +1878,14 @@ document.addEventListener('click',event => {
   if (guideRestart) { event.preventDefault(); startRabbitGuide(guideRestart.dataset.guideRestart); return; }
   const guideExit = event.target.closest('[data-guide-exit]');
   if (guideExit) { event.preventDefault(); rabbitGuide = null; const entry = byId.get(currentArticleId); if (entry) { $('#article-content').innerHTML = articleMarkup(entry); $('#article-title').focus({preventScroll:true}); announce('You left the guided route. Pick any door below.'); } return; }
+  const nextUnseenButton = event.target.closest('[data-next-unseen]');
+  if (nextUnseenButton) {
+    event.preventDefault();
+    const requested = nextUnseenButton.dataset.nextUnseen;
+    const target = requested && byId.has(requested) && !state.read.includes(requested) ? byId.get(requested) : nextUnseenFrom(currentArticleId || state.lastId);
+    if (target) navigateTopic(target.id, nextUnseenButton);
+    return;
+  }
   const save = event.target.closest('[data-save]'); if (save) { toggleSave(save.dataset.save); return; }
   const copy = event.target.closest('[data-copy-link]'); if (copy) { copyDiscoveryLink(copy.dataset.copyLink); return; }
   const topicLink = event.target.closest('a[href^="#topic="]');

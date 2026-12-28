@@ -9,7 +9,7 @@ A little universe of connected ideas. WonderBrain is an installable learning app
 - A dedicated **Shark Lab** with 14 source-linked deep dives and six quick facts, grouped into senses and survival, extraordinary species, and life and conservation.
 - A bright, lively home with sunlit colors, sticker-style cards, rainbow card art, featured discoveries, clear pathways, and a brain/orbit/spark visual identity.
 - Original introductions, a thought experiment or activity, and further-reading sources for every discovery.
-- A saved collection and exploration progress kept in the current browser.
+- A saved collection and exploration progress kept in the current browser, plus a **Continue** card that remembers your last discovery and a **Next unseen** button that moves to the next unread topic.
 - A **Copy link** button on every discovery, and an **Explore this discovery** link after each quiz answer.
 - Source links that show the website and the page date when the source provides one. A weekly check looks for broken links.
 - Four untimed games: **Curiosity quiz**, **Connection match**, **Time traveler**, and **Element lab**.
