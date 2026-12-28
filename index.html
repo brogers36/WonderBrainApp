@@ -315,6 +315,81 @@ dialog::backdrop{background:rgba(10,16,42,.62);backdrop-filter:blur(5px)}
 :root[data-theme=dark] .continue-card{background:linear-gradient(120deg,#355548,var(--paper) 62%);box-shadow:0 12px 32px #0003}
 @media(max-width:760px){.continue-card{align-items:stretch;flex-direction:column;gap:17px;padding:20px}.continue-actions .button{flex:1 1 auto}}
 @media(max-width:440px){.continue-actions{flex-direction:column}.continue-actions .button{width:100%}}
+/* Guided paths, today’s idea, reading tools, and game records. */
+.top-nav {flex-wrap:wrap;justify-content:flex-end}
+.today-card {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,.8fr);gap:22px;align-items:stretch;margin:26px 0 0;padding:24px 26px;border:2px solid var(--line);border-left:6px solid var(--accent);border-radius:20px;background:linear-gradient(115deg,#e7f4df,var(--paper) 58%);box-shadow:0 12px 32px #1c353514}
+.today-card .eyebrow {color:var(--accent);margin-bottom:8px;font-weight:800}
+.today-card h2 {font-size:clamp(1.55rem,2.7vw,2.25rem);line-height:1.2;letter-spacing:-.03em;margin-bottom:8px;overflow-wrap:anywhere}
+.today-card p {color:var(--muted);font-size:.86rem;max-width:62ch}
+.today-actions {display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.today-goal {padding:16px 18px;border:1.5px solid var(--line);border-radius:15px;background:var(--paper)}
+.today-goal .eyebrow {margin-bottom:8px}
+.daily-goal {list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:.8rem}
+.daily-goal li {display:flex;gap:8px;align-items:flex-start}
+.daily-check {font-weight:800;width:1.1em;flex-shrink:0}
+.daily-goal li.done {color:var(--muted);text-decoration:line-through}
+.today-goal .today-status {font-size:.72rem;margin-top:10px}
+:root[data-theme=dark] .today-card {background:linear-gradient(115deg,#2e4a3e,var(--paper) 58%);box-shadow:0 12px 32px #0003}
+.path-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.path-card {display:flex;flex-direction:column;gap:10px;padding:24px;border:2px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:3px 3px 0 var(--sticker,var(--line))}
+.path-card h2 {font-size:clamp(1.35rem,2.3vw,1.8rem);line-height:1.2;letter-spacing:-.025em}
+.path-card .eyebrow {color:var(--accent)}
+.path-card p {color:var(--muted);font-size:.84rem}
+.path-card-meta {display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.path-card-footer {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.path-progress-text {font-size:.75rem;color:var(--muted);font-weight:650}
+.path-detail {max-width:880px}
+.path-back {margin-bottom:18px}
+.path-detail-head h2 {font-size:clamp(1.9rem,3.5vw,2.8rem);line-height:1.1;letter-spacing:-.03em;margin:6px 0 10px}
+.path-detail-head>p:not(.eyebrow) {color:var(--muted);max-width:68ch}
+.path-detail-progress {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 24px}
+.path-steps {list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.path-step {display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper)}
+.path-step-number {width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.8rem;background:var(--soft);border:1px solid var(--line)}
+.path-step-content {min-width:0}
+.path-step-link {display:flex;align-items:center;min-height:44px;font-weight:750;font-size:1rem;text-decoration:none;color:var(--ink);line-height:1.4}
+.path-step-link:hover {text-decoration:underline}
+.path-step-why {font-size:.82rem;color:var(--muted);margin-top:5px}
+.path-step-status {display:inline-block;margin-top:7px;font-size:.68rem;font-weight:700;border-radius:20px;padding:2px 9px;background:var(--soft);border:1px solid var(--line)}
+.path-step.visited .path-step-number {background:var(--accent);color:var(--on-accent,var(--paper));border-color:var(--accent)}
+.path-activity {margin:24px 0 0;padding:22px;border:2px solid var(--line);border-radius:16px;background:var(--soft)}
+.path-activity h3 {font-size:1.15rem;margin:4px 0 8px}
+.path-activity p {font-size:.86rem;max-width:70ch}
+.path-activity details {margin-top:12px;font-size:.82rem;color:var(--muted)}
+.path-activity summary {cursor:pointer;color:var(--accent);font-weight:700;min-height:1.5rem}
+.path-activity details p {margin-top:8px}
+.collection-actions {margin-top:16px}
+.dialog-bar-actions {display:flex;align-items:center;gap:8px}
+.dialog-bar .icon-button {width:44px;height:44px}
+#article-top[hidden] {display:none}
+.article-listen[aria-pressed="true"] {border-color:var(--accent);background:var(--soft)}
+.article-copy p:focus {outline:2px solid var(--accent);outline-offset:5px;box-shadow:none;border-radius:3px}
+.game-best,.game-record {display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1rem}
+.game-best .pill,.game-record .pill {font-weight:600}
+.game-modes {display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.match-feedback {position:sticky;top:10px;z-index:4;box-shadow:0 2px 0 var(--frame,var(--line))}
+.game-option[data-result="wrong"] {border-width:3px;border-style:dashed;border-color:#9f2d2d}
+:root[data-theme=dark] .game-option[data-result="wrong"] {border-color:#ffb4a8}
+.game-panel .timeline-meta {display:flex;flex-wrap:wrap;gap:6px 12px;margin:-8px 0 12px;font-size:.8rem}
+@media(max-width:760px){
+ .top-nav {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+ .top-nav .nav-button {font-size:.64rem;padding:7px 2px;min-height:44px;line-height:1.25;border-radius:9px}
+ .header-right .icon-button,.header-right .install-open {width:44px;height:44px;min-height:44px!important}
+ .today-card {grid-template-columns:1fr;padding:20px;gap:16px}
+ .path-list {grid-template-columns:1fr}
+ .timeline-moves button,.atom-tile button,.sindarin-guide summary,.path-back,.collection-actions .button,.backup-actions .button {min-height:44px}
+ .path-back {width:100%}
+}
+@media(max-width:440px){
+ .today-actions .button,.path-card-footer .button,.game-modes .button,.match-actions .button {width:100%}
+ .today-card {padding:18px 16px}
+ .path-card {padding:19px}
+ .path-step {grid-template-columns:28px minmax(0,1fr);gap:9px;padding:13px}
+ .path-step-number {width:27px;height:27px;font-size:.72rem}
+ .game-tabs .button {padding:13px 11px}
+ .game-panel {padding:14px}
+ .game-feedback {padding:12px;font-size:.92rem}
+}
 </style>
 </head>
 <body>
@@ -333,7 +408,7 @@ dialog::backdrop{background:rgba(10,16,42,.62);backdrop-filter:blur(5px)}
   <path d="M14.55 91.29A56 22-28 0 0 113.45 38.71" stroke="#ef9273" stroke-width="4.8" stroke-linecap="round"/>
   <path d="M108 16L111.2 24.8L120 28L111.2 31.2L108 40L104.8 31.2L96 28L104.8 24.8Z" fill="#e8cf68" stroke="#112c38" stroke-width="2.5" stroke-linejoin="round"/>
 </svg></span>WonderBrain<small>v3.1</small></a>
-<nav class="top-nav" aria-label="Main navigation"><button type="button" class="nav-button" data-view="explore" aria-current="page">Explore</button><button type="button" class="nav-button" data-view="sharks">Shark Lab</button><button type="button" class="nav-button" data-view="games">Play & learn</button><button type="button" class="nav-button" data-view="collection">Saved <span class="saved-badge" id="saved-count">0</span></button></nav>
+<nav class="top-nav" aria-label="Main navigation"><button type="button" class="nav-button" data-view="explore" aria-current="page">Explore</button><button type="button" class="nav-button" data-view="paths">Paths</button><button type="button" class="nav-button" data-view="sharks">Shark Lab</button><button type="button" class="nav-button" data-view="games">Play & learn</button><button type="button" class="nav-button" data-view="collection">Saved <span class="saved-badge" id="saved-count">0</span></button></nav>
 <div class="header-right"><button type="button" id="install-open" class="button secondary small install-open" data-install-open aria-label="Install WonderBrain" aria-haspopup="dialog" title="Install WonderBrain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg><span>Install</span></button><button type="button" id="settings-open" class="icon-button" aria-label="Accessibility and display settings" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="m4 8 8 2 8-2M12 10v5m0-2-5 8m5-8 5 8"/></svg></button></div>
 </div></header>
 <main id="main" tabindex="-1"><div id="explore-view" class="wrap">
@@ -355,6 +430,7 @@ dialog::backdrop{background:rgba(10,16,42,.62);backdrop-filter:blur(5px)}
   <path d="M108 16L111.2 24.8L120 28L111.2 31.2L108 40L104.8 31.2L96 28L104.8 24.8Z" fill="#e8cf68" stroke="#112c38" stroke-width="2.5" stroke-linejoin="round"/>
 </svg></div><span class="wonder-chip one"><b aria-hidden="true">✦</b> Small questions. Big worlds.</span><span class="wonder-chip two"><b aria-hidden="true">⌁</b> 18 doors in every discovery.</span><span class="wonder-star" aria-hidden="true">✳</span><span class="wonder-dot"></span><span class="orbit-word" aria-hidden="true">Curiosity has no edges</span></div></section>
 <aside class="discovery-band" aria-label="Your exploration progress"><div class="band-text"><span class="band-symbol" aria-hidden="true">↳</span><div><strong>A little wonder goes a long way.</strong><p>Every discovery opens 18 connected ideas and a 12-stop rabbit hole.</p></div></div><div class="progress-pill"><div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div><span id="progress-label">0 discoveries explored</span></div></aside>
+<section class="today-card" id="today-card" aria-labelledby="today-title"></section>
 <section class="pathways" aria-labelledby="pathways-title"><div class="section-heading"><div><p class="eyebrow">Pick a starting point</p><h2 id="pathways-title">A world for every kind of curious.</h2></div><p>Four paths in. Countless connections out.</p></div><div class="pathway-grid">
 <button type="button" class="pathway cosmos" data-family="cosmos"><span class="path-icon" aria-hidden="true">✦</span><span class="path-arrow" aria-hidden="true">↗</span><strong>Cosmos & matter</strong><span class="path-desc">Stars, strange physics, and the patterns behind it all.</span><span class="path-count">7 subjects · 21 discoveries</span></button>
 <button type="button" class="pathway life" data-family="life"><span class="path-icon" aria-hidden="true">⌁</span><span class="path-arrow" aria-hidden="true">↗</span><strong>Life & oceans</strong><span class="path-desc">Living cells, hidden systems, and remarkable sharks.</span><span class="path-count">5 subjects · 21 discoveries</span></button>
@@ -365,9 +441,14 @@ dialog::backdrop{background:rgba(10,16,42,.62);backdrop-filter:blur(5px)}
 <section class="library" id="discoveries" aria-labelledby="library-title"><div class="section-heading"><div><p class="eyebrow">The curiosity library</p><h2 id="library-title">Find your next rabbit hole.</h2></div><div class="search-wrap"><label for="search" class="sr-only">Search all discoveries</label><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input type="search" id="search" placeholder="Search stars, sharks, or Middle-earth…" autocomplete="off"></div></div><div class="library-toolbar"><div id="filters" class="filters" role="group" aria-label="Filter by discovery area"></div><div class="subject-control"><label for="subject-filter">Go deeper</label><select id="subject-filter" aria-label="Filter by subject"></select></div></div><div class="result-line"><span id="result-count" role="status" aria-live="polite"></span><button type="button" id="clear-filters" class="text-button" hidden>Reset filters</button></div><div id="discovery-cards" class="cards"></div><div class="load-more-wrap"><button type="button" id="load-more" class="button secondary">Show more discoveries <span aria-hidden="true">↓</span></button></div><p class="bottom-note">A good question is a very good place to start.</p></section>
 <aside class="play-strip"><div><p class="eyebrow">Give your curiosity a workout</p><h2>Play a little. Learn a lot.</h2><p>Connect ideas, travel through time, decode molecules, learn an Elvish word, and see what you know.</p></div><button type="button" class="button" data-view="games">Meet the five games <span aria-hidden="true">↗</span></button></aside>
 </div>
+<section id="paths-view" class="wrap page-view" aria-labelledby="paths-title" hidden>
+<div class="page-intro"><p class="eyebrow">Guided paths</p><h1 id="paths-title">Follow one idea a long way.</h1><p>Short, hand-picked routes through the library. Each path has six or seven stops, a reason for every step, and one thing to try at the end.</p></div>
+<div id="path-index" class="path-list"></div>
+<div id="path-detail" class="path-detail" hidden></div>
+</section>
 <section id="sharks-view" class="wrap page-view" aria-labelledby="sharks-title" hidden><div class="shark-hero"><div><p class="eyebrow">WonderBrain field notes · Ocean edition</p><h1 id="sharks-title">The <em>Shark Lab.</em></h1><p>Leave the movie myths at the surface. Discover extraordinary senses, unexpected survival strategies, and the many ways to be a shark.</p><div class="hero-actions"><a href="#shark-discoveries" class="button">Start exploring <span aria-hidden="true">↓</span></a><button type="button" class="button secondary" id="shark-surprise">Surprise me <span aria-hidden="true">↗</span></button></div></div><div class="shark-art"><svg viewBox="0 0 520 280" fill="none" aria-hidden="true"><g stroke="#72b8bb" opacity=".18"><ellipse cx="280" cy="147" rx="220" ry="100" transform="rotate(-13 280 147)"/><ellipse cx="280" cy="147" rx="187" ry="76" transform="rotate(-13 280 147)"/><path d="M20 223h480M70 243h380" stroke-dasharray="3 10"/></g><path d="M73 159C126 130 172 125 231 125L279 67 282 127C339 130 378 149 426 169L495 112 475 174 498 219 430 191C376 204 325 208 279 194L238 224 245 185C192 182 153 174 105 175L57 192Z" fill="#6aa8ad"/><path d="M73 159C164 164 233 166 301 177 348 185 389 186 426 169L430 191C376 204 325 208 279 194L238 224 245 185C192 182 153 174 105 175L57 192Z" fill="#b2d4cd"/><path d="m218 162 72 63-15-41" fill="#8bbfbc"/><circle cx="118" cy="153" r="3.7" fill="#123e50"/><circle cx="117" cy="152" r="1" fill="#eff5e9"/><path d="m166 144-6 20m17-20-6 21m17-19-6 20M87 170l26-2" stroke="#387780" stroke-width="2.2" stroke-linecap="round"/><path d="m324 45 4 10 11 4-11 4-4 11-4-11-10-4 10-4Z" fill="#e8cf68"/><circle cx="72" cy="100" r="3" fill="#80c1bd"/><circle cx="93" cy="77" r="1.7" fill="#80c1bd"/><circle cx="425" cy="74" r="2" fill="#80c1bd"/><path d="M118 225h74m-37-4v8M339 92h53" stroke="#80b9ba" stroke-opacity=".5"/><text x="118" y="247" fill="#9fc7cf" font-family="system-ui,sans-serif" font-size="8" letter-spacing="2">BUILT FOR ANOTHER WORLD</text></svg><span class="specimen-label">Observe. Question. Discover.</span></div></div><div class="shark-stats"><div><strong id="shark-deep-dive-count">14 deep dives</strong><p>Original, source-linked stories</p></div><div><strong>500+ species</strong><p>Half are shorter than 3 feet</p></div><div><strong>455 million years</strong><p>Fossil clues from early sharks</p></div><div><strong>18 doors each</strong><p>Every story links to the wider universe</p></div></div><section class="shark-field-guide" aria-labelledby="shark-facts-title"><div class="section-heading"><div><p class="eyebrow">Quick bites</p><h2 id="shark-facts-title">Shark field guide</h2><p class="shark-section-intro">Six fast facts to carry with you before the deep dives.</p></div></div><div class="shark-facts"><article class="shark-fact"><p class="shark-fact-kicker">01 · No bones</p><h3>A skeleton of cartilage</h3><p>Sharks are fishes with skeletons made of cartilage, not bone. It is lighter than bone and flexible, and calcium salts stiffen parts of it as a shark grows.</p><a href="https://www.fisheries.noaa.gov/feature-story/12-shark-facts-may-surprise-you" target="_blank" rel="noopener noreferrer">NOAA Fisheries <span aria-hidden="true">↗</span></a></article><article class="shark-fact"><p class="shark-fact-kicker">02 · Deep time</p><h3>Older than trees</h3><p>Scientists think sharks first appeared around 455 million years ago, based on fossil scales. That is long before trees and dinosaurs.</p><a href="https://www.fisheries.noaa.gov/feature-story/12-shark-facts-may-surprise-you" target="_blank" rel="noopener noreferrer">NOAA Fisheries <span aria-hidden="true">↗</span></a></article><article class="shark-fact"><p class="shark-fact-kicker">03 · Tooth factory</p><h3>Thousands of teeth</h3><p>Sharks replace teeth throughout life. A sandbar shark may use about 35,000 teeth over its lifetime.</p><a href="https://www.fisheries.noaa.gov/feature-story/12-shark-facts-may-surprise-you" target="_blank" rel="noopener noreferrer">NOAA Fisheries <span aria-hidden="true">↗</span></a></article><article class="shark-fact"><p class="shark-fact-kicker">04 · Built for water</p><h3>Skin like sandpaper</h3><p>Tiny tooth-like scales called dermal denticles cover shark skin. They point toward the tail and help reduce friction when the shark swims.</p><a href="https://www.fisheries.noaa.gov/feature-story/12-shark-facts-may-surprise-you" target="_blank" rel="noopener noreferrer">NOAA Fisheries <span aria-hidden="true">↗</span></a></article><article class="shark-fact"><p class="shark-fact-kicker">05 · Many sizes</p><h3>From hand-sized to huge</h3><p>The whale shark is the largest fish and can grow past 12 m (40 ft). The dwarf lanternshark is small enough to fit in a human hand.</p><a href="https://www.fisheries.noaa.gov/feature-story/12-shark-facts-may-surprise-you" target="_blank" rel="noopener noreferrer">NOAA Fisheries <span aria-hidden="true">↗</span></a> <a href="https://ocean.si.edu/ocean-life/sharks-rays/dwarf-lantern-shark" target="_blank" rel="noopener noreferrer">Smithsonian Ocean <span aria-hidden="true">↗</span></a></article><article class="shark-fact"><p class="shark-fact-kicker">06 · Life cycles</p><h3>Eggs or live pups</h3><p>Some sharks lay eggs in protective cases. Others give birth to live young. The strategy varies by species.</p><a href="https://www.fisheries.noaa.gov/feature-story/12-shark-facts-may-surprise-you" target="_blank" rel="noopener noreferrer">NOAA Fisheries <span aria-hidden="true">↗</span></a></article></div></section><section id="shark-discoveries" aria-labelledby="shark-library-title"><div class="section-heading"><div><p class="eyebrow">Look closer</p><h2 id="shark-library-title">A different kind of shark story.</h2><p class="shark-section-intro">Choose a thread below. Every story connects shark science to the wider WonderBrain universe.</p></div><span id="shark-count" class="shark-count" role="status" aria-live="polite"></span></div><div id="shark-filters" class="filters shark-filters" role="group" aria-label="Filter shark discoveries"></div><div id="shark-cards" class="cards"></div><p class="shark-science-note">Sharks are wonderfully diverse. A finding about one species does not describe them all. Each discovery links to the research and institutions behind its story.</p></section></section>
 <section id="games-view" class="wrap page-view" aria-labelledby="games-title" hidden><div class="page-intro"><p class="eyebrow">The playroom</p><h1 id="games-title">Put curiosity into play.</h1><p>Five small adventures for your brain. Take your time, experiment, and learn something along the way.</p></div><div id="games-root"></div></section>
-<section id="collection-view" class="wrap page-view" aria-labelledby="collection-title" hidden><div class="page-intro"><p class="eyebrow">Your pocket universe</p><h1 id="collection-title">Keep the good questions.</h1><p>Save a discovery with its bookmark button, then come back whenever curiosity calls.</p><div class="collection-stats"><span><strong id="stat-saved">0</strong> saved</span><span><strong id="stat-read">0</strong> explored</span><span><strong id="stat-subjects">0</strong> subjects visited</span></div><p class="storage-status" id="storage-status">Your collection and settings stay in this browser. No account needed.</p></div><h2 class="sr-only">Saved discoveries</h2><div class="cards" id="collection-cards"></div></section>
+<section id="collection-view" class="wrap page-view" aria-labelledby="collection-title" hidden><div class="page-intro"><p class="eyebrow">Your pocket universe</p><h1 id="collection-title">Keep the good questions.</h1><p>Save a discovery with its bookmark button, then come back whenever curiosity calls.</p><div class="collection-stats"><span><strong id="stat-saved">0</strong> saved</span><span><strong id="stat-read">0</strong> explored</span><span><strong id="stat-subjects">0</strong> subjects visited</span></div><div class="collection-actions"><button type="button" id="review-saved" class="button secondary small" data-review-saved hidden>Review saved topics <span aria-hidden="true">→</span></button></div><p class="storage-status" id="storage-status">Your collection and settings stay in this browser. No account needed.</p></div><h2 class="sr-only">Saved discoveries</h2><div class="cards" id="collection-cards"></div></section>
 
 <noscript><div class="wrap page-view"><h2>WonderBrain needs JavaScript</h2><p>Enable JavaScript in your browser to explore the library and play the games.</p></div></noscript></main>
 <footer class="footer"><div class="wrap footer-inner"><span class="brand"><span class="footer-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" role="img" aria-label="WonderBrain" focusable="false">
@@ -383,8 +464,8 @@ dialog::backdrop{background:rgba(10,16,42,.62);backdrop-filter:blur(5px)}
   <path d="M14.55 91.29A56 22-28 0 0 113.45 38.71" stroke="#ef9273" stroke-width="4.8" stroke-linecap="round"/>
   <path d="M108 16L111.2 24.8L120 28L111.2 31.2L108 40L104.8 31.2L96 28L104.8 24.8Z" fill="#e8cf68" stroke="#112c38" stroke-width="2.5" stroke-linejoin="round"/>
 </svg></span>Stay wonderfully curious.</span><p>WonderBrain v3.1 · Small questions. Bigger worlds.<br>Science follows evidence. Tolkien and D&D entries explore fictional worlds.</p></div></footer>
-<dialog id="article-dialog" aria-labelledby="article-title"><div class="dialog-bar"><span class="eyebrow">Down the rabbit hole</span><button type="button" class="icon-button" id="article-close" aria-label="Close discovery"><span aria-hidden="true">✕</span></button></div><div id="article-content" class="dialog-body"></div></dialog>
-<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"><div class="dialog-bar"><span class="eyebrow">Make yourself comfortable</span><button type="button" class="icon-button" id="settings-close" aria-label="Close settings"><span aria-hidden="true">✕</span></button></div><div class="dialog-body"><h2 id="settings-title">Your way to wander.</h2><p class="settings-intro">Adjust WonderBrain to suit you. Every activity works with a keyboard, without a time limit.</p><div class="setting-row"><label for="theme">Appearance</label><select id="theme"><option value="system">Use device setting</option><option value="light">Light</option><option value="dark">Dark</option></select></div><div class="setting-row"><label for="text-size">Text size</label><select id="text-size"><option value="standard">Standard</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="contrast">Higher contrast<small>Stronger text and borders.</small></label><input id="contrast" type="checkbox"></div><div class="setting-row"><label for="spacing">Roomier reading<small>More space between lines and words.</small></label><input id="spacing" type="checkbox"></div><div class="setting-row"><label for="motion">Reduce motion<small>Your device's reduced motion preference is also respected.</small></label><input id="motion" type="checkbox"></div><div class="setting-row backup-row"><div><span class="setting-title">Backup</span><small>Save your saved topics, explored topics, and display settings to a file. Restore them on this device or another one.</small></div><div class="backup-actions"><button type="button" class="button secondary small" id="backup-export">Export my progress</button><button type="button" class="button secondary small" id="backup-import">Import backup</button><input type="file" id="backup-file" accept=".json,application/json" hidden></div></div><p class="backup-status" id="backup-status" role="status"></p><p class="storage-status">Use Tab to move, Enter or Space to activate buttons, and Escape to close a dialog. Settings save on this device when browser storage is available.</p></div></dialog>
+<dialog id="article-dialog" aria-labelledby="article-title"><div class="dialog-bar"><span class="eyebrow">Down the rabbit hole</span><div class="dialog-bar-actions"><button type="button" class="icon-button" id="article-top" data-start-top hidden aria-label="Back to top of discovery" title="Back to top"><span aria-hidden="true">↑</span></button><button type="button" class="icon-button" id="article-close" aria-label="Close discovery"><span aria-hidden="true">✕</span></button></div></div><div id="article-content" class="dialog-body"></div></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"><div class="dialog-bar"><span class="eyebrow">Make yourself comfortable</span><button type="button" class="icon-button" id="settings-close" aria-label="Close settings"><span aria-hidden="true">✕</span></button></div><div class="dialog-body"><h2 id="settings-title">Your way to wander.</h2><p class="settings-intro">Adjust WonderBrain to suit you. Every activity works with a keyboard, without a time limit.</p><div class="setting-row"><label for="theme">Appearance</label><select id="theme"><option value="system">Use device setting</option><option value="light">Light</option><option value="dark">Dark</option></select></div><div class="setting-row"><label for="text-size">Text size</label><select id="text-size"><option value="standard">Standard</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="contrast">Higher contrast<small>Stronger text and borders.</small></label><input id="contrast" type="checkbox"></div><div class="setting-row"><label for="spacing">Roomier reading<small>More space between lines and words.</small></label><input id="spacing" type="checkbox"></div><div class="setting-row"><label for="motion">Reduce motion<small>Your device's reduced motion preference is also respected.</small></label><input id="motion" type="checkbox"></div><div class="setting-row backup-row"><div><span class="setting-title">Backup</span><small>Save your saved topics, explored topics, game results, reading places, and display settings to a file. Restore them on this device or another one.</small></div><div class="backup-actions"><button type="button" class="button secondary small" id="backup-export">Export my progress</button><button type="button" class="button secondary small" id="backup-import">Import backup</button><input type="file" id="backup-file" accept=".json,application/json" hidden></div></div><p class="backup-status" id="backup-status" role="status"></p><p class="storage-status">Use Tab to move, Enter or Space to activate buttons, and Escape to close a dialog. Settings save on this device when browser storage is available.</p></div></dialog>
 <dialog id="install-dialog" class="install-dialog" aria-labelledby="install-title"><div class="dialog-bar"><span class="eyebrow">A home for your curiosity</span><button type="button" id="install-close" class="icon-button" aria-label="Close installation help"><span aria-hidden="true">✕</span></button></div><div class="dialog-body"><div class="install-brand"><img src="./icons/icon-192.png" width="72" height="72" alt=""><div><p class="eyebrow">Take WonderBrain with you</p><h2 id="install-title">Install WonderBrain.</h2></div></div><p>Add WonderBrain to your home screen. It opens like an app and works offline.</p><p id="offline-state" class="install-state" role="status" aria-live="polite">Preparing offline access…</p><button type="button" id="install-confirm" class="button" hidden>Install WonderBrain <span aria-hidden="true">↗</span></button><p id="install-result" class="install-result" role="status" aria-live="polite" hidden></p><section class="install-help" aria-labelledby="install-steps-title"><div class="install-help-title"><h3 id="install-steps-title">Add to your Home screen</h3><span id="install-device-note" class="install-device-note" hidden></span></div><div class="install-tabs" role="group" aria-label="Choose your phone"><button type="button" class="install-tab" data-install-platform="ios" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 5h3"/></svg>iPhone / iPad</button><button type="button" class="install-tab" data-install-platform="android" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg>Android</button></div><div class="install-panel" data-install-panel="ios"><ol class="install-steps-list" role="list"><li>Open this page in <strong>Safari</strong>. If you are in another app, copy the link into Safari first.</li><li>Tap the <strong>Share</strong> button (the square with an up arrow).</li><li>Scroll down and tap <strong>Add to Home Screen</strong>.</li><li>Turn on <strong>Open as Web App</strong> if you see it, then tap <strong>Add</strong>.</li></ol></div><div class="install-panel" data-install-panel="android" hidden><ol class="install-steps-list" role="list"><li>Open this page in <strong>Chrome</strong>. If you are in another app, copy the link into Chrome first.</li><li>Tap the <strong>⋮</strong> menu in the top corner.</li><li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>Tap <strong>Install</strong> if asked, then <strong>Add</strong>. If you already have an old shortcut with the Chrome badge, remove it after the new app appears.</li></ol></div></section><p class="install-hint">Installation steps depend on your browser and phone. The app cannot add the icon for you; you must confirm the final step in Safari or Chrome.</p></div></dialog>
 <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 <script>
@@ -1682,7 +1763,10 @@ function mountGames(container) {
     [...tabs.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     panel.innerHTML = `<h2 class="game-title" tabindex="-1">${escape(games[index].name)}</h2><div class="game-content"></div><p class="game-feedback" role="status" aria-live="polite" aria-atomic="true"></p>`;
     games[index].play(panel.querySelector('.game-content'), panel.querySelector('.game-feedback'));
-    if (focus) panel.querySelector('h3').focus();
+    if (focus) {
+      panel.querySelector('.game-title')?.focus({preventScroll:true});
+      if (panel.getBoundingClientRect().top > window.innerHeight * 0.55) panel.scrollIntoView({block:'start', inline:'nearest', behavior: scrollMode()});
+    }
   }
   function action(label, onClick, extraClass = '') {
     const button = document.createElement('button');
@@ -1707,21 +1791,63 @@ function mountGames(container) {
     else status.scrollIntoView({block: 'center', inline: 'nearest', behavior: scrollMode()});
   }
   function quiz(host, status) {
-    const pool = shuffle(KNOWLEDGE).slice(0, 5);
     const subjects = [...new Set(KNOWLEDGE.map(entry => entry.subject))];
-    let index = 0, score = 0;
-    host.innerHTML = '<p class="game-instructions">Read a discovery, then choose its subject. Five questions, no clock. Each answer opens a little more of the story, shown just below the choices.</p><div class="quiz-question"></div><div class="game-actions quiz-actions"></div>';
-    placeFeedback(host, status, '.quiz-actions');
-    const question = host.querySelector('.quiz-question');
-    const actions = host.querySelector('.quiz-actions');
+    const missedEntries = () => state.games.missed.quiz.map(id => byId.get(id)).filter(Boolean);
+    const savedEntries = () => state.saved.map(id => byId.get(id)).filter(Boolean);
+    let pool = [], index = 0, score = 0, mode = 'normal', question = null, actions = null;
+
+    function menu(focus) {
+      pool = []; index = 0; score = 0; question = null; actions = null;
+      status.textContent = '';
+      const missedCount = missedEntries().length, savedCount = savedEntries().length;
+      const records = [bestDescription('quiz'), `Missed: ${missedCount}`, `Saved topics: ${savedCount}`].filter(Boolean);
+      host.innerHTML = `<h3 tabindex="-1">Choose your quiz round</h3><p class="game-instructions">Read a discovery, then choose its subject. Five questions, no clock. Each answer opens a little more of the story, shown just below the choices.</p><div class="game-record">${records.map(text => `<span class="pill">${escape(text)}</span>`).join('')}</div><div class="game-actions quiz-actions"></div>`;
+      actions = host.querySelector('.quiz-actions');
+      placeFeedback(host, status, '.quiz-actions');
+      actions.append(action('Start a 5-question round', () => start('normal', true)));
+      if (missedCount) actions.append(action(`Practice missed (${missedCount})`, () => start('missed', true), 'secondary'));
+      if (savedCount) actions.append(action(`Review saved (${savedCount})`, () => start('saved', true), 'secondary'));
+      if (focus) host.querySelector('h3')?.focus({preventScroll:true});
+    }
+
+    function start(selectedMode, focus) {
+      if (selectedMode === 'missed') pool = shuffle(missedEntries()).slice(0, 10);
+      else if (selectedMode === 'saved') pool = shuffle(savedEntries()).slice(0, 5);
+      else pool = shuffle(KNOWLEDGE).slice(0, 5);
+      if (!pool.length) { menu(focus); return; }
+      mode = selectedMode; index = 0; score = 0; status.textContent = '';
+      const lead = mode === 'saved' ? `Reviewing ${pool.length} saved ${pool.length === 1 ? 'topic' : 'topics'}. Choose the subject for each discovery.` : mode === 'missed' ? `Practicing ${pool.length} missed ${pool.length === 1 ? 'question' : 'questions'}. A correct answer removes it from your missed list.` : 'Read a discovery, then choose its subject. Five questions, no clock. Each answer opens a little more of the story, shown just below the choices.';
+      host.innerHTML = `<p class="game-instructions">${escape(lead)}</p><div class="quiz-question"></div><div class="game-actions quiz-actions"></div>`;
+      placeFeedback(host, status, '.quiz-actions');
+      question = host.querySelector('.quiz-question');
+      actions = host.querySelector('.quiz-actions');
+      render(focus);
+    }
+
+    function finish() {
+      if (pool.length === 5 && mode !== 'missed') recordBest('quiz', {score, total:pool.length});
+      const best = bestDescription('quiz');
+      question.innerHTML = `<h3 tabindex="-1">Round complete: ${score} of ${pool.length}</h3><p>Every answer is a new doorway. Return to Explore to follow the discoveries that caught your attention.</p>${best ? `<p class="game-best"><span class="pill">${escape(best)}</span></p>` : ''}`;
+      const missedCount = missedEntries().length, savedCount = savedEntries().length;
+      const buttons = [action('Play another round', () => start('normal', true))];
+      if (missedCount) buttons.push(action(`Practice missed (${missedCount})`, () => start('missed', true), 'secondary'));
+      if (savedCount) buttons.push(action(`Review saved (${savedCount})`, () => start('saved', true), 'secondary'));
+      buttons.push(action('Choose another quiz mode', () => menu(true), 'secondary'));
+      actions.replaceChildren(...buttons);
+      status.textContent = `Round complete. You scored ${score} out of ${pool.length}.${best ? ' ' + best + '.' : ''}`;
+      question.querySelector('h3').focus();
+    }
+
     function render(focus) {
       status.textContent = ''; actions.replaceChildren();
       const entry = pool[index];
       const choices = shuffle([entry.subject, ...shuffle(subjects.filter(subject => subject !== entry.subject)).slice(0, 3)]);
-      question.innerHTML = `<div class="game-meta"><span>Question ${index + 1} of ${pool.length}</span><span>Score: ${score}</span></div><p class="eyebrow">${escape(entry.title)}</p><p>${escape(entry.hook)}</p><fieldset><legend tabindex="-1">Which subject does this discovery belong to?</legend><div class="game-grid">${choices.map(choice => `<button class="game-option" type="button">${escape(choice)}</button>`).join('')}</div></fieldset>`;
+      const label = mode === 'normal' ? `Question ${index + 1} of ${pool.length}` : `${mode === 'saved' ? 'Saved review' : 'Missed review'} · ${index + 1} of ${pool.length}`;
+      question.innerHTML = `<div class="game-meta"><span>${label}</span><span>Score: ${score}</span></div><p class="eyebrow">${escape(entry.title)}</p><p>${escape(entry.hook)}</p><fieldset><legend tabindex="-1">Which subject does this discovery belong to?</legend><div class="game-grid">${choices.map(choice => `<button class="game-option" type="button">${escape(choice)}</button>`).join('')}</div></fieldset>`;
       question.querySelectorAll('.game-option').forEach((button, choiceIndex) => button.addEventListener('click', () => {
         const correct = choices[choiceIndex] === entry.subject;
         if (correct) score++;
+        recordAnswer('quiz', entry.id, correct);
         question.querySelectorAll('.game-option').forEach((option, optionIndex) => {
           option.disabled = true;
           if (choices[optionIndex] === entry.subject) { option.dataset.result = 'correct'; option.textContent += ' — correct'; }
@@ -1731,12 +1857,7 @@ function mountGames(container) {
         const next = action(index < pool.length - 1 ? 'Next question →' : 'See my result', () => {
           index++;
           if (index < pool.length) render(true);
-          else {
-            question.innerHTML = `<h3 tabindex="-1">Round complete: ${score} of ${pool.length}</h3><p>Every answer is a new doorway. Return to Explore to follow the discoveries that caught your attention.</p>`;
-            actions.replaceChildren(action('Play another round', () => { quiz(host, status); host.querySelector('legend').focus(); }));
-            status.textContent = `Round complete. You scored ${score} out of ${pool.length}.`;
-            question.querySelector('h3').focus();
-          }
+          else finish();
         });
         const explore = document.createElement('a');
         explore.className = 'button secondary'; explore.href = '#topic=' + encodeURIComponent(entry.id);
@@ -1745,7 +1866,11 @@ function mountGames(container) {
       }));
       if (focus) { question.querySelector('legend').focus({preventScroll: true}); question.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: scrollMode()}); }
     }
-    render(false);
+
+    const launchMode = pendingQuizMode;
+    pendingQuizMode = null;
+    if (launchMode === 'saved' && savedEntries().length) start('saved', false);
+    else menu(false);
   }
   function match(host, status) {
     const selectedEntries = [];
@@ -1755,8 +1880,9 @@ function mountGames(container) {
     }
     let left = null, right = null, pairs = 0, attempts = 0;
     const solved = new Set();
-    host.innerHTML = '<p class="game-instructions">Choose a title on the left and its matching clue on the right, in either order. Find all four pairs. Use Tab and Enter or Space; dragging is never needed.</p><div class="game-meta"><span class="match-score">0 of 4 pairs</span><span class="match-attempts">0 attempts</span></div><div class="match-columns"><div><p class="eyebrow">Discoveries</p><div class="match-stack match-left"></div></div><div><p class="eyebrow">Clues</p><div class="match-stack match-right"></div></div></div><div class="game-actions match-actions"></div>';
-    placeFeedback(host, status, '.match-actions');
+    host.innerHTML = `<p class="game-instructions">Choose a title on the left and its matching clue on the right, in either order. Find all four pairs. Use Tab and Enter or Space; dragging is never needed.</p><div class="game-meta"><span class="match-score">0 of 4 pairs</span><span class="match-attempts">0 attempts</span><span class="match-best">${escape(bestDescription('match') || 'Best: no finished round yet')}</span></div><div class="match-columns"><div><p class="eyebrow">Discoveries</p><div class="match-stack match-left"></div></div><div><p class="eyebrow">Clues</p><div class="match-stack match-right"></div></div></div><div class="game-actions match-actions"></div>`;
+    placeFeedback(host, status, '.match-columns');
+    status.classList.add('match-feedback');
     const buttons = [];
     function update() {
       buttons.forEach(({button, entry, side}) => {
@@ -1765,6 +1891,7 @@ function mountGames(container) {
       });
     }
     function choose(entry, side) {
+      buttons.forEach(({button}) => { if (button.dataset.result === 'wrong') delete button.dataset.result; });
       if (side === 'left') left = left === entry.id ? null : entry.id;
       else right = right === entry.id ? null : entry.id;
       update();
@@ -1773,13 +1900,22 @@ function mountGames(container) {
       if (left === right) {
         solved.add(left); pairs++;
         status.textContent = `Matched: ${entry.title}. ${pairs} of 4 pairs found.`;
-      } else status.textContent = 'Those cards describe different discoveries. Try another pair.';
+      } else {
+        status.textContent = 'Those cards describe different discoveries. Try another pair.';
+        const leftCard = buttons.find(item => item.side === 'left' && item.entry.id === left);
+        const rightCard = buttons.find(item => item.side === 'right' && item.entry.id === right);
+        if (leftCard) leftCard.button.dataset.result = 'wrong';
+        if (rightCard) rightCard.button.dataset.result = 'wrong';
+      }
       left = null; right = null; update();
       host.querySelector('.match-score').textContent = `${pairs} of 4 pairs`;
       host.querySelector('.match-attempts').textContent = `${attempts} ${attempts === 1 ? 'attempt' : 'attempts'}`;
       if (pairs === 4) {
-        status.textContent = `All four connected! You found every pair in ${attempts} attempts.`;
-        const replay = action('Deal another set', () => { status.textContent = ''; match(host, status); host.querySelector('.game-option').focus(); });
+        recordBest('match', {attempts});
+        const best = bestDescription('match');
+        host.querySelector('.match-best').textContent = best;
+        status.textContent = `All four connected! You found every pair in ${attempts} attempts. ${best}.`;
+        const replay = action('Deal another set', () => { status.textContent = ''; match(host, status); host.querySelector('.game-option')?.focus(); });
         host.querySelector('.match-actions').append(replay); replay.focus();
       } else if (solved.has(entry.id)) {
         buttons.find(item => item.side === 'left' && !solved.has(item.entry.id)).button.focus();
@@ -1801,7 +1937,7 @@ function mountGames(container) {
     ];
     let order = shuffle(events), moves = 0, revealed = false;
     if (order.every((event, index) => event === events[index])) [order[0], order[1]] = [order[1], order[0]];
-    host.innerHTML = '<p class="game-instructions">Arrange five milestones from earliest at the top to latest at the bottom. Use the Up and Down buttons. Check your order whenever you like; checking also reveals the years.</p><p class="muted timeline-count">0 moves</p><ol class="timeline-list"></ol><div class="game-actions timeline-actions"></div><p class="game-sources">Date sources: '+events.map(event => `<a href="${escape(event.source)}" target="_blank" rel="noopener noreferrer">${escape(event.label)} ↗</a>`).join(' ')+'</p>';
+    host.innerHTML = '<p class="game-instructions">Arrange five milestones from earliest at the top to latest at the bottom. Use the Up and Down buttons. Check your order whenever you like; checking also reveals the years.</p><p class="muted timeline-meta"><span class="timeline-count">0 moves</span><span class="timeline-best">'+escape(bestDescription('timeline') || 'Best: no finished round yet')+'</span></p><ol class="timeline-list"></ol><div class="game-actions timeline-actions"></div><p class="game-sources">Date sources: '+events.map(event => `<a href="${escape(event.source)}" target="_blank" rel="noopener noreferrer">${escape(event.label)} ↗</a>`).join(' ')+'</p>';
     placeFeedback(host, status, '.timeline-actions');
     const list = host.querySelector('.timeline-list');
     function render(focusId, direction) {
@@ -1825,7 +1961,12 @@ function mountGames(container) {
     actions.append(action('Check & reveal years', () => {
       const correct = order.every((event, index) => event.id === events[index].id);
       revealed = true; render();
-      status.textContent = correct ? `Chronology complete! All five milestones are in order. You used ${moves} moves.` : 'A few milestones are out of order. The years are now visible to help you rearrange them.';
+      if (correct) {
+        recordBest('timeline', {moves});
+        const best = bestDescription('timeline');
+        host.querySelector('.timeline-best').textContent = best;
+        status.textContent = `Chronology complete! All five milestones are in order. You used ${moves} moves. ${best}.`;
+      } else status.textContent = 'A few milestones are out of order. The years are now visible to help you rearrange them.';
     }), action('Shuffle & restart', () => { status.textContent = ''; timeline(host, status); host.querySelector('.timeline-list button:not(:disabled)').focus(); }, 'secondary'));
     render();
   }
@@ -1837,8 +1978,8 @@ function mountGames(container) {
       {name:'Methane',formula:'CH₄',counts:{H:4,C:1,N:0,O:0},note:'Methane contains one carbon atom and four hydrogen atoms per molecule.'}
     ];
     const elements = [{symbol:'H',name:'Hydrogen'},{symbol:'C',name:'Carbon'},{symbol:'N',name:'Nitrogen'},{symbol:'O',name:'Oxygen'}];
-    let targetIndex = 0, counts = {H:0,C:0,N:0,O:0}, completed = false;
-    host.innerHTML = '<p class="game-instructions">Decode each formula by adding the right number of atoms. A small subscript tells you how many; no subscript means one. This is an atom-count puzzle, not a guide to chemical reactions.</p><div class="lab-round"></div><div class="atom-grid"></div><p class="formula-display"><span class="sr-only">Your atom counts: </span><span class="formula-value"></span></p><div class="game-actions lab-actions"></div>';
+    let targetIndex = 0, counts = {H:0,C:0,N:0,O:0}, completed = false, mistakes = 0;
+    host.innerHTML = `<p class="game-instructions">Decode each formula by adding the right number of atoms. A small subscript tells you how many; no subscript means one. This is an atom-count puzzle, not a guide to chemical reactions.</p><p class="game-best"><span class="pill">${escape(bestDescription('lab') || 'Best: no finished lab yet')}</span></p><div class="lab-round"></div><div class="atom-grid"></div><p class="formula-display"><span class="sr-only">Your atom counts: </span><span class="formula-value"></span></p><div class="game-actions lab-actions"></div>`;
     placeFeedback(host, status, '.lab-actions');
     const round = host.querySelector('.lab-round');
     const grid = host.querySelector('.atom-grid');
@@ -1850,14 +1991,17 @@ function mountGames(container) {
         const next = action(targetIndex < targets.length - 1 ? 'Next molecule →' : 'Finish lab', () => {
           if (targetIndex < targets.length - 1) { targetIndex++; resetRound(true); }
           else {
-            round.innerHTML = '<h3 tabindex="-1">Lab complete: four formulas decoded</h3><p>You can now read atom counts in H₂O, CO₂, NH₃, and CH₄.</p>';
+            recordBest('lab', {mistakes});
+            const best = bestDescription('lab');
+            host.querySelector('.game-best .pill').textContent = best;
+            round.innerHTML = `<h3 tabindex="-1">Lab complete: four formulas decoded</h3><p>You can now read atom counts in H₂O, CO₂, NH₃, and CH₄.</p><p class="game-best"><span class="pill">${escape(best)}</span></p>`;
             grid.replaceChildren(); host.querySelector('.formula-value').textContent = '';
-            actions.replaceChildren(action('Play the lab again', () => { status.textContent = ''; lab(host, status); host.querySelector('h3').focus(); }));
-            status.textContent = 'Lab complete. All four formulas decoded.'; round.querySelector('h3').focus();
+            actions.replaceChildren(action('Play the lab again', () => { status.textContent = ''; lab(host, status); host.querySelector('h3')?.focus(); }));
+            status.textContent = `Lab complete. All four formulas decoded. ${best}.`; round.querySelector('h3').focus();
           }
         });
-        actions.append(next); next.focus();
-      } else status.textContent = 'Not quite. Compare every element with the target formula, including any extra atoms you added.';
+        actions.append(next); next.focus({preventScroll:true}); revealFeedback(status, actions);
+      } else { mistakes++; status.textContent = 'Not quite. Compare every element with the target formula, including any extra atoms you added.'; }
     });
     const clear = action('Clear atoms', () => { counts = {H:0,C:0,N:0,O:0}; sync(); status.textContent = 'All atom counts cleared.'; }, 'secondary');
     function sync() {
@@ -1927,15 +2071,15 @@ function mountGames(container) {
       {prompt:'Pedo mellon a minno', answer:'Speak, friend, and enter', wrong:['Speak softly and wait','Open the gate, stranger','Friend, come and eat'], note:'This is the inscription on the Doors of Durin at Moria: “Speak, friend, and enter”.'},
       {prompt:'Cuio i Pheriain anann', answer:'May the Halflings live long', wrong:['The Halflings are coming','Halflings, go home','Many happy returns'], note:'Cuio “live!” + i Pheriain “the Halflings” (a nasal mutation of Periain) + anann “long”. The cry appears in The Lord of the Rings.'}
     ];
-    const rounds = [
-      ...shuffle(words).slice(0, 3).map(item => ({kind:'Word', eyebrow:'Sindarin word', prompt:item.prompt, legend:'What does this word mean?', answer:item.answer, wrong:item.wrong, note:item.note})),
-      ...shuffle(plurals).slice(0, 2).map(item => ({kind:'Plural', eyebrow:`${item.base} “${item.meaning}”`, prompt:'Singular → plural', legend:'Choose the Sindarin plural.', answer:item.answer, wrong:item.wrong, note:item.note})),
-      ...shuffle(mutations).slice(0, 3).map(item => ({kind:'Soft mutation', eyebrow:`“${item.meaning}” with the article i`, prompt:item.base, legend:'Choose the correct form after the singular article i (“the”).', answer:item.answer, wrong:item.wrong, note:item.note})),
-      ...shuffle(phrases).slice(0, 2).map(item => ({kind:'Phrase', eyebrow:'Sindarin phrase', prompt:item.prompt, legend:'What does this phrase mean?', answer:item.answer, wrong:item.wrong, note:item.note}))
+    const slug = value => normalize(value).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    const bank = [
+      ...words.map(item => ({...item, id:'word:' + slug(item.prompt), kind:'Word', eyebrow:'Sindarin word', prompt:item.prompt, legend:'What does this word mean?'})),
+      ...plurals.map(item => ({...item, id:'plural:' + slug(item.base), kind:'Plural', eyebrow:`${item.base} “${item.meaning}”`, prompt:'Singular → plural', legend:'Choose the Sindarin plural.'})),
+      ...mutations.map(item => ({...item, id:'mutation:' + slug(item.base), kind:'Soft mutation', eyebrow:`“${item.meaning}” with the article i`, prompt:item.base, legend:'Choose the correct form after the singular article i (“the”).'})),
+      ...phrases.map(item => ({...item, id:'phrase:' + slug(item.prompt), kind:'Phrase', eyebrow:'Sindarin phrase', prompt:item.prompt, legend:'What does this phrase mean?'}))
     ];
-    let index = 0, score = 0;
-    host.innerHTML = `<p class="game-instructions">Learn a little Sindarin, the Grey-elven tongue of Tolkien’s Middle-earth. Ten short questions cover words, plurals, the soft mutation and real phrases. There is no clock, and each answer explains the rule.</p>
-      <details class="sindarin-guide"><summary>Open the Sindarin quick reference</summary>
+    const bankById = new Map(bank.map(item => [item.id, item]));
+    const guideHTML = `<details class="sindarin-guide"><summary>Open the Sindarin quick reference</summary>
         <p><strong>Soft mutation after i (“the”, singular):</strong> p → b, t → d, c → g, b → v, d → dh, g is lost, m → v, s → h, h → ch.</p>
         <ul class="sindarin-list">
           <li>peth “word” → i beth “the word”</li>
@@ -1950,20 +2094,62 @@ function mountGames(container) {
         </ul>
         <p><strong>Plurals</strong> often change the last vowel and may add i: edhel → edhil, orch → yrch, naug → noeg, perian → periain, amon → emyn, adan → edain. The plural article <em>in</em> causes nasal mutation (p → ph, t → th, c → ch), as in <em>i Pheriannath</em>, “the Halflings”.</p>
         <p>There is no indefinite article: <em>adan</em> is “a man”, while <em>i adan</em> is “the man”. Tolkien revised his Elvish languages throughout his life, so some forms are attested in his published works, some in his notes, and some are modern reconstructions.</p>
-      </details>
-      <div class="sindarin-question"></div><div class="game-actions sindarin-actions"></div>
-      <p class="game-sources">Sindarin references: <a href="https://eldamo.org/content/words/word-1765108261.html" target="_blank" rel="noopener noreferrer">Eldamo: basic grammar ↗</a> <a href="https://eldamo.org/content/words/word-3345651089.html" target="_blank" rel="noopener noreferrer">Eldamo: soft mutation ↗</a> <a href="https://ardalambion.net/sindarin.htm" target="_blank" rel="noopener noreferrer">Ardalambion: Sindarin ↗</a></p>`;
-    placeFeedback(host, status, '.sindarin-actions');
-    const question = host.querySelector('.sindarin-question');
-    const actions = host.querySelector('.sindarin-actions');
+      </details>`;
+    const sourcesHTML = `<p class="game-sources">Sindarin references: <a href="https://eldamo.org/content/words/word-1765108261.html" target="_blank" rel="noopener noreferrer">Eldamo: basic grammar ↗</a> <a href="https://eldamo.org/content/words/word-3345651089.html" target="_blank" rel="noopener noreferrer">Eldamo: soft mutation ↗</a> <a href="https://ardalambion.net/sindarin.htm" target="_blank" rel="noopener noreferrer">Ardalambion: Sindarin ↗</a></p>`;
+    let rounds = [], index = 0, score = 0, mode = 'normal', question = null, actions = null;
+    function missedItems() { return state.games.missed.sindarin.map(key => bankById.get(key)).filter(Boolean); }
+
+    function menu(focus) {
+      rounds = []; index = 0; score = 0; question = null; actions = null; status.textContent = '';
+      const missedCount = missedItems().length;
+      const records = [bestDescription('sindarin'), `Missed: ${missedCount}`].filter(Boolean);
+      host.innerHTML = `<h3 tabindex="-1">Choose your Sindarin round</h3><p class="game-instructions">Learn a little Sindarin, the Grey-elven tongue of Tolkien’s Middle-earth. Ten short questions cover words, plurals, the soft mutation and real phrases. There is no clock, and each answer explains the rule.</p><div class="game-record">${records.map(text => `<span class="pill">${escape(text)}</span>`).join('')}</div><div class="game-actions sindarin-actions"></div>${guideHTML}${sourcesHTML}`;
+      actions = host.querySelector('.sindarin-actions');
+      placeFeedback(host, status, '.sindarin-actions');
+      actions.append(action('Start a 10-question round', () => start('normal', true)));
+      if (missedCount) actions.append(action(`Practice missed (${missedCount})`, () => start('missed', true), 'secondary'));
+      if (focus) host.querySelector('h3')?.focus({preventScroll:true});
+    }
+
+    function start(selectedMode, focus) {
+      if (selectedMode === 'missed') rounds = shuffle(missedItems()).slice(0, 10);
+      else rounds = [...shuffle(bank.filter(item => item.kind === 'Word')).slice(0, 3), ...shuffle(bank.filter(item => item.kind === 'Plural')).slice(0, 2), ...shuffle(bank.filter(item => item.kind === 'Soft mutation')).slice(0, 3), ...shuffle(bank.filter(item => item.kind === 'Phrase')).slice(0, 2)];
+      if (!rounds.length) { menu(focus); return; }
+      mode = selectedMode; index = 0; score = 0; status.textContent = '';
+      const lead = mode === 'missed' ? `Practicing ${rounds.length} missed ${rounds.length === 1 ? 'question' : 'questions'}. A correct answer removes it from your missed list.` : 'Learn a little Sindarin, the Grey-elven tongue of Tolkien’s Middle-earth. Ten short questions cover words, plurals, the soft mutation and real phrases. There is no clock, and each answer explains the rule.';
+      host.innerHTML = `<p class="game-instructions">${escape(lead)}</p>${guideHTML}<div class="sindarin-question"></div><div class="game-actions sindarin-actions"></div>${sourcesHTML}`;
+      placeFeedback(host, status, '.sindarin-actions');
+      question = host.querySelector('.sindarin-question');
+      actions = host.querySelector('.sindarin-actions');
+      render(focus);
+    }
+
+    function finish() {
+      if (rounds.length === 10 && mode !== 'missed') recordBest('sindarin', {score, total:rounds.length});
+      const best = bestDescription('sindarin');
+      question.innerHTML = `<h3 tabindex="-1">Round complete: ${score} of ${rounds.length}</h3><p>You have met a few Sindarin words, the plural pattern and the soft mutation. Read “Languages that grew a world” to see how Tolkien built his Elvish languages.</p>${best ? `<p class="game-best"><span class="pill">${escape(best)}</span></p>` : ''}`;
+      const explore = document.createElement('a');
+      explore.className = 'button secondary'; explore.href = '#topic=elvish';
+      explore.textContent = 'Explore Tolkien’s languages';
+      const missedCount = missedItems().length;
+      const buttons = [explore, action('Play another round', () => start('normal', true))];
+      if (missedCount) buttons.push(action(`Practice missed (${missedCount})`, () => start('missed', true), 'secondary'));
+      buttons.push(action('Choose another Sindarin mode', () => menu(true), 'secondary'));
+      actions.replaceChildren(...buttons);
+      status.textContent = `Round complete. You scored ${score} out of ${rounds.length}.${best ? ' ' + best + '.' : ''}`;
+      question.querySelector('h3').focus();
+    }
+
     function render(focus) {
       status.textContent = ''; actions.replaceChildren();
       const item = rounds[index];
       const choices = shuffle([item.answer, ...item.wrong]);
-      question.innerHTML = `<div class="game-meta"><span>Step ${index + 1} of ${rounds.length} · ${escape(item.kind)}</span><span>Score: ${score}</span></div><p class="eyebrow">${escape(item.eyebrow)}</p><p class="sindarin-prompt">${escape(item.prompt)}</p><fieldset><legend tabindex="-1">${escape(item.legend)}</legend><div class="game-grid">${choices.map(choice => `<button class="game-option" type="button">${escape(choice)}</button>`).join('')}</div></fieldset>`;
+      const label = mode === 'normal' ? `Step ${index + 1} of ${rounds.length}` : `Missed review · ${index + 1} of ${rounds.length}`;
+      question.innerHTML = `<div class="game-meta"><span>${label} · ${escape(item.kind)}</span><span>Score: ${score}</span></div><p class="eyebrow">${escape(item.eyebrow)}</p><p class="sindarin-prompt">${escape(item.prompt)}</p><fieldset><legend tabindex="-1">${escape(item.legend)}</legend><div class="game-grid">${choices.map(choice => `<button class="game-option" type="button">${escape(choice)}</button>`).join('')}</div></fieldset>`;
       question.querySelectorAll('.game-option').forEach((button, choiceIndex) => button.addEventListener('click', () => {
         const correct = choices[choiceIndex] === item.answer;
         if (correct) score++;
+        recordAnswer('sindarin', item.id, correct);
         question.querySelectorAll('.game-option').forEach((option, optionIndex) => {
           option.disabled = true;
           if (choices[optionIndex] === item.answer) { option.dataset.result = 'correct'; option.textContent += ' — correct'; }
@@ -1972,21 +2158,13 @@ function mountGames(container) {
         const next = action(index < rounds.length - 1 ? 'Next question →' : 'See my result', () => {
           index++;
           if (index < rounds.length) render(true);
-          else {
-            question.innerHTML = `<h3 tabindex="-1">Round complete: ${score} of ${rounds.length}</h3><p>You have met a few Sindarin words, the plural pattern and the soft mutation. Read “Languages that grew a world” to see how Tolkien built his Elvish languages.</p>`;
-            const explore = document.createElement('a');
-            explore.className = 'button secondary'; explore.href = '#topic=elvish';
-            explore.textContent = 'Explore Tolkien’s languages';
-            actions.replaceChildren(explore, action('Play another round', () => { sindarin(host, status); host.querySelector('.sindarin-guide').open = true; host.querySelector('legend').focus(); }));
-            status.textContent = `Round complete. You scored ${score} out of ${rounds.length}.`;
-            question.querySelector('h3').focus();
-          }
+          else finish();
         });
         actions.append(next); next.focus({preventScroll: true}); revealFeedback(status, actions);
       }));
       if (focus) { question.querySelector('legend').focus({preventScroll: true}); question.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: scrollMode()}); }
     }
-    render(false);
+    menu(false);
   }
   select(0, false);
 }
@@ -2083,14 +2261,135 @@ const subjectColors = {
 };
 const featuredIds = ['shark-whale-shark','starlight','elvish','black-holes','membranes','rosetta','entanglement','water','language-change','d20','shark-electroreception','immune-memory'];
 const orderedKnowledge = [...featuredIds.map(id => byId.get(id)).filter(Boolean),...KNOWLEDGE.filter(entry => !featuredIds.includes(entry.id))];
+const GUIDED_PATHS = [
+  {
+    id:'how-languages-change', title:'How languages change', eyebrow:'Language & time',
+    summary:'Every living language shifts. Follow the small changes that turn one tongue into many.',
+    steps:[
+      {id:'language-change', why:'Begin with the everyday changes that slowly reshape a language.'},
+      {id:'phonemes', why:'See how small sound differences carry meaning, and why their edges can move.'},
+      {id:'typology-phonology', why:'Compare the sound systems different languages choose.'},
+      {id:'typology-morphology', why:'Look at how some languages pack grammar inside a single word.'},
+      {id:'mapudungun-contact', why:'Follow centuries of contact between Mapudungun and Spanish.'},
+      {id:'typology-fieldwork', why:'Finish with how researchers check what speakers really say.'}
+    ],
+    activity:{title:'Predict a small change', prompt:'Pick a word you say every day. Say it quickly ten times. Which sound blurs or drops? Write one sentence about how it might sound in 200 years.', hint:'Many unstressed sounds weaken over time. There is no single right answer; clear context often keeps the meaning.'}
+  },
+  {
+    id:'stuff-things-are-made-of', title:'The stuff things are made of', eyebrow:'Cosmos & matter',
+    summary:'From one molecule to the elements forged in stars, trace what matter is and how it changes.',
+    steps:[
+      {id:'water', why:'Start with one familiar molecule whose shape explains its strange behavior.'},
+      {id:'periodic-table', why:'See how the number of protons sorts every element into a map.'},
+      {id:'stellar-fusion', why:'Look inside stars, where lighter nuclei fuse into heavier ones.'},
+      {id:'catalysts', why:'Discover how a reaction can take a faster route without using up the helper.'},
+      {id:'radiocarbon', why:'Use an unstable atom as a clock for wood, bone, and seeds.'},
+      {id:'quantum-clocks', why:'End with atoms used as steady clocks.'}
+    ],
+    activity:{title:'Name the atoms around you', prompt:'Choose an everyday object. Name one element in it and write one sentence about what those atoms are doing.', hint:'Glass contains silicon and oxygen; a pencil has carbon in its graphite; table salt is sodium and chlorine.'}
+  },
+  {
+    id:'sharks-beyond-the-teeth', title:'Sharks beyond the teeth', eyebrow:'Life & oceans',
+    summary:'Meet filter feeders, electric hunters, slow giants, and the many ways a shark can live.',
+    steps:[
+      {id:'shark-whale-shark', why:'Begin with the largest living fish, which eats by filtering tiny prey from the water.'},
+      {id:'shark-electroreception', why:'Find out how a shark senses the weak electric signals of hidden fish.'},
+      {id:'shark-hammerhead', why:'Ask what a wide, hammer-shaped head can do for finding food or sensing the sea.'},
+      {id:'shark-greenland', why:'Meet a shark whose lifespan may run for centuries, with real uncertainty.'},
+      {id:'shark-reproduction', why:'See why shark pups do not all arrive the same way.'},
+      {id:'shark-teeth-lineage', why:'Read a long evolutionary story in fossil teeth, and note what teeth cannot tell.'},
+      {id:'shark-ocean-roles', why:'Finish by seeing sharks as different players in the food web.'}
+    ],
+    activity:{title:'Separate fact from open question', prompt:'Choose one shark from this path. Write one sentence that is a fact from its article and one question the article leaves open.', hint:'Good questions often come from limits in the evidence, like the wide age range for Greenland sharks.'}
+  },
+  {
+    id:'how-we-read-the-past', title:'How we read the past', eyebrow:'Language & time',
+    summary:'Layers, atoms, lasers, and old scripts each give a clue about people who left no clear date.',
+    steps:[
+      {id:'stratigraphy', why:'Start underground, where layers usually put older material below newer material.'},
+      {id:'radiocarbon', why:'Add a clock made by a radioactive form of carbon inside old wood.'},
+      {id:'lidar-sites', why:'See how laser pulses map hidden structures beneath forest cover.'},
+      {id:'rosetta', why:'Switch from objects to writing, with a repeated decree in three scripts.'},
+      {id:'printing', why:'Follow how printing spread texts in more than one part of the world.'},
+      {id:'ice-cores', why:'End with long climate records trapped in ice.'}
+    ],
+    activity:{title:'Date an object without a label', prompt:'Choose one object near you. Name two clues that could help date it without a label, and one clue that could mislead.', hint:'Material, wear, design, and where it was found can help. A new object can look old, so one clue is rarely enough.'}
+  },
+  {
+    id:'body-builds-a-defense', title:'How your body builds a defense', eyebrow:'Life & oceans',
+    summary:'From a cell’s border to immune memory, follow the layers that keep a living body safe.',
+    steps:[
+      {id:'membranes', why:'Begin with the border that lets a cell control what enters and leaves.'},
+      {id:'ribosomes', why:'See how a cell reads a message and builds a protein.'},
+      {id:'mitochondria', why:'Look at the compartments that turn energy into a usable form.'},
+      {id:'innate', why:'Meet the defenses that act before an invader has a familiar name.'},
+      {id:'adaptive', why:'See how a later response is shaped around details of a particular target.'},
+      {id:'immune-memory', why:'Finish with how a past encounter changes the next response.'}
+    ],
+    activity:{title:'Explain immune memory', prompt:'A vaccine gives the immune system a safe preview of a target. Explain why a second exposure can be met faster. Use the word “memory” once.', hint:'Vaccination prompts a first response and leaves long-lived immune cells. Those cells can respond faster and more strongly when the real target appears.'}
+  },
+  {
+    id:'build-a-world-roll-the-dice', title:'Build a world, roll the dice', eyebrow:'Imagined worlds',
+    summary:'Start with a dice roll, then see how rules, myths, and languages make a fictional world feel real.',
+    steps:[
+      {id:'d20', why:'Start with a twenty-sided die and the uncertainty it brings to a shared story.'},
+      {id:'dnd-magic', why:'See how categories organize a huge imaginary possibility space.'},
+      {id:'dnd-dragons', why:'Look at how a familiar fantasy idea can start a story without fixing every detail.'},
+      {id:'heros-journey', why:'Test a famous pattern for heroic stories against the scholars who question it.'},
+      {id:'fellowship', why:'Move from story shape to a choice about power and good intentions.'},
+      {id:'elvish', why:'End with invented languages given histories as deep as the world around them.'}
+    ],
+    activity:{title:'Change one rule', prompt:'Pick one rule from a game you know. Change one word in the rule so it creates a new problem for the players. Describe what they would try next.', hint:'For example, changing when a spell can be cast changes the choices around it. The best change creates a new decision, not just a bigger number.'}
+  }
+];
+function localDayKey(date = new Date()) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+function todaysEntry(date = new Date()) {
+  const day = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
+  return orderedKnowledge[((day % orderedKnowledge.length) + orderedKnowledge.length) % orderedKnowledge.length];
+}
+function readingMinutes(entry) {
+  return Math.max(1, Math.ceil((entry.body.join(' ').split(/\s+/).length + entry.hook.split(/\s+/).length) / 180));
+}
+const SINDARIN_MISSED_KEY = /^(?:word|plural|mutation|phrase):/;
+function normalizeGames(raw) {
+  const games = {best:{}, missed:{quiz:[], sindarin:[]}};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return games;
+  const best = raw.best && typeof raw.best === 'object' && !Array.isArray(raw.best) ? raw.best : {};
+  const scoreOk = value => value && Number.isInteger(value.score) && Number.isInteger(value.total) && value.score >= 0 && value.total > 0 && value.total <= 10 && value.score <= value.total;
+  if (scoreOk(best.quiz)) games.best.quiz = {score:best.quiz.score, total:best.quiz.total};
+  if (scoreOk(best.sindarin)) games.best.sindarin = {score:best.sindarin.score, total:best.sindarin.total};
+  if (best.match && Number.isInteger(best.match.attempts) && best.match.attempts >= 4 && best.match.attempts <= 1000) games.best.match = {attempts:best.match.attempts};
+  if (best.timeline && Number.isInteger(best.timeline.moves) && best.timeline.moves >= 0 && best.timeline.moves <= 500) games.best.timeline = {moves:best.timeline.moves};
+  if (best.lab && Number.isInteger(best.lab.mistakes) && best.lab.mistakes >= 0 && best.lab.mistakes <= 500) games.best.lab = {mistakes:best.lab.mistakes};
+  const missed = raw.missed && typeof raw.missed === 'object' && !Array.isArray(raw.missed) ? raw.missed : {};
+  const quizIds = Array.isArray(missed.quiz) ? missed.quiz : [];
+  const sindarinIds = Array.isArray(missed.sindarin) ? missed.sindarin : [];
+  games.missed.quiz = [...new Set(quizIds.filter(id => typeof id === 'string' && byId.has(id)))].slice(0, 94);
+  games.missed.sindarin = [...new Set(sindarinIds.filter(id => typeof id === 'string' && id.length <= 80 && SINDARIN_MISSED_KEY.test(id)))].slice(0, 80);
+  return games;
+}
+function normalizePositions(raw) {
+  const positions = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return positions;
+  for (const [id, index] of Object.entries(raw)) {
+    if (byId.has(id) && Number.isInteger(index) && index >= 0 && index <= 50) positions[id] = index;
+  }
+  return positions;
+}
+function normalizeDaily(raw) {
+  const today = localDayKey();
+  return raw && typeof raw === 'object' && raw.date === today ? {date:today, ideaRead:raw.ideaRead === true, quizDone:raw.quizDone === true} : {date:today, ideaRead:false, quizDone:false};
+}
 const STORE_KEY = 'wonderbrain-v3.1';
 let storageAvailable = true;
-const defaults = {saved:[], read:[], lastId:null, settings:{theme:'system', text:'standard', contrast:false, spacing:false, motion:false}};
+const defaults = {saved:[], read:[], lastId:null, settings:{theme:'system', text:'standard', contrast:false, spacing:false, motion:false}, games:{best:{},missed:{quiz:[],sindarin:[]}}, positions:{}, daily:{date:localDayKey(),ideaRead:false,quizDone:false}};
 let state;
 try {
   const raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
   const read = [...new Set((Array.isArray(raw?.read) ? raw.read : []).filter(id => byId.has(id)))];
-  state = {saved:[...new Set((Array.isArray(raw?.saved) ? raw.saved : []).filter(id => byId.has(id)))], read, lastId:byId.has(raw?.lastId) ? raw.lastId : (read.length ? read[read.length - 1] : null), settings:{...defaults.settings}};
+  state = {saved:[...new Set((Array.isArray(raw?.saved) ? raw.saved : []).filter(id => byId.has(id)))], read, lastId:byId.has(raw?.lastId) ? raw.lastId : (read.length ? read[read.length - 1] : null), settings:{...defaults.settings}, games:normalizeGames(raw?.games), positions:normalizePositions(raw?.positions), daily:normalizeDaily(raw?.daily)};
   const settings = raw?.settings;
   if (settings && typeof settings === 'object') {
     if (['system','light','dark'].includes(settings.theme)) state.settings.theme = settings.theme;
@@ -2099,6 +2398,13 @@ try {
   }
 } catch { state = structuredClone(defaults); storageAvailable = false; }
 let currentView = 'explore';
+let currentPathId = null;
+let pendingQuizMode = null;
+let speechActiveId = null;
+let speechRunning = false;
+let speechToken = 0;
+let positionSaveTimer = null;
+let renderedDay = null;
 let currentSubject = 'All subjects';
 let currentFamily = 'all';
 let visibleLimit = 12;
@@ -2128,6 +2434,76 @@ function persist() {
   catch { storageAvailable = false; }
   $('#storage-status').textContent = storageAvailable ? 'Your collection and settings stay in this browser. No account needed.' : 'Browser storage is unavailable. Your collection works for this visit; it may not be kept after you leave.';
 }
+function ensureDaily() {
+  const today = localDayKey();
+  if (!state.daily || state.daily.date !== today) { state.daily = {date:today, ideaRead:false, quizDone:false}; persist(); }
+  return state.daily;
+}
+function updateDailyGoalUI() {
+  const card = $('#today-card');
+  if (!card || !card.children.length) return;
+  const daily = ensureDaily();
+  let doneCount = 0;
+  for (const li of $$('[data-daily-item]', card)) {
+    const done = li.dataset.dailyItem === 'idea' ? daily.ideaRead : daily.quizDone;
+    if (done) doneCount++;
+    li.classList.toggle('done', done);
+    li.querySelector('.daily-check').textContent = done ? '✓' : '○';
+    const label = li.dataset.dailyItem === 'idea' ? 'Read today’s idea' : 'Answer one quiz question';
+    li.setAttribute('aria-label', `${label}: ${done ? 'done' : 'not done'}`);
+  }
+  const status = $('#today-status', card);
+  if (status) status.textContent = doneCount === 2 ? 'Today’s goal is complete. Nicely done.' : `${doneCount} of 2 done today.`;
+}
+function renderToday() {
+  const card = $('#today-card');
+  if (!card) return;
+  renderedDay = localDayKey();
+  const entry = todaysEntry();
+  card.innerHTML = `<div class="today-copy"><p class="eyebrow">Today’s idea · ${escapeHTML(entry.subject)}</p><h2 id="today-title">${escapeHTML(entry.title)}</h2><p>${escapeHTML(entry.hook)}</p><div class="today-actions"><button type="button" class="button" id="today-open" data-today-open="${entry.id}">Open today’s idea <span aria-hidden="true">→</span></button><span class="pill">${readingMinutes(entry)} min read</span></div></div><aside class="today-goal" aria-labelledby="today-goal-title"><p class="eyebrow" id="today-goal-title">Today’s small goal</p><ul class="daily-goal"><li data-daily-item="idea"><span class="daily-check" aria-hidden="true">○</span><span>Read today’s idea</span></li><li data-daily-item="quiz"><span class="daily-check" aria-hidden="true">○</span><span>Answer one quiz question</span></li></ul><p class="today-status" id="today-status" role="status"></p></aside>`;
+  updateDailyGoalUI();
+}
+function syncToday() {
+  if (!renderedDay) { renderToday(); return; }
+  if (renderedDay !== localDayKey()) renderToday(); else updateDailyGoalUI();
+}
+function markDailyIdea(id) {
+  const entry = todaysEntry();
+  if (!entry || entry.id !== id) return;
+  const daily = ensureDaily();
+  if (!daily.ideaRead) { daily.ideaRead = true; persist(); updateDailyGoalUI(); }
+}
+function bestDescription(key) {
+  const best = state.games.best[key];
+  if (!best) return '';
+  if (key === 'quiz' || key === 'sindarin') return `Best round: ${best.score} of ${best.total}`;
+  if (key === 'match') return `Best: ${best.attempts} ${best.attempts === 1 ? 'attempt' : 'attempts'}`;
+  if (key === 'timeline') return `Best: ${best.moves} ${best.moves === 1 ? 'move' : 'moves'}`;
+  if (key === 'lab') return `Best: ${best.mistakes} wrong ${best.mistakes === 1 ? 'check' : 'checks'}`;
+  return '';
+}
+function recordBest(key, result) {
+  const previous = state.games.best[key], scoreKey = key === 'quiz' || key === 'sindarin';
+  let better = !previous;
+  if (previous) {
+    if (scoreKey) better = result.score * previous.total > previous.score * result.total;
+    else if (key === 'match') better = result.attempts < previous.attempts;
+    else if (key === 'timeline') better = result.moves < previous.moves;
+    else if (key === 'lab') better = result.mistakes < previous.mistakes;
+  }
+  if (better) { state.games.best[key] = result; persist(); }
+  return better;
+}
+function recordAnswer(kind, id, correct) {
+  const list = state.games.missed[kind];
+  if (!Array.isArray(list)) return;
+  const index = list.indexOf(id);
+  if (correct) { if (index >= 0) list.splice(index, 1); }
+  else if (index === -1) list.push(id);
+  if (kind === 'quiz') ensureDaily().quizDone = true;
+  persist();
+  updateDailyGoalUI();
+}
 function applySettings() {
   const s = state.settings, root = document.documentElement;
   root.dataset.theme = s.theme === 'system' ? (systemTheme.matches ? 'dark' : 'light') : s.theme;
@@ -2152,7 +2528,7 @@ function backupDate(date) {
 }
 function exportBackup() {
   const now = new Date();
-  const backup = {app: 'WonderBrain', format: BACKUP_FORMAT, exportedAt: now.toISOString(), saved: [...state.saved], read: [...state.read], lastId: state.lastId, settings: {...state.settings}};
+  const backup = {app: 'WonderBrain', format: BACKUP_FORMAT, exportedAt: now.toISOString(), saved: [...state.saved], read: [...state.read], lastId: state.lastId, settings: {...state.settings}, games: {best: {...state.games.best}, missed: {quiz: [...state.games.missed.quiz], sindarin: [...state.games.missed.sindarin]}}, positions: {...state.positions}, daily: {...ensureDaily()}};
   try {
     const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], {type: 'application/json'}));
     const link = document.createElement('a');
@@ -2163,7 +2539,7 @@ function exportBackup() {
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
     const readCount = state.read.length;
-    setBackupStatus(`Backup file created with ${state.saved.length} saved and ${readCount} explored ${readCount === 1 ? 'discovery' : 'discoveries'}.`);
+    setBackupStatus(`Backup file created with ${state.saved.length} saved and ${readCount} explored ${readCount === 1 ? 'discovery' : 'discoveries'}, plus game results, reading places, and display settings.`);
   } catch {
     setBackupStatus('Could not create the backup file. Try again. Nothing was changed.', true);
   }
@@ -2190,7 +2566,10 @@ function parseBackup(raw) {
     if (['standard', 'large', 'xlarge'].includes(raw.settings.text)) settings.text = raw.settings.text;
     for (const key of ['contrast', 'spacing', 'motion']) settings[key] = raw.settings[key] === true;
   }
-  return {saved, read, lastId, settings};
+  const games = normalizeGames(raw.games);
+  const positions = normalizePositions(raw.positions);
+  const daily = normalizeDaily(raw.daily);
+  return {saved, read, lastId, settings, games, positions, daily};
 }
 async function handleBackupFile(file) {
   if (!file) return;
@@ -2209,11 +2588,17 @@ async function handleBackupFile(file) {
   state.read = imported.read;
   state.lastId = imported.lastId;
   state.settings = imported.settings;
+  state.games = imported.games;
+  state.positions = imported.positions;
+  state.daily = imported.daily;
   applySettings();
   persist();
   renderCards();
+  renderToday();
+  if (currentView === 'games') mountGames($('#games-root'));
+  if (currentView === 'paths') renderPaths();
   const readCount = state.read.length;
-  setBackupStatus(`Backup restored: ${state.saved.length} saved and ${readCount} explored ${readCount === 1 ? 'discovery' : 'discoveries'}, plus display settings.${storageAvailable ? '' : ' Browser storage is unavailable, so this may last only for this visit.'}`);
+  setBackupStatus(`Backup restored: ${state.saved.length} saved and ${readCount} explored ${readCount === 1 ? 'discovery' : 'discoveries'}, plus display settings, game results, and reading places.${storageAvailable ? '' : ' Browser storage is unavailable, so this may last only for this visit.'}`);
 }
 function updateStats() {
   $('#saved-count').textContent = String(state.saved.length);
@@ -2223,12 +2608,14 @@ function updateStats() {
   $('#stat-read').textContent = String(state.read.length);
   $('#stat-subjects').textContent = String(new Set(state.read.map(id => byId.get(id).subject)).size);
   renderContinue();
+  updateDailyGoalUI();
+  updatePathProgress();
 }
 function card(entry) {
   const index = subjects.indexOf(entry.subject);
   const color = subjectColors[entry.subject] || 'linear-gradient(135deg,#ffe66d,#ffc53d)';
   const saved = state.saved.includes(entry.id), read = state.read.includes(entry.id);
-  const minutes = Math.max(1, Math.ceil((entry.body.join(' ').split(/\s+/).length + entry.hook.split(/\s+/).length) / 180));
+  const minutes = readingMinutes(entry);
   const symbol = entry.subject === 'Sharks' ? (SHARK_ART[entry.id] || art[5]) : art[[0,2,2,0,4,1,4,1,1,3,0,2,3,4,1,2,0,1,5][index] ?? 0];
   return `<article class="discovery-card${entry.subject === 'Sharks' ? ' shark-card' : ''}"><div class="card-art" style="--card-color:${color}"><div class="art-grid"></div><span class="card-tag">${escapeHTML(entry.subject)}</span><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">${symbol}</svg><button type="button" class="save-button" data-save="${entry.id}" aria-pressed="${saved}" aria-label="${saved ? 'Unsave' : 'Save'} ${escapeHTML(entry.title)}">${bookmarkIcon}</button></div><div class="card-content"><div class="card-meta"><span>${escapeHTML(entry.subject)}</span><span class="${read ? 'read-mark' : ''}">${read ? '✓ Explored' : minutes + ' min read'}</span></div><h3><a href="#topic=${entry.id}">${escapeHTML(entry.title)}</a></h3><p>${escapeHTML(entry.hook)}</p><div class="card-bottom"><span>${entry.links.length} connected ideas</span><a href="#topic=${entry.id}" aria-label="Explore ${escapeHTML(entry.title)}">Explore <span aria-hidden="true">↗</span></a></div></div></article>`;
 }
@@ -2250,6 +2637,8 @@ function renderCards() {
   $('#load-more').hidden = visibleLimit >= entries.length;
   $('#discovery-cards').innerHTML = entries.length ? shown.map(card).join('') : '<div class="empty"><h3>No discoveries just yet.</h3><p class="muted">Try a broader search or explore another subject.</p><button type="button" class="button secondary" data-clear>Show all discoveries</button></div>';
   $('#collection-cards').innerHTML = state.saved.length ? state.saved.map(id => card(byId.get(id))).join('') : '<div class="empty"><h3>Your next favorite idea is out there.</h3><p class="muted">Bookmark a discovery to keep it here.</p><button type="button" class="button" data-browse>Explore the library <span aria-hidden="true">↗</span></button></div>';
+  const reviewSaved = $('#review-saved');
+  if (reviewSaved) reviewSaved.hidden = state.saved.length === 0;
   renderSharks();
   updateStats();
 }
@@ -2271,14 +2660,75 @@ function updateCatalogCounts() {
   }
 }
 function clearFilters() { $('#search').value = ''; currentSubject = 'All subjects'; currentFamily = 'all'; visibleLimit = 12; renderFilters(); renderCards(); }
+function pathProgress(path) {
+  const visited = path.steps.filter(step => state.read.includes(step.id)).length;
+  return {visited, total:path.steps.length};
+}
+function updatePathProgress() {
+  const detail = $('#path-detail');
+  if (!detail || detail.hidden || !currentPathId) return;
+  const path = GUIDED_PATHS.find(item => item.id === currentPathId);
+  if (!path) return;
+  let visited = 0;
+  for (const step of path.steps) {
+    const item = detail.querySelector(`[data-path-step="${step.id}"]`);
+    if (!item) continue;
+    const done = state.read.includes(step.id);
+    if (done) visited++;
+    item.classList.toggle('visited', done);
+    const label = item.querySelector('.path-step-status');
+    if (label) label.textContent = done ? 'Explored ✓' : 'Not yet explored';
+  }
+  const summary = $('#path-progress-label', detail);
+  if (summary) summary.textContent = `${visited} of ${path.steps.length} explored`;
+}
+function renderPaths() {
+  const index = $('#path-index'), detail = $('#path-detail');
+  if (!index || !detail) return;
+  const path = currentPathId ? GUIDED_PATHS.find(item => item.id === currentPathId) : null;
+  if (!path) {
+    currentPathId = null;
+    detail.hidden = true; detail.innerHTML = ''; index.hidden = false;
+    index.innerHTML = GUIDED_PATHS.map(item => {
+      const {visited, total} = pathProgress(item);
+      const entries = item.steps.map(step => byId.get(step.id)).filter(Boolean);
+      const minutes = entries.reduce((sum, entry) => sum + readingMinutes(entry), 0);
+      const subjectCount = new Set(entries.map(entry => entry.subject)).size;
+      const label = visited === total ? 'Review path' : visited ? 'Continue path' : 'Open path';
+      return `<article class="path-card"><p class="eyebrow">${escapeHTML(item.eyebrow)}</p><h2>${escapeHTML(item.title)}</h2><p>${escapeHTML(item.summary)}</p><div class="path-card-meta"><span class="pill">${total} stops</span><span class="pill">About ${minutes} min</span><span class="pill">${subjectCount} ${subjectCount === 1 ? 'subject' : 'subjects'}</span></div><div class="path-card-footer"><span class="path-progress-text">${visited} of ${total} explored</span><button type="button" class="button${visited ? ' secondary' : ''}" data-open-path="${item.id}">${label} <span aria-hidden="true">→</span></button></div></article>`;
+    }).join('');
+    return;
+  }
+  index.hidden = true; detail.hidden = false;
+  const {visited} = pathProgress(path);
+  const entries = path.steps.map(step => byId.get(step.id)).filter(Boolean);
+  const minutes = entries.reduce((sum, entry) => sum + readingMinutes(entry), 0);
+  detail.innerHTML = `<button type="button" class="button secondary small path-back" data-path-back><span aria-hidden="true">←</span> All paths</button><div class="path-detail-head"><p class="eyebrow">Guided path · ${escapeHTML(path.eyebrow)}</p><h2 id="path-detail-title" tabindex="-1">${escapeHTML(path.title)}</h2><p>${escapeHTML(path.summary)}</p><div class="path-detail-progress"><span class="pill">${path.steps.length} stops</span><span class="pill">About ${minutes} min</span><span class="path-progress-text" id="path-progress-label">${visited} of ${path.steps.length} explored</span></div></div><ol class="path-steps">${path.steps.map((step, index) => {
+    const entry = byId.get(step.id);
+    const done = state.read.includes(step.id);
+    return `<li class="path-step${done ? ' visited' : ''}" data-path-step="${step.id}"><span class="path-step-number" aria-hidden="true">${index + 1}</span><div class="path-step-content"><a class="path-step-link" href="#topic=${step.id}">${escapeHTML(entry.title)}</a><p class="path-step-why">${escapeHTML(step.why)}</p><span class="path-step-status">${done ? 'Explored ✓' : 'Not yet explored'}</span></div></li>`;
+  }).join('')}</ol><aside class="path-activity" aria-labelledby="path-activity-title"><p class="eyebrow">Try it yourself</p><h3 id="path-activity-title">${escapeHTML(path.activity.title)}</h3><p>${escapeHTML(path.activity.prompt)}</p><details><summary>One way to think about it</summary><p>${escapeHTML(path.activity.hint)}</p></details></aside>`;
+}
+function openPath(id, focus = true) {
+  const path = GUIDED_PATHS.find(item => item.id === id);
+  if (!path) return;
+  currentPathId = id;
+  renderPaths();
+  if (focus) {
+    const title = $('#path-detail-title');
+    if (title) { title.tabIndex = -1; title.focus({preventScroll:true}); }
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+}
 function switchView(view, focus = true) {
-  if (!['explore','sharks','games','collection'].includes(view)) view = 'explore';
+  if (!['explore','paths','sharks','games','collection'].includes(view)) view = 'explore';
   currentView = view;
-  for (const name of ['explore','sharks','games','collection']) $('#' + name + '-view').hidden = name !== view;
+  for (const name of ['explore','paths','sharks','games','collection']) $('#' + name + '-view').hidden = name !== view;
   for (const button of $$('.top-nav [data-view]')) { if (button.dataset.view === view) button.setAttribute('aria-current','page'); else button.removeAttribute('aria-current'); }
   if (view === 'games') mountGames($('#games-root'));
   if (view === 'collection') renderCards();
   if (view === 'sharks') renderSharks();
+  if (view === 'paths') renderPaths();
   if (focus) { const heading = view === 'explore' ? $('#hero-title') : $('#' + view + '-title'); heading.tabIndex = -1; heading.focus({preventScroll:true}); window.scrollTo({top:0,behavior:'instant'}); }
 }
 function toggleSave(id) {
@@ -2434,11 +2884,125 @@ function startRabbitGuide(startId) {
   navigateTopic(next.id, $('[data-long-start]'));
   announce(`Long rabbit hole started. Stop 2 of ${route.length}: ${next.title}.`);
 }
+function speechSupported() {
+  return typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
+}
+function splitSpeechText(text, limit = 220) {
+  let remaining = String(text).replace(/\s+/g, ' ').trim();
+  const parts = [];
+  while (remaining.length > limit) {
+    let cut = remaining.lastIndexOf(' ', limit);
+    const windowText = remaining.slice(0, limit);
+    const punctuation = Math.max(windowText.lastIndexOf('. '), windowText.lastIndexOf('! '), windowText.lastIndexOf('? '), windowText.lastIndexOf('; '));
+    if (punctuation > limit * 0.45) cut = punctuation + 1;
+    if (cut < 60) cut = limit;
+    parts.push(remaining.slice(0, cut).trim());
+    remaining = remaining.slice(cut).trim();
+  }
+  if (remaining) parts.push(remaining);
+  return parts;
+}
+function speechChunksFor(entry) {
+  return [entry.title, entry.hook, ...entry.body, `Pause and wonder. ${entry.tryIt}`].flatMap(text => splitSpeechText(text));
+}
+function pickSpeechVoice() {
+  if (!speechSupported()) return null;
+  const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+  return voices.find(voice => /^en([-_]|$)/i.test(voice.lang) && voice.default) || voices.find(voice => /^en([-_]|$)/i.test(voice.lang)) || voices.find(voice => String(voice.lang || '').toLowerCase().startsWith('en')) || null;
+}
+function speechButtonMarkup(entry) {
+  if (!speechSupported()) return '';
+  const active = speechRunning && speechActiveId === entry.id;
+  return `<button type="button" class="button secondary article-listen" data-listen="${entry.id}" aria-pressed="${active}" aria-label="${active ? 'Stop reading aloud' : `Listen to ${escapeHTML(entry.title)}`}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg><span class="listen-label">${active ? 'Stop listening' : 'Listen'}</span></button>`;
+}
+function syncSpeechButton() {
+  const button = $('.article-listen');
+  if (!button) return;
+  const active = speechRunning && speechActiveId === button.dataset.listen;
+  const entry = byId.get(button.dataset.listen);
+  button.setAttribute('aria-pressed', String(active));
+  button.setAttribute('aria-label', active ? 'Stop reading aloud' : `Listen to ${entry ? entry.title : 'this discovery'}`);
+  const label = button.querySelector('.listen-label');
+  if (label) label.textContent = active ? 'Stop listening' : 'Listen';
+}
+function stopSpeech(notify = false) {
+  const wasActive = Boolean(speechActiveId);
+  speechToken++;
+  speechActiveId = null; speechRunning = false;
+  if (speechSupported()) { try { window.speechSynthesis.cancel(); } catch {} }
+  syncSpeechButton();
+  if (notify && wasActive) announce('Stopped reading aloud.');
+}
+function startSpeech(entry) {
+  if (!speechSupported()) { announce('This browser cannot read aloud.'); return; }
+  const chunks = speechChunksFor(entry);
+  if (!chunks.length) return;
+  speechToken++;
+  const token = speechToken;
+  try { window.speechSynthesis.cancel(); } catch {}
+  speechActiveId = entry.id; speechRunning = true;
+  syncSpeechButton();
+  let index = 0;
+  const speakNext = () => {
+    if (token !== speechToken || !speechRunning) return;
+    if (index >= chunks.length) { speechRunning = false; speechActiveId = null; syncSpeechButton(); announce('Finished reading aloud.'); return; }
+    const voice = pickSpeechVoice();
+    const utterance = new SpeechSynthesisUtterance(chunks[index++]);
+    // Let the browser pick its own matching voice. Forcing one voice can fail on some devices.
+    utterance.lang = voice && voice.lang ? voice.lang : (document.documentElement.lang || 'en');
+    utterance.onend = speakNext;
+    utterance.onerror = event => {
+      if (token !== speechToken) return;
+      if (event.error === 'canceled' || event.error === 'interrupted') return;
+      speechRunning = false; speechActiveId = null; syncSpeechButton();
+      announce('Read aloud stopped because the device voice could not continue.');
+    };
+    try { window.speechSynthesis.speak(utterance); }
+    catch { speechRunning = false; speechActiveId = null; syncSpeechButton(); announce('Read aloud is not available right now.'); }
+  };
+  speakNext();
+  if (token === speechToken && speechRunning) announce('Reading aloud. Press Stop listening to stop.');
+}
+function captureParagraphIndex() {
+  const paragraphs = $$('.article-copy p', $('#article-content'));
+  if (!paragraphs.length) return 0;
+  const bar = $('.dialog-bar', articleDialog);
+  const dialogRect = articleDialog.getBoundingClientRect();
+  const barBottom = bar ? bar.getBoundingClientRect().bottom : dialogRect.top;
+  const threshold = Math.max(barBottom + 24, dialogRect.top + articleDialog.clientHeight * 0.55);
+  let index = 0;
+  paragraphs.forEach((paragraph, i) => { if (paragraph.getBoundingClientRect().top <= threshold) index = i; });
+  return index;
+}
+function saveReadingPosition(immediate = false) {
+  if (!currentArticleId || !articleDialog.open) return;
+  state.positions[currentArticleId] = captureParagraphIndex();
+  if (immediate) {
+    clearTimeout(positionSaveTimer); positionSaveTimer = null;
+    persist();
+  } else if (!positionSaveTimer) {
+    positionSaveTimer = setTimeout(() => { positionSaveTimer = null; persist(); }, 600);
+  }
+}
+function updateArticleTopButton() {
+  const button = $('#article-top');
+  if (!button) return;
+  button.hidden = !articleDialog.open || articleDialog.scrollTop < 120;
+}
+function scrollToParagraph(index) {
+  const paragraph = $$('.article-copy p', $('#article-content'))[index];
+  if (!paragraph) return null;
+  const bar = $('.dialog-bar', articleDialog);
+  const barHeight = bar ? bar.getBoundingClientRect().height : 0;
+  const top = paragraph.getBoundingClientRect().top - articleDialog.getBoundingClientRect().top + articleDialog.scrollTop - barHeight - 18;
+  articleDialog.scrollTop = Math.max(0, top);
+  return paragraph;
+}
 function articleMarkup(entry) {
   const saved = state.saved.includes(entry.id);
   const nextUnseen = nextUnseenFrom(entry.id);
   const crumbs = trail.slice(-5);
-  return `${guideMarkup(entry)}<nav class="trail" aria-label="Your rabbit hole trail">${crumbs.length > 1 ? 'Your trail: ' + crumbs.map((id,index) => index === crumbs.length - 1 ? escapeHTML(byId.get(id).title) : `<button type="button" data-trail="${id}">${escapeHTML(byId.get(id).title)}</button>`).join(' <span aria-hidden="true">→</span> ') : 'A new rabbit hole begins here.'}</nav><p class="eyebrow" style="margin-top:22px">${escapeHTML(entry.subject)}${entry.subject.includes('lore') ? ' · Fictional worlds' : ''}</p><h2 id="article-title" tabindex="-1">${escapeHTML(entry.title)}</h2><p class="article-hook">${escapeHTML(entry.hook)}</p><div class="article-copy">${entry.body.map(p => `<p>${escapeHTML(p)}</p>`).join('')}</div><div class="article-tools"><button type="button" class="button secondary article-save" data-save="${entry.id}" aria-pressed="${saved}" aria-label="${saved ? 'Unsave' : 'Save'} ${escapeHTML(entry.title)}">${bookmarkIcon}${saved ? 'Saved to collection' : 'Save discovery'}</button><button type="button" class="button secondary article-copy-link" data-copy-link="${entry.id}">${copyIcon}<span class="copy-label">Copy link</span></button>${nextUnseen ? `<button type="button" class="button article-next-unseen" data-next-unseen="${nextUnseen.id}" aria-label="Next unseen: ${escapeHTML(nextUnseen.title)}">Next unseen <span aria-hidden="true">→</span></button>` : ''}</div><aside class="thought"><h3>Pause & wonder</h3><p>${escapeHTML(entry.tryIt)}</p></aside>${longRouteMarkup(entry)}<section class="rabbit-section" aria-labelledby="rabbit-title"><p class="eyebrow">Pick your own door</p><h3 id="rabbit-title">${entry.links.length} connected ideas.</h3><p>Some share a method. Some share a mystery. Follow whichever one pulls you in.</p><div class="rabbit-links">${entry.links.map((id, index) => {const related = byId.get(id); return `<a class="rabbit-link" href="#topic=${id}"><span class="rabbit-num" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><span class="rabbit-copy"><small>${escapeHTML(related.subject)}</small><strong>${escapeHTML(related.title)}</strong></span><span class="rabbit-go" aria-hidden="true">↗</span></a>`;}).join('')}</div></section><div class="sources"><strong>Go a little deeper</strong><ul>${entry.sources.map(source => { const host = sourceHost(source.url); const date = source.date || SOURCE_DATES.get(source.url); const meta = [host, date ? 'Page date: ' + date : ''].filter(Boolean).join(' · '); return `<li><a href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source.label)} <span class="sr-only">(opens in a new tab)</span><span aria-hidden="true">↗</span></a>${meta ? `<small class="source-meta">${escapeHTML(meta)}</small>` : ''}</li>`; }).join('')}</ul><p>WonderBrain summaries are original introductions. Follow the sources for context and detail.</p></div>`;
+  return `${guideMarkup(entry)}<nav class="trail" aria-label="Your rabbit hole trail">${crumbs.length > 1 ? 'Your trail: ' + crumbs.map((id,index) => index === crumbs.length - 1 ? escapeHTML(byId.get(id).title) : `<button type="button" data-trail="${id}">${escapeHTML(byId.get(id).title)}</button>`).join(' <span aria-hidden="true">→</span> ') : 'A new rabbit hole begins here.'}</nav><p class="eyebrow" style="margin-top:22px">${escapeHTML(entry.subject)}${entry.subject.includes('lore') ? ' · Fictional worlds' : ''}</p><h2 id="article-title" tabindex="-1">${escapeHTML(entry.title)}</h2><p class="article-hook">${escapeHTML(entry.hook)}</p><div class="article-copy">${entry.body.map(p => `<p tabindex="-1">${escapeHTML(p)}</p>`).join('')}</div><div class="article-tools"><button type="button" class="button secondary article-save" data-save="${entry.id}" aria-pressed="${saved}" aria-label="${saved ? 'Unsave' : 'Save'} ${escapeHTML(entry.title)}">${bookmarkIcon}${saved ? 'Saved to collection' : 'Save discovery'}</button>${speechButtonMarkup(entry)}<button type="button" class="button secondary article-copy-link" data-copy-link="${entry.id}">${copyIcon}<span class="copy-label">Copy link</span></button>${nextUnseen ? `<button type="button" class="button article-next-unseen" data-next-unseen="${nextUnseen.id}" aria-label="Next unseen: ${escapeHTML(nextUnseen.title)}">Next unseen <span aria-hidden="true">→</span></button>` : ''}</div><aside class="thought"><h3>Pause & wonder</h3><p>${escapeHTML(entry.tryIt)}</p></aside>${longRouteMarkup(entry)}<section class="rabbit-section" aria-labelledby="rabbit-title"><p class="eyebrow">Pick your own door</p><h3 id="rabbit-title">${entry.links.length} connected ideas.</h3><p>Some share a method. Some share a mystery. Follow whichever one pulls you in.</p><div class="rabbit-links">${entry.links.map((id, index) => {const related = byId.get(id); return `<a class="rabbit-link" href="#topic=${id}"><span class="rabbit-num" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><span class="rabbit-copy"><small>${escapeHTML(related.subject)}</small><strong>${escapeHTML(related.title)}</strong></span><span class="rabbit-go" aria-hidden="true">↗</span></a>`;}).join('')}</div></section><div class="sources"><strong>Go a little deeper</strong><ul>${entry.sources.map(source => { const host = sourceHost(source.url); const date = source.date || SOURCE_DATES.get(source.url); const meta = [host, date ? 'Page date: ' + date : ''].filter(Boolean).join(' · '); return `<li><a href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source.label)} <span class="sr-only">(opens in a new tab)</span><span aria-hidden="true">↗</span></a>${meta ? `<small class="source-meta">${escapeHTML(meta)}</small>` : ''}</li>`; }).join('')}</ul><p>WonderBrain summaries are original introductions. Follow the sources for context and detail.</p></div>`;
 }
 function setTopicURL(id, replace) {
   const url = location.pathname + location.search + '#topic=' + encodeURIComponent(id);
@@ -2452,6 +3016,7 @@ function navigateTopic(id, opener = null) {
 }
 function openArticle(id, opener = null) {
   const entry = byId.get(id); if (!entry) { announce('That discovery could not be found.'); return; }
+  if (articleDialog.open) { saveReadingPosition(true); stopSpeech(); }
   if (!articleDialog.open) { dialogOpener = opener || document.activeElement; trail = []; rabbitGuide = null; }
   if (rabbitGuide) {
     const routeIndex = rabbitGuide.ids.indexOf(id);
@@ -2464,13 +3029,19 @@ function openArticle(id, opener = null) {
   currentArticleId = id;
   const newlyExplored = !state.read.includes(id);
   if (newlyExplored) state.read.push(id);
-  if (newlyExplored || state.lastId !== id) { state.lastId = id; persist(); }
+  const savedIndex = Number.isInteger(state.positions[id]) && state.positions[id] > 0 ? state.positions[id] : 0;
   $('#article-content').innerHTML = articleMarkup(entry);
   if (!articleDialog.open) articleDialog.showModal();
   articleDialog.scrollTop = 0;
-  $('#article-title').focus({preventScroll:true});
+  const resumed = savedIndex > 0 ? scrollToParagraph(savedIndex) : null;
+  updateArticleTopButton();
+  if (resumed) resumed.focus({preventScroll:true});
+  else $('#article-title').focus({preventScroll:true});
+  if (newlyExplored || state.lastId !== id) { state.lastId = id; persist(); }
+  markDailyIdea(id);
   document.title = `${entry.title} · WonderBrain`;
-  if (rabbitGuide && rabbitGuide.ids[rabbitGuide.index] === id) announce(`Long rabbit hole, stop ${rabbitGuide.index + 1} of ${rabbitGuide.ids.length}: ${entry.title}.`);
+  if (resumed) announce(`Resumed at paragraph ${savedIndex + 1} of ${$$('.article-copy p', $('#article-content')).length}: ${entry.title}.`);
+  else if (rabbitGuide && rabbitGuide.ids[rabbitGuide.index] === id) announce(`Long rabbit hole, stop ${rabbitGuide.index + 1} of ${rabbitGuide.ids.length}: ${entry.title}.`);
   updateStats();
 }
 function handleHash() {
@@ -2480,8 +3051,9 @@ function handleHash() {
     if (byId.has(id)) openArticle(id);
     else { if (articleDialog.open) articleDialog.close(); announce('That discovery could not be found. Explore the library to find another.'); }
   } else {
-    if (articleDialog.open) articleDialog.close();
+    if (articleDialog.open) { saveReadingPosition(true); stopSpeech(); articleDialog.close(); }
     if (hash === '#games') { if (currentView !== 'games') switchView('games'); }
+    else if (hash === '#paths') { currentPathId = null; if (currentView !== 'paths') switchView('paths'); }
     else if (hash === '#sharks') { if (currentView !== 'sharks') switchView('sharks'); }
     else if (hash === '#collection') { if (currentView !== 'collection') switchView('collection'); }
     else if (hash === '' || hash === '#') switchView('explore',false);
@@ -2495,10 +3067,16 @@ function clearTopicURL() {
   try { history.replaceState(null, '', url); } catch {}
 }
 function closeArticle() {
+  saveReadingPosition(true);
+  stopSpeech();
   if (articleDialog.open) articleDialog.close();
   clearTopicURL();
 }
+articleDialog.addEventListener('cancel', () => { saveReadingPosition(true); stopSpeech(); });
+articleDialog.addEventListener('scroll', () => { saveReadingPosition(false); updateArticleTopButton(); }, {passive:true});
 articleDialog.addEventListener('close', () => {
+  stopSpeech();
+  if (currentArticleId) { clearTimeout(positionSaveTimer); positionSaveTimer = null; persist(); }
   rabbitGuide = null;
   currentArticleId = null;
   clearTopicURL();
@@ -2526,7 +3104,7 @@ $('#backup-file').addEventListener('change', event => {
   event.target.value = '';
   handleBackupFile(file);
 });
-for (const dialog of [articleDialog,settingsDialog]) dialog.addEventListener('click',event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } });
+for (const dialog of [articleDialog,settingsDialog]) dialog.addEventListener('click',event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) { if (dialog === articleDialog) { saveReadingPosition(true); stopSpeech(); } dialog.close(); } } });
 $('#settings-dialog').addEventListener('change',() => { state.settings = {theme:$('#theme').value,text:$('#text-size').value,contrast:$('#contrast').checked,spacing:$('#spacing').checked,motion:$('#motion').checked}; applySettings(); persist(); });
 $('#search').addEventListener('input',() => { visibleLimit = 12; renderCards(); });
 $('#subject-filter').addEventListener('change',event => { currentSubject = event.target.value; visibleLimit = 12; renderCards(); });
@@ -2541,6 +3119,38 @@ $('#continue-open').addEventListener('click', () => { if (state.lastId && byId.h
 $('#surprise').addEventListener('click', () => { const unread = KNOWLEDGE.filter(entry => !state.read.includes(entry.id)); const pool = unread.length ? unread : KNOWLEDGE; const entry = pool[Math.floor(Math.random()*pool.length)]; navigateTopic(entry.id); });
 $('#shark-surprise').addEventListener('click', () => { const entries = KNOWLEDGE.filter(entry => entry.subject === 'Sharks'); const unread = entries.filter(entry => !state.read.includes(entry.id)); const pool = unread.length ? unread : entries; navigateTopic(pool[Math.floor(Math.random()*pool.length)].id); });
 document.addEventListener('click',event => {
+  const listen = event.target.closest('[data-listen]');
+  if (listen) {
+    const id = listen.dataset.listen;
+    if (byId.has(id)) {
+      if (speechRunning && speechActiveId === id) stopSpeech(true);
+      else startSpeech(byId.get(id));
+    }
+    return;
+  }
+  const startTop = event.target.closest('[data-start-top]');
+  if (startTop) {
+    articleDialog.scrollTop = 0;
+    if (currentArticleId) { state.positions[currentArticleId] = 0; persist(); }
+    updateArticleTopButton();
+    $('#article-title')?.focus({preventScroll:true});
+    announce('Started from the top of the discovery.');
+    return;
+  }
+  const openPathButton = event.target.closest('[data-open-path]');
+  if (openPathButton) { openPath(openPathButton.dataset.openPath); return; }
+  const pathBack = event.target.closest('[data-path-back]');
+  if (pathBack) { const previous = currentPathId; currentPathId = null; renderPaths(); window.scrollTo({top:0, behavior:'instant'}); const button = previous ? $(`[data-open-path="${previous}"]`) : null; (button || $('#paths-title'))?.focus({preventScroll:true}); return; }
+  const todayOpen = event.target.closest('[data-today-open]');
+  if (todayOpen) { const id = todayOpen.dataset.todayOpen; if (byId.has(id)) navigateTopic(id, todayOpen); return; }
+  const reviewSaved = event.target.closest('[data-review-saved]');
+  if (reviewSaved) {
+    if (!state.saved.length) return;
+    pendingQuizMode = 'saved';
+    if (location.hash !== '#games') history.pushState(null,'',location.pathname + location.search + '#games');
+    switchView('games');
+    return;
+  }
   const longStart = event.target.closest('[data-long-start]');
   if (longStart) { event.preventDefault(); startRabbitGuide(longStart.dataset.longStart); return; }
   const guideNext = event.target.closest('[data-guide-next]');
@@ -2548,7 +3158,7 @@ document.addEventListener('click',event => {
   const guideRestart = event.target.closest('[data-guide-restart]');
   if (guideRestart) { event.preventDefault(); startRabbitGuide(guideRestart.dataset.guideRestart); return; }
   const guideExit = event.target.closest('[data-guide-exit]');
-  if (guideExit) { event.preventDefault(); rabbitGuide = null; const entry = byId.get(currentArticleId); if (entry) { $('#article-content').innerHTML = articleMarkup(entry); $('#article-title').focus({preventScroll:true}); announce('You left the guided route. Pick any door below.'); } return; }
+  if (guideExit) { event.preventDefault(); rabbitGuide = null; stopSpeech(); const entry = byId.get(currentArticleId); if (entry) { $('#article-content').innerHTML = articleMarkup(entry); $('#article-title').focus({preventScroll:true}); announce('You left the guided route. Pick any door below.'); } return; }
   const nextUnseenButton = event.target.closest('[data-next-unseen]');
   if (nextUnseenButton) {
     event.preventDefault();
@@ -2567,13 +3177,16 @@ document.addEventListener('click',event => {
   }
   const filter = event.target.closest('[data-family]'); if (filter) { currentFamily = filter.dataset.family; currentSubject = 'All subjects'; visibleLimit = 12; renderFilters(); renderCards(); if (filter.classList.contains('pathway')) { $('#discoveries').scrollIntoView(); $('#library-title').tabIndex = -1; $('#library-title').focus({preventScroll:true}); } else $(`#filters [data-family="${currentFamily}"]`)?.focus({preventScroll:true}); return; }
   const sharkFilter = event.target.closest('[data-shark-group]'); if (sharkFilter) { currentSharkGroup = sharkFilter.dataset.sharkGroup; renderSharks(); $$('[data-shark-group]').find(button => button.dataset.sharkGroup === currentSharkGroup)?.focus({preventScroll:true}); return; }
-  const nav = event.target.closest('[data-view]'); if (nav) { const view = nav.dataset.view; const hash = view === 'explore' ? '' : '#' + view; if (location.hash === hash) switchView(view); else { history.pushState(null,'',location.pathname + location.search + hash); switchView(view); } return; }
+  const nav = event.target.closest('[data-view]'); if (nav) { const view = nav.dataset.view; if (view === 'paths') currentPathId = null; const hash = view === 'explore' ? '' : '#' + view; if (location.hash === hash) switchView(view); else { history.pushState(null,'',location.pathname + location.search + hash); switchView(view); } return; }
   if (event.target.closest('[data-clear]')) { clearFilters(); $('#search').focus(); }
   if (event.target.closest('[data-browse]')) { history.pushState(null,'',location.pathname + location.search); switchView('explore'); }
     const crumb = event.target.closest('[data-trail]'); if (crumb) { navigateTopic(crumb.dataset.trail); return; }
 });
 window.addEventListener('hashchange',handleHash);
-applySettings(); persist(); updateCatalogCounts(); renderFilters(); renderCards(); handleHash();
+window.addEventListener('focus', syncToday);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncToday(); });
+window.addEventListener('pagehide', () => stopSpeech());
+applySettings(); persist(); updateCatalogCounts(); renderToday(); renderFilters(); renderCards(); handleHash();
 
 // Installation is an enhancement: the full app also works in a normal browser tab.
 const installDialog = $('#install-dialog');

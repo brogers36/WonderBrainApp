@@ -72,12 +72,13 @@ function checkStatic() {
   }
   if (!/<script(?:\s[^>]*)?>[\s\S]*?const KNOWLEDGE =/.test(html)) fail('index.html does not contain the app script');
 
-  let knowledge, sharkKnowledge, families, featuredIds;
+  let knowledge, sharkKnowledge, families, featuredIds, guidedPaths;
   try {
     knowledge = evaluateArray(html, 'KNOWLEDGE');
     sharkKnowledge = evaluateArray(html, 'SHARK_KNOWLEDGE');
     families = evaluateArray(html, 'families');
     featuredIds = evaluateArray(html, 'featuredIds');
+    guidedPaths = evaluateArray(html, 'GUIDED_PATHS');
   } catch (error) { fail(error.message); return; }
   checkEntries(knowledge, 'KNOWLEDGE', sharkKnowledge.map(entry => entry.id));
   checkEntries(sharkKnowledge, 'SHARK_KNOWLEDGE', knowledge.map(entry => entry.id));
@@ -96,6 +97,21 @@ function checkStatic() {
   }
   for (const subject of subjects) if (!familySubjects.has(subject)) fail(`families: subject ${subject} is not in a family`);
   for (const id of featuredIds) if (!ids.has(id)) fail(`featuredIds: unknown discovery ${id}`);
+  if (!Array.isArray(guidedPaths) || guidedPaths.length < 6) fail('GUIDED_PATHS: needs at least six paths');
+  const pathIds = new Set();
+  for (const path of guidedPaths || []) {
+    const pathLabel = path?.id || '(missing id)';
+    if (typeof path?.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(path.id)) fail(`GUIDED_PATHS ${pathLabel}: invalid id`);
+    if (pathIds.has(path?.id)) fail(`GUIDED_PATHS ${pathLabel}: duplicate id`);
+    pathIds.add(path?.id);
+    for (const field of ['title', 'eyebrow', 'summary']) if (typeof path?.[field] !== 'string' || !path[field].trim()) fail(`GUIDED_PATHS ${pathLabel}: missing ${field}`);
+    if (!Array.isArray(path?.steps) || path.steps.length < 6 || path.steps.length > 8) fail(`GUIDED_PATHS ${pathLabel}: steps must contain 6 to 8 discoveries`);
+    for (const step of path?.steps || []) {
+      if (!step || !ids.has(step.id)) fail(`GUIDED_PATHS ${pathLabel}: unknown discovery ${step?.id}`);
+      if (typeof step?.why !== 'string' || !step.why.trim()) fail(`GUIDED_PATHS ${pathLabel}: step ${step?.id} needs a reason`);
+    }
+    for (const field of ['title', 'prompt', 'hint']) if (typeof path?.activity?.[field] !== 'string' || !path.activity[field].trim()) fail(`GUIDED_PATHS ${pathLabel}: activity needs ${field}`);
+  }
   if (new Set(featuredIds).size !== featuredIds.length) fail('featuredIds: duplicate id');
   if (new Set(sharkKnowledge.map(entry => entry.id)).size !== sharkKnowledge.length) fail('SHARK_KNOWLEDGE: duplicate id');
   for (const entry of sharkKnowledge) if (!entry.group) fail(`SHARK_KNOWLEDGE ${entry.id}: missing group`);
