@@ -5,9 +5,9 @@ A little universe of connected ideas. WonderBrain is an installable learning app
 ## Explore
 
 - **60 discoveries across 18 subjects**: science, Earth science, astronomy, astrophysics, quantum physics, math, chemistry, linguistics, history, archaeology, biology, cell biology, immune biology, ecology, sharks, Tolkien lore, D&D lore, and mythology.
-- **180 rabbit-hole connections**, plus full-text search, four discovery areas, and subject filters.
+- **1,080 rabbit-hole connections** (18 per discovery), a guided **12-stop rabbit hole** from every topic, plus full-text search, four discovery areas, and subject filters.
 - A dedicated **Shark Lab** with nine source-linked deep dives, grouped into senses and survival, extraordinary species, and life and conservation.
-- A redesigned home with featured discoveries, clear pathways, a focused library, and a brain/orbit/spark visual identity.
+- A bright, lively home with sunlit colors, sticker-style cards, rainbow card art, featured discoveries, clear pathways, and a brain/orbit/spark visual identity.
 - Original introductions, a thought experiment or activity, and further-reading sources for every discovery.
 - A saved collection and exploration progress kept in the current browser.
 - A **Copy link** button on every discovery, and an **Explore this discovery** link after each quiz answer.
@@ -73,10 +73,10 @@ node scripts/check-release.cjs
 node scripts/check-release.cjs --links
 ```
 
-The first command checks the discovery data, unique IDs, three rabbit-hole links per discovery, subject families, manifest identity, local icons, inline script syntax, and the generated service-worker revision. It needs no internet connection. The second command checks every external source link; sites that block automated checks are reported as warnings. GitHub Actions runs the static checks on pushes to `main` and pull requests. It runs the source link check every Monday and on demand from the Actions tab.
+The first command checks the discovery data, unique IDs, at least 15 rabbit-hole links per discovery (18 each), subject families, manifest identity, local icons, inline script syntax, and the generated service-worker revision. It needs no internet connection. The second command checks every external source link; sites that block automated checks are reported as warnings. GitHub Actions runs the static checks on pushes to `main` and pull requests. It runs the source link check every Monday and on demand from the Actions tab.
 
 ## Editing
 
-The HTML includes its own styles and scripts. `KNOWLEDGE` holds the discovery entries. Each entry has an ID, subject, title, hook, explanatory paragraphs, activity, three related discovery IDs, and source links. A source link may also include a page `date`. Preserve IDs to keep existing bookmarks and shared discovery links working. Test search, article links, all four games, saved progress, display settings, and a narrow phone layout after changing the file.
+The HTML includes its own styles and scripts. `KNOWLEDGE` holds the discovery entries. Each entry has an ID, subject, title, hook, explanatory paragraphs, activity, 18 related discovery IDs, and source links. A source link may also include a page `date`. Preserve IDs to keep existing bookmarks and shared discovery links working. Test search, article links, all four games, saved progress, display settings, and a narrow phone layout after changing the file.
 
 After editing hosted app files, run `node scripts/prepare-release.cjs` from the repository root and commit the generated `sw.js` with the changed files. The script derives the offline-cache revision from the actual app content, including its icons and service-worker code, so a release does not depend on someone remembering to change a version number. The same inputs produce the same revision. See `AGENTS.md` for the standing publishing preference and verification requirements.

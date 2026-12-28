@@ -2,13 +2,13 @@
   "id": "./",
   "name": "WonderBrain",
   "short_name": "WonderBrain",
-  "description": "Explore 18 connected worlds, dive into the Shark Lab, and play four curiosity games. Follow a question somewhere unexpected.",
+  "description": "Explore 18 connected worlds, follow an 18-door rabbit hole from every discovery, dive into the Shark Lab, and play four curiosity games.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#faf7ef",
-  "theme_color": "#112c38",
+  "background_color": "#fff4d6",
+  "theme_color": "#1748d1",
   "prefer_related_applications": false,
   "icons": [
     {

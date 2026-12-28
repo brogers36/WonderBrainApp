@@ -43,8 +43,8 @@ function checkEntries(entries, label, extraIds = []) {
   }
   const validIds = new Set([...ids, ...extraIds]);
   for (const entry of entries) {
-    if (!Array.isArray(entry.links) || entry.links.length !== 3) { fail(`${label} ${entry.id}: needs exactly 3 links`); continue; }
-    if (new Set(entry.links).size !== 3) fail(`${label} ${entry.id}: links must be unique`);
+    if (!Array.isArray(entry.links) || entry.links.length < 15) { fail(`${label} ${entry.id}: needs at least 15 links`); continue; }
+    if (new Set(entry.links).size !== entry.links.length) fail(`${label} ${entry.id}: links must be unique`);
     for (const link of entry.links) {
       if (link === entry.id) fail(`${label} ${entry.id}: links to itself`);
       else if (!validIds.has(link)) fail(`${label} ${entry.id}: unknown link ${link}`);
@@ -79,7 +79,7 @@ function checkStatic() {
     families = evaluateArray(html, 'families');
     featuredIds = evaluateArray(html, 'featuredIds');
   } catch (error) { fail(error.message); return; }
-  checkEntries(knowledge, 'KNOWLEDGE');
+  checkEntries(knowledge, 'KNOWLEDGE', sharkKnowledge.map(entry => entry.id));
   checkEntries(sharkKnowledge, 'SHARK_KNOWLEDGE', knowledge.map(entry => entry.id));
   const all = [...knowledge, ...sharkKnowledge];
   const ids = new Set(all.map(entry => entry.id));

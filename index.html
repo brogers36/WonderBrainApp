@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f5ef">
+<meta name="theme-color" content="#fff4d6">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="WonderBrain">
@@ -62,6 +62,211 @@ body{background:var(--bg);font-family:"Segoe UI",system-ui,sans-serif}.wrap{widt
 /* Readability and touch-target floors on small screens. */
 @media(max-width:760px){.header-right .icon-button,.header-right .install-open{width:44px;height:44px;min-height:44px!important}.nav-button{font-size:.78rem;min-height:44px}.hero-foot{font-size:.68rem}.progress-pill{font-size:.7rem}.pathway .path-desc{font-size:.75rem}.pathway .path-count{font-size:.7rem}.filter{font-size:.72rem;min-height:44px}.card-tag{font-size:.7rem;letter-spacing:.08em}.card-meta{font-size:.75rem}.card-bottom{font-size:.7rem}.card-bottom a{font-size:.74rem}.save-button{width:44px;height:44px}.shark-stats p{font-size:.7rem}.source-meta{font-size:.72rem}}
 @media(forced-colors:active){button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid Highlight;box-shadow:none}}
+/* Bright curiosity edition: sunlit palette, sticker shadows, rainbow card art. */
+:root{color-scheme:light;--bg:#fff4d6;--paper:#ffffff;--ink:#14213d;--muted:#40526c;--line:#e2d5b5;--soft:#ffe9aa;--green:#62efb2;--yellow:#ffd83d;--purple:#c7b4ff;--blue:#7bdcff;--pink:#ff9fc0;--peach:#ffc07a;--accent:#1748d1;--on-accent:#ffffff;--frame:#14213d;--sticker:#14213d;--topbar:rgba(255,247,225,.92);--shadow:0 18px 45px rgba(20,33,61,.16);--radius:24px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10152b;--paper:#1a2140;--ink:#fff7e5;--muted:#c3c9ea;--line:#3b467c;--soft:#273059;--green:#5ff0b8;--yellow:#ffd84d;--purple:#c3b0ff;--blue:#7bdcff;--pink:#ffa5c4;--peach:#ffc07a;--accent:#8bdcff;--on-accent:#081026;--frame:#7f8bc7;--sticker:#050814;--topbar:rgba(16,21,43,.92);--shadow:0 18px 45px rgba(0,0,0,.35)}
+:root[data-contrast=true]{--muted:var(--ink);--line:var(--ink);--frame:var(--ink);--sticker:var(--ink)}
+body{background:radial-gradient(circle at 8% 3%,rgba(255,216,61,.55),transparent 24rem),radial-gradient(circle at 92% 8%,rgba(123,220,255,.42),transparent 26rem),radial-gradient(circle at 50% 100%,rgba(255,159,192,.32),transparent 30rem),var(--bg);background-attachment:fixed}
+h1,h2,.serif{font-family:"Arial Rounded MT Bold",ui-rounded,"Trebuchet MS","Segoe UI",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+.masthead{background:var(--topbar);backdrop-filter:blur(14px);border-bottom:2px solid var(--line)}
+.brand{color:var(--ink)}
+.brand-icon{background:var(--yellow);border:2px solid var(--frame);border-radius:12px;box-shadow:2px 2px 0 var(--sticker)}
+.brand small{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:2px 6px;font-weight:800;letter-spacing:.02em}
+.nav-button{font-weight:700}
+.nav-button:hover{background:var(--soft);color:var(--ink)}
+.nav-button[aria-current="page"]{background:var(--accent);color:var(--on-accent);box-shadow:2px 2px 0 var(--sticker)}
+.saved-badge{background:var(--yellow);color:#14213d;border-radius:999px;padding:1px 6px;font-weight:800}
+.icon-button{border:2px solid var(--frame);background:var(--paper);color:var(--ink);box-shadow:2px 2px 0 var(--sticker)}
+.icon-button:hover{background:var(--soft)}
+.button{background:var(--accent);border:2px solid var(--frame);color:var(--on-accent);font-weight:750;box-shadow:3px 3px 0 var(--sticker);transition:transform .18s,box-shadow .18s,filter .18s}
+.button:hover{filter:brightness(1.06);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--sticker)}
+.button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sticker)}
+.button.secondary{background:var(--paper);color:var(--ink);border-color:var(--frame)}
+.button.small{box-shadow:2px 2px 0 var(--sticker)}
+.hero{background:radial-gradient(circle at 88% 23%,rgba(255,216,61,.32),transparent 16rem),radial-gradient(circle at 8% 92%,rgba(255,93,115,.5),transparent 18rem),linear-gradient(135deg,#1246d8 0%,#5630d8 50%,#a51d7a 100%);color:#fff;border:2px solid var(--frame);border-radius:30px;box-shadow:7px 7px 0 var(--sticker)}
+.hero:before{inset:0;background-image:radial-gradient(rgba(255,255,255,.35) 1.5px,transparent 1.6px);background-size:20px 20px;-webkit-mask-image:linear-gradient(120deg,transparent 32%,#000 100%);mask-image:linear-gradient(120deg,transparent 32%,#000 100%);opacity:.55}
+.hero:after{content:"";position:absolute;width:250px;height:250px;border:24px solid rgba(255,216,61,.25);border-radius:50%;right:-95px;bottom:-120px;z-index:-1;pointer-events:none}
+.hero .eyebrow{color:#ffe66d;font-weight:800}
+.hero .eyebrow:before{background:#ff7d9c;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.hero h1{color:#fff;text-shadow:0 4px 0 rgba(10,20,60,.22)}
+.hero h1 em{color:#14213d;background:linear-gradient(180deg,#fff08a,#ffd23d);font-style:normal;padding:0 .18em;border-radius:.22em;box-shadow:.09em .09em 0 #14213d;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero-copy>p{color:#f1f5ff;font-weight:500}
+.hero-foot{color:#e6edff;flex-wrap:wrap}
+.hero-foot span{padding:6px 11px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(9,18,55,.26)}
+.hero-foot span+span:before{display:none}
+.hero .button{background:#ffe66d;color:#14213d;border-color:#14213d;box-shadow:3px 3px 0 #14213d}
+.hero .button:hover{box-shadow:4px 4px 0 #14213d}
+.hero .button.secondary{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.75);box-shadow:3px 3px 0 rgba(10,20,60,.35)}
+.wonder-system:before{background:radial-gradient(circle at 32% 28%,#fff6a8 0%,#ffd83d 32%,#ff9f43 62%,#ff5d73 100%);box-shadow:inset -18px -22px 35px rgba(140,30,80,.25),0 0 0 12px rgba(255,255,255,.12),0 0 80px rgba(255,216,61,.55);animation:wb-float 6s ease-in-out infinite}
+@keyframes wb-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(3deg)}}
+.wonder-ring{border:2px solid rgba(255,255,255,.65)}
+.wonder-ring.second{border:2px dashed rgba(255,230,109,.8)}
+.wonder-chip{background:#fff;color:#14213d;border:2px solid #14213d;box-shadow:4px 4px 0 #14213d;font-weight:800}
+.wonder-chip.one{background:linear-gradient(135deg,#fff0a3,#ffd83d)}
+.wonder-chip.two{background:linear-gradient(135deg,#b8f9d8,#62efb2)}
+.wonder-star{color:#ffe66d;text-shadow:0 2px 0 rgba(10,20,60,.25);animation:wb-pulse 3.2s ease-in-out infinite}
+@keyframes wb-pulse{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(14deg)}}
+.wonder-dot{background:#ff7d9c;border:2px solid #fff;box-shadow:0 0 0 3px rgba(255,125,156,.3)}
+.orbit-word{color:rgba(255,255,255,.8);font-weight:700}
+.brand-icon svg path[fill="#4bb7ab"],.hero-mark svg path[fill="#4bb7ab"],.footer-icon svg path[fill="#4bb7ab"]{fill:#35e0c2}
+.brand-icon svg path[fill="#faf7ef"],.hero-mark svg path[fill="#faf7ef"],.footer-icon svg path[fill="#faf7ef"]{fill:#fff8e7}
+.brand-icon svg path[stroke="#ef9273"],.hero-mark svg path[stroke="#ef9273"],.footer-icon svg path[stroke="#ef9273"]{stroke:#ff6b8f}
+.brand-icon svg path[fill="#e8cf68"],.hero-mark svg path[fill="#e8cf68"],.footer-icon svg path[fill="#e8cf68"]{fill:#ffe04a}
+.discovery-band{background:linear-gradient(100deg,#ffe66d,#ffc46b 55%,#ff9ec4);color:#14213d;border:2px solid var(--frame);border-radius:20px;padding:15px 20px;box-shadow:4px 4px 0 var(--sticker);margin-top:22px}
+.discovery-band .band-symbol,.band-text strong{color:#14213d}
+.band-text strong{font-weight:800}
+.band-text p{color:#332437}
+.progress-pill{border:2px solid #14213d;background:#fff;color:#14213d;font-weight:700;box-shadow:2px 2px 0 rgba(20,33,61,.85)}
+.progress-track{background:#e8dcc0}
+.progress-track span{background:var(--accent)}
+.section-heading .eyebrow,.page-intro .eyebrow{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:var(--on-accent);padding:5px 10px;border-radius:999px;letter-spacing:.12em;font-size:.62rem;font-weight:800}
+.section-heading h2,.page-intro h1{color:var(--ink)}
+.pathway{border:2px solid var(--frame);border-radius:22px;box-shadow:4px 4px 0 var(--sticker);color:#14213d;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.pathway:before{content:"";position:absolute;width:130px;height:130px;border-radius:50%;right:-38px;bottom:-48px;background:rgba(255,255,255,.36);pointer-events:none}
+.pathway:after{content:"";position:absolute;width:64px;height:64px;border:12px solid rgba(255,255,255,.32);border-radius:50%;right:12px;top:-26px;pointer-events:none}
+.pathway:hover{transform:translate(-2px,-3px);box-shadow:6px 7px 0 var(--sticker);border-color:var(--frame)}
+.pathway[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:2px}
+.pathway.cosmos{--tile-color:#ffe66d;background:linear-gradient(145deg,#e0d6ff,#b79fff)}
+.pathway.life{--tile-color:#ffd0dd;background:linear-gradient(145deg,#c4ffe0,#62efb2)}
+.pathway.humanities{--tile-color:#fff0a3;background:linear-gradient(145deg,#ffd0ba,#ff9d85)}
+.pathway.imagination{--tile-color:#fff0a3;background:linear-gradient(145deg,#c9f2ff,#7bdcff)}
+.pathway .path-icon{background:var(--tile-color);color:#14213d;border:2px solid #14213d;box-shadow:2px 2px 0 #14213d;font-weight:800;transform:rotate(-4deg)}
+.pathway strong{color:#14213d;font-weight:800;font-size:1rem}
+.pathway .path-desc,.pathway .path-count,.path-arrow{color:#26334d}
+.pathway .path-desc{font-weight:500}
+.pathway .path-count{font-weight:700}
+.shark-feature,.shark-hero{background:radial-gradient(circle at 82% 22%,rgba(255,224,74,.5),transparent 13rem),radial-gradient(circle at 12% 88%,rgba(53,224,194,.4),transparent 16rem),linear-gradient(135deg,#0558c8 0%,#0b3fb8 52%,#261a8c 100%);color:#fff;border:2px solid var(--frame);box-shadow:6px 6px 0 var(--sticker)}
+.shark-feature{border-radius:26px}
+.shark-hero{border-radius:28px}
+.shark-feature p,.shark-hero p{color:#e8f6ff}
+.shark-feature .eyebrow,.shark-hero .eyebrow{color:#ffea8a;font-weight:800}
+.shark-feature h2,.shark-hero h1{color:#fff}
+.shark-feature h2 b,.shark-hero h1 em{color:#ffe66d;font-style:normal}
+.new-label{background:#ffe66d;color:#14213d;border-radius:999px;padding:3px 8px;font-weight:800}
+.shark-art{z-index:0;isolation:isolate}
+.shark-art:before{content:"";position:absolute;inset:-8% -4%;z-index:-1;pointer-events:none;border-radius:50%;background:radial-gradient(circle at 64% 36%,rgba(255,224,74,.42),transparent 32%),radial-gradient(circle at 22% 72%,rgba(53,224,194,.3),transparent 40%)}
+.shark-art svg path[fill="#6aa8ad"]{fill:#2fd4ff}
+.shark-art svg path[fill="#b2d4cd"]{fill:#c4f4ff}
+.shark-art svg path[fill="#8bbfbc"]{fill:#6ce6ff}
+.shark-art svg path[fill="#e8cf68"]{fill:#ffe04a}
+.shark-art svg circle[fill="#123e50"]{fill:#0b2b6b}
+.shark-art svg circle[fill="#eff5e9"]{fill:#ffffff}
+.shark-art svg path[stroke="#387780"]{stroke:#0b4090}
+.shark-art svg path[stroke="#80b9ba"],.shark-art svg path[stroke="#80b1b5"]{stroke:#9beeff}
+.shark-art svg text[fill="#9fc7cf"]{fill:#ffe66d;font-weight:700}
+.specimen-label{color:#ffe66d;font-weight:700}
+.shark-feature .button,.shark-hero .button{background:#ffe66d;color:#14213d;border-color:#14213d;box-shadow:3px 3px 0 #14213d}
+.shark-feature .button.secondary,.shark-hero .button.secondary{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.8);box-shadow:3px 3px 0 rgba(5,12,45,.4)}
+.shark-feature .shark-art svg,.shark-hero .shark-art svg{filter:drop-shadow(0 8px 14px rgba(5,12,45,.28))}
+.shark-stats{border:2px solid var(--frame);border-radius:18px;box-shadow:4px 4px 0 var(--sticker);overflow:hidden;gap:0;padding:0;background:var(--paper)}
+.shark-stats>div{padding:18px 14px}
+.shark-stats>div:nth-child(1){background:linear-gradient(145deg,#fff3ad,#ffe66d);color:#14213d}
+.shark-stats>div:nth-child(2){background:linear-gradient(145deg,#c2fbdf,#62efb2);color:#14213d}
+.shark-stats>div:nth-child(3){background:linear-gradient(145deg,#c9f2ff,#7bdcff);color:#14213d}
+.shark-stats strong,.shark-stats p{color:#14213d}
+.shark-stats strong{font-family:"Arial Rounded MT Bold",ui-rounded,"Trebuchet MS",sans-serif;font-weight:800}
+.library-toolbar{border:2px solid var(--frame);border-radius:20px;box-shadow:3px 3px 0 var(--sticker);background:var(--paper)}
+.filter{border:1.5px solid var(--frame);background:var(--paper);color:var(--ink);font-weight:700}
+.filter:hover{background:var(--soft)}
+.filter[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--frame);box-shadow:2px 2px 0 var(--sticker)}
+.search-wrap input{border:2px solid var(--frame);background:var(--paper);color:var(--ink);font-weight:500}
+.search-wrap input::placeholder{color:var(--muted);opacity:1}
+.search-wrap svg{color:var(--accent)}
+.subject-control{color:var(--muted);font-weight:600}
+.subject-control select{border:2px solid var(--frame);background:var(--paper);color:var(--ink);font-weight:600}
+.result-line{color:var(--muted);font-weight:600}
+.text-button{color:var(--accent);font-weight:700}
+.cards{gap:24px 22px}
+.discovery-card{border:2px solid var(--frame);border-radius:24px;box-shadow:3px 4px 0 var(--sticker);background:var(--paper);transition:transform .2s,box-shadow .2s}
+.discovery-card:hover{transform:translate(-2px,-4px);box-shadow:6px 8px 0 var(--sticker)}
+.card-art{background:var(--card-color,linear-gradient(135deg,#ffe66d,#ffc53d));color:#14213d;border-bottom:2px solid var(--frame)}
+.card-art:before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.32);top:-65px;right:-42px;pointer-events:none}
+.card-art:after{border:2px solid rgba(20,33,61,.18);background-image:radial-gradient(rgba(20,33,61,.15) 1.5px,transparent 1.6px);background-size:12px 12px;pointer-events:none}
+.art-grid{background-image:linear-gradient(rgba(20,33,61,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(20,33,61,.09) 1px,transparent 1px)}
+.card-art>svg{opacity:.96;filter:drop-shadow(2px 3px 0 rgba(20,33,61,.18));transition:transform .25s ease}
+.discovery-card:hover .card-art>svg{transform:rotate(-7deg) scale(1.08)}
+.card-tag{background:rgba(255,255,255,.82);color:#14213d;border:1.5px solid #14213d;border-radius:999px;padding:4px 8px;font-weight:800;letter-spacing:.1em}
+.save-button{border:1.5px solid #14213d;background:rgba(255,255,255,.88);color:#14213d;box-shadow:2px 2px 0 rgba(20,33,61,.5)}
+.save-button:hover{background:#fff}
+.save-button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.card-content h3 a{color:var(--ink)}
+.card-content h3 a:hover{color:var(--accent)}
+.card-meta{color:var(--muted);font-weight:600}
+.card-content>p{color:var(--muted)}
+.card-bottom{border-top:1.5px dashed var(--line);color:var(--muted);font-weight:600;flex-wrap:wrap;gap:4px 8px}
+.card-bottom a{color:var(--accent);font-weight:800}
+.shark-card .card-art{color:#14213d}
+.play-strip{background:radial-gradient(circle at 92% 15%,rgba(255,255,255,.55),transparent 9rem),linear-gradient(115deg,#ffe66d 0%,#ffb76b 50%,#ff9fc0 100%);color:#14213d;border:2px solid var(--frame);border-radius:24px;box-shadow:5px 5px 0 var(--sticker)}
+.play-strip .eyebrow,.play-strip h2{color:#14213d}
+.play-strip .eyebrow{font-weight:800}
+.play-strip p{color:#2f2a3d}
+.play-strip .button{background:#14213d;color:#fff7df;border-color:#14213d;box-shadow:3px 3px 0 rgba(255,255,255,.7)}
+dialog{border:2px solid var(--frame);border-radius:26px;box-shadow:8px 10px 0 var(--sticker),0 28px 90px rgba(5,10,30,.35)}
+dialog::backdrop{background:rgba(10,16,42,.62);backdrop-filter:blur(5px)}
+#article-dialog{width:min(980px,100% - 32px)}
+.dialog-bar{background:var(--paper);border-bottom:2px solid var(--line)}
+.dialog-bar .eyebrow,.dialog-body .eyebrow{color:var(--accent);font-weight:800}
+.trail{display:block;background:var(--soft);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:600}
+.trail button{color:var(--accent);font-weight:700}
+#article-title:focus,#article-title:focus-visible{outline:none;box-shadow:none}
+.article-hook{color:var(--accent);font-weight:600}
+.article-tools .button.secondary{background:var(--paper)}
+.thought{background:linear-gradient(135deg,#fff1a8,#ffe0ec);color:#14213d;border:2px solid #14213d;border-left:6px solid #14213d;border-radius:16px;box-shadow:3px 3px 0 rgba(20,33,61,.9)}
+.thought h3{color:#14213d;text-transform:uppercase;letter-spacing:.1em;font-size:.72rem}
+.thought p{color:#332a44}
+.long-rabbit{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 22px;margin:22px 0 0;padding:20px 22px;background:radial-gradient(circle at 92% 12%,rgba(255,255,255,.65),transparent 8rem),linear-gradient(115deg,#d6f3ff,#e9e2ff 55%,#fff0ad);color:#14213d;border:2px solid #14213d;border-radius:20px;box-shadow:4px 4px 0 #14213d}
+.long-rabbit .eyebrow{color:#1748d1;font-weight:800;margin-bottom:6px}
+.long-rabbit h3{font-size:1.25rem;color:#14213d;font-family:"Arial Rounded MT Bold",ui-rounded,"Trebuchet MS",sans-serif;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.long-rabbit p:not(.eyebrow){color:#2f3552;font-size:.82rem;max-width:52ch}
+.long-rabbit .button{background:#14213d;color:#fff7df;border-color:#14213d;box-shadow:3px 3px 0 rgba(20,33,61,.35);flex-shrink:0}
+.rabbit-guide{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 18px;background:linear-gradient(120deg,#1246d8,#5630d8 52%,#a51d7a);color:#fff;border:2px solid #14213d;border-radius:18px;padding:15px 17px;margin-bottom:18px;box-shadow:4px 4px 0 #14213d}
+.rabbit-guide .eyebrow{color:#ffe66d;font-weight:800;margin-bottom:4px}
+.guide-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.guide-line strong{font-size:1rem;color:#fff}
+.guide-line span{color:#eaf1ff;font-size:.78rem}
+.guide-dots{display:flex;gap:5px;margin-top:8px}
+.guide-dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28)}
+.guide-dots span.done{background:#ffe66d}
+.guide-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px 11px}
+.rabbit-guide .button{background:#ffe66d;color:#14213d;border-color:#14213d;box-shadow:2px 2px 0 #14213d;max-width:100%;text-align:left}
+.guide-exit{border:0;background:transparent;color:#fff;text-decoration:underline;font:inherit;font-size:.76rem;padding:6px 4px}
+.rabbit-section{border-top:2px dashed var(--line);margin-top:26px;padding-top:24px}
+.rabbit-section .eyebrow{color:var(--accent);margin-bottom:6px}
+.rabbit-section h3{font-size:1.45rem;font-family:"Arial Rounded MT Bold",ui-rounded,"Trebuchet MS",sans-serif;font-weight:800;letter-spacing:-.025em}
+.rabbit-section>p:not(.eyebrow){margin-top:6px;color:var(--muted)}
+.rabbit-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.rabbit-link{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:11px;text-decoration:none;color:var(--ink);border:1.5px solid var(--frame);border-radius:14px;padding:12px 13px;background:var(--paper);box-shadow:2px 2px 0 var(--sticker);transition:transform .16s,background-color .16s,box-shadow .16s}
+.rabbit-link:hover{transform:translate(-1px,-2px);background:var(--soft);box-shadow:3px 4px 0 var(--sticker)}
+.rabbit-num{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--soft);color:var(--ink);font-size:.68rem;font-weight:800;border:1.5px solid var(--frame)}
+.rabbit-link:nth-child(3n+1) .rabbit-num{background:#ffe66d;color:#14213d;border-color:#14213d}
+.rabbit-link:nth-child(3n+2) .rabbit-num{background:#c4fbdf;color:#14213d;border-color:#14213d}
+.rabbit-link:nth-child(3n) .rabbit-num{background:#d6ecff;color:#14213d;border-color:#14213d}
+.rabbit-copy{min-width:0}
+.rabbit-link small{color:var(--accent);font-weight:800;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.rabbit-link strong{font-weight:700;font-size:.87rem;line-height:1.35}
+.rabbit-go{color:var(--accent);font-weight:800;font-size:1rem}
+.sources{margin-top:26px;padding:16px 19px;background:var(--soft);border:1.5px dashed var(--frame);border-radius:16px;color:var(--ink);font-size:.76rem}
+.sources strong{font-weight:800}
+.sources a{color:var(--accent);font-weight:600}
+.source-meta{color:var(--muted)}
+.footer{border-top:2px solid var(--frame);background:var(--topbar)}
+.footer-inner{color:var(--muted)}
+.footer .brand{color:var(--ink)}
+.game-panel{border:2px solid var(--frame);border-radius:22px;box-shadow:4px 4px 0 var(--sticker);background:var(--paper)}
+.game-tabs .button{background:var(--paper);color:var(--ink);border-color:var(--frame);box-shadow:2px 2px 0 var(--sticker)}
+.game-tabs .button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);outline:2px solid var(--frame);outline-offset:2px}
+.game-tab-number{background:var(--yellow);color:#14213d;font-family:"Arial Rounded MT Bold",ui-rounded,sans-serif;font-weight:800}
+.game-tabs .button[aria-pressed="true"] .game-tab-number{background:#fff;color:#14213d}
+.game-option{border:1.5px solid var(--frame);background:var(--paper);color:var(--ink);border-radius:12px}
+.game-option:hover:not(:disabled){background:var(--soft);border-color:var(--accent)}
+.game-feedback{border:1.5px solid var(--frame);background:var(--soft);color:var(--ink);border-radius:12px}
+.setting-row{border-top:1.5px solid var(--line)}
+.setting-row select{border:1.5px solid var(--frame);background:var(--paper);color:var(--ink)}
+.empty{border:2px dashed var(--frame);background:var(--paper);box-shadow:3px 3px 0 var(--sticker);border-radius:22px}
+:root[data-theme=dark] .hero,:root[data-theme=dark] .shark-feature,:root[data-theme=dark] .shark-hero{border:2px solid var(--frame)}
+@media(max-width:760px){body{background-attachment:scroll}.hero{box-shadow:4px 4px 0 var(--sticker);border-radius:24px}.wonder-chip{border-width:1.5px;box-shadow:2px 2px 0 #14213d}.discovery-band{padding:14px;border-radius:16px;box-shadow:3px 3px 0 var(--sticker);margin-top:18px}.pathway{box-shadow:3px 3px 0 var(--sticker)}.pathway:hover{box-shadow:4px 5px 0 var(--sticker)}.shark-feature,.shark-hero{box-shadow:4px 4px 0 var(--sticker)}.shark-stats{padding:0;box-shadow:3px 3px 0 var(--sticker)}.shark-stats>div{padding:12px 6px}.discovery-card{box-shadow:2px 3px 0 var(--sticker)}.play-strip{box-shadow:3px 3px 0 var(--sticker)}.rabbit-links{grid-template-columns:1fr}.long-rabbit{padding:16px}.rabbit-guide{padding:13px 14px}.rabbit-guide .button{width:100%}}
+@media(max-width:440px){.hero h1{font-size:2.65rem}.brand small{padding:1px 5px}.shark-stats>div{padding:11px 4px}.long-rabbit .button{width:100%}.dialog-body{padding:22px 18px}}
+@media(forced-colors:active){.hero,.shark-feature,.shark-hero,.pathway,.discovery-card,.discovery-band,.play-strip,.long-rabbit,.rabbit-guide,.rabbit-link,.thought,.library-toolbar,.empty,.game-panel{border:2px solid CanvasText;box-shadow:none}}
 </style>
 </head>
 <body>
@@ -84,7 +289,7 @@ body{background:var(--bg);font-family:"Segoe UI",system-ui,sans-serif}.wrap{widt
 <div class="header-right"><button type="button" id="install-open" class="button secondary small install-open" data-install-open aria-label="Install WonderBrain" aria-haspopup="dialog" title="Install WonderBrain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg><span>Install app</span></button><button type="button" id="settings-open" class="icon-button" aria-label="Accessibility and display settings" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="m4 8 8 2 8-2M12 10v5m0-2-5 8m5-8 5 8"/></svg></button></div>
 </div></header>
 <main id="main" tabindex="-1"><div id="explore-view" class="wrap">
-<section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><div class="eyebrow">An everyday adventure for your mind</div><h1 id="hero-title">Let one question<br> lead to <em>another.</em></h1><p>From the stars above to the sharks below. Find fascinating ideas, make unexpected connections, and follow your curiosity.</p><div class="hero-actions"><button type="button" id="surprise" class="button">Surprise me <span aria-hidden="true">↗</span></button><a href="#discoveries" class="button secondary">Explore the library <span aria-hidden="true">↓</span></a></div><div class="hero-foot"><span id="world-count">18 worlds to explore</span><span>4 ways to play</span><span>Made to connect</span></div></div><div class="wonder-system" role="img" aria-label="A creative brain and orbit emblem surrounded by connected ideas"><span class="wonder-ring"></span><span class="wonder-ring second"></span><div class="hero-mark"><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" role="img" aria-label="WonderBrain" focusable="false">
+<section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><div class="eyebrow">An everyday adventure for your mind</div><h1 id="hero-title">Let one question<br> lead to <em>another.</em></h1><p>From the stars above to the sharks below. Find fascinating ideas, follow long rabbit holes, and see how everything connects.</p><div class="hero-actions"><button type="button" id="surprise" class="button">Surprise me <span aria-hidden="true">↗</span></button><a href="#discoveries" class="button secondary">Explore the library <span aria-hidden="true">↓</span></a></div><div class="hero-foot"><span id="world-count">18 worlds to explore</span><span>4 ways to play</span><span>Made to connect</span></div></div><div class="wonder-system" role="img" aria-label="A creative brain and orbit emblem surrounded by connected ideas"><span class="wonder-ring"></span><span class="wonder-ring second"></span><div class="hero-mark"><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" role="img" aria-label="WonderBrain" focusable="false">
   <ellipse cx="64" cy="65" rx="56" ry="22" transform="rotate(-28 64 65)" stroke="#112c38" stroke-width="8"/>
   <ellipse cx="64" cy="65" rx="56" ry="22" transform="rotate(-28 64 65)" stroke="#ef9273" stroke-width="4.8"/>
   <path d="M64 32C58 23 44 25 41 36C30 35 22 46 27 56C18 60 18 73 26 79C23 89 32 97 43 94C47 103 59 103 64 96Z" fill="#faf7ef" stroke="#112c38" stroke-width="4" stroke-linejoin="round"/>
@@ -96,8 +301,8 @@ body{background:var(--bg);font-family:"Segoe UI",system-ui,sans-serif}.wrap{widt
   <path d="M14.55 91.29A56 22-28 0 0 113.45 38.71" stroke="#112c38" stroke-width="8" stroke-linecap="round"/>
   <path d="M14.55 91.29A56 22-28 0 0 113.45 38.71" stroke="#ef9273" stroke-width="4.8" stroke-linecap="round"/>
   <path d="M108 16L111.2 24.8L120 28L111.2 31.2L108 40L104.8 31.2L96 28L104.8 24.8Z" fill="#e8cf68" stroke="#112c38" stroke-width="2.5" stroke-linejoin="round"/>
-</svg></div><span class="wonder-chip one"><b aria-hidden="true">✦</b> Small questions. Big worlds.</span><span class="wonder-chip two"><b aria-hidden="true">⌁</b> Follow what fascinates you.</span><span class="wonder-star" aria-hidden="true">✳</span><span class="wonder-dot"></span><span class="orbit-word" aria-hidden="true">Curiosity has no edges</span></div></section>
-<aside class="discovery-band" aria-label="Your exploration progress"><div class="band-text"><span class="band-symbol" aria-hidden="true">↳</span><div><strong>A little wonder goes a long way.</strong><p>Every discovery opens three doors to somewhere new.</p></div></div><div class="progress-pill"><div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div><span id="progress-label">0 discoveries explored</span></div></aside>
+</svg></div><span class="wonder-chip one"><b aria-hidden="true">✦</b> Small questions. Big worlds.</span><span class="wonder-chip two"><b aria-hidden="true">⌁</b> 18 doors in every discovery.</span><span class="wonder-star" aria-hidden="true">✳</span><span class="wonder-dot"></span><span class="orbit-word" aria-hidden="true">Curiosity has no edges</span></div></section>
+<aside class="discovery-band" aria-label="Your exploration progress"><div class="band-text"><span class="band-symbol" aria-hidden="true">↳</span><div><strong>A little wonder goes a long way.</strong><p>Every discovery opens 18 connected ideas and a 12-stop rabbit hole.</p></div></div><div class="progress-pill"><div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div><span id="progress-label">0 discoveries explored</span></div></aside>
 <section class="pathways" aria-labelledby="pathways-title"><div class="section-heading"><div><p class="eyebrow">Pick a starting point</p><h2 id="pathways-title">A world for every kind of curious.</h2></div><p>Four paths in. Countless connections out.</p></div><div class="pathway-grid">
 <button type="button" class="pathway cosmos" data-family="cosmos"><span class="path-icon" aria-hidden="true">✦</span><span class="path-arrow" aria-hidden="true">↗</span><strong>Cosmos & matter</strong><span class="path-desc">Stars, strange physics, and the patterns behind it all.</span><span class="path-count">7 subjects · 21 discoveries</span></button>
 <button type="button" class="pathway life" data-family="life"><span class="path-icon" aria-hidden="true">⌁</span><span class="path-arrow" aria-hidden="true">↗</span><strong>Life & oceans</strong><span class="path-desc">Living cells, hidden systems, and remarkable sharks.</span><span class="path-count">5 subjects · 21 discoveries</span></button>
@@ -141,7 +346,7 @@ const KNOWLEDGE = [
       'Science is a network of observations, models, criticism, and repeated investigation. A single experiment rarely settles a large question. Confidence grows when different methods point toward the same explanation, and changes when better evidence arrives. Asking what result would change your mind is a powerful place to begin.'
     ],
     tryIt: 'Choose an everyday claim. Write one prediction and one observation that would count against it.',
-    links: ['models', 'exoplanets', 'probability'],
+    links: ['models', 'measurement', 'probability', 'exoplanets', 'shark-hammerhead', 'ice-cores', 'plate-tectonics', 'superposition', 'radiocarbon', 'shark-teeth-lineage', 'river-predators', 'stratigraphy', 'shark-electroreception', 'gravitational-waves', 'lidar-sites', 'immune-memory', 'dnd-magic', 'rosetta'],
     sources: [{label: 'National Academies: How Science Works', url: 'https://www.nationalacademies.org/read/26919/chapter/3'}]
   },
   {
@@ -152,7 +357,7 @@ const KNOWLEDGE = [
       'Precision and accuracy ask different questions. Closely grouped measurements may still share a bias, such as a scale that always reads too high. Repetition can reveal scatter, while calibration helps uncover systematic problems. The right number of reported digits depends on what the instrument and method can actually support.'
     ],
     tryIt: 'Measure a table three times from different starting positions. Which differences come from the method?',
-    links: ['quantum-clocks', 'probability', 'testable-ideas'],
+    links: ['testable-ideas', 'probability', 'radiocarbon', 'quantum-clocks', 'ice-cores', 'superposition', 'stratigraphy', 'shark-hammerhead', 'immune-memory', 'exoplanets', 'models', 'circadian', 'shark-greenland', 'moon-phases', 'entanglement', 'gravitational-waves', 'selection', 'shark-electroreception'],
     sources: [{label: 'NIST: Measurement Uncertainty', url: 'https://www.nist.gov/itl/sed/topic-areas/measurement-uncertainty'}]
   },
   {
@@ -163,7 +368,7 @@ const KNOWLEDGE = [
       'To evaluate a model, ask what it predicts, where those predictions have been checked, and where its assumptions may fail. Different models can illuminate different scales of the same phenomenon. Revising a model after a mismatch with evidence is one way scientific explanations become more useful and more reliable.'
     ],
     tryIt: 'Sketch your neighborhood for a pedestrian, then for a bird. Which details change with the purpose?',
-    links: ['graphs', 'superposition', 'stellar-fusion'],
+    links: ['testable-ideas', 'graphs', 'ice-cores', 'dnd-magic', 'superposition', 'measurement', 'probability', 'plate-tectonics', 'innate', 'membranes', 'adaptive', 'hobbit-maps', 'wetlands-filters', 'silk-roads', 'circadian', 'water', 'catalysts', 'shark-greenland'],
     sources: [{label: 'Stanford Encyclopedia of Philosophy: Models in Science', url: 'https://plato.stanford.edu/entries/models-science/'}]
   },
   {
@@ -174,7 +379,7 @@ const KNOWLEDGE = [
       'The same phoneme can have several pronunciations, called allophones. Many English speakers release the p in pin with a stronger puff of air than the p in spin, yet treat both as p. Comparing languages reveals that a distinction ignored in one language can be meaningful in another.'
     ],
     tryIt: 'Hold a hand near your mouth and say pin, then spin. Compare the initial puff of air.',
-    links: ['language-change', 'elvish', 'rosetta'],
+    links: ['language-change', 'elvish', 'rosetta', 'signed-language', 'hobbit-maps', 'ribosomes', 'sky-myths', 'silk-roads', 'printing', 'gilgamesh', 'dnd-dragons', 'fellowship', 'heros-journey', 'dnd-magic', 'd20', 'graphs', 'models', 'testable-ideas'],
     sources: [{label: 'Anderson et al.: Phonemes and allophones', url: 'https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/chapter/4-1-phonemes-and-allophones/'}]
   },
   {
@@ -185,7 +390,7 @@ const KNOWLEDGE = [
       'Historical linguists compare patterns across records and related languages. Regular correspondences can reveal relationships that a single similar word would not establish. Language history also records contact between communities. Following the path of a borrowed word can connect an everyday expression to journeys, trade, migration, and changing cultural priorities.'
     ],
     tryIt: 'List three words you use differently from an older relative. Is the difference meaning, pronunciation, or frequency?',
-    links: ['silk-roads', 'elvish', 'mutation'],
+    links: ['elvish', 'silk-roads', 'rosetta', 'printing', 'mutation', 'signed-language', 'gilgamesh', 'phonemes', 'sky-myths', 'hobbit-maps', 'plate-tectonics', 'selection', 'ribosomes', 'catalysts', 'stellar-fusion', 'lidar-sites', 'graphs', 'd20'],
     sources: [{label: 'Anderson et al.: Why do languages change?', url: 'https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/chapter/14-1-why-do-languages-change/'}]
   },
   {
@@ -196,7 +401,7 @@ const KNOWLEDGE = [
       'There is no single universal sign language. ASL and British Sign Language are distinct, even though English is widely spoken in both countries. The histories of signing communities shape their languages. This is a useful reminder that language relationships follow human communities and contact, rather than political maps alone.'
     ],
     tryIt: 'Visit the source to learn how ASL differs from spoken English; avoid assuming one gesture translates a whole sentence.',
-    links: ['phonemes', 'language-change', 'models'],
+    links: ['phonemes', 'language-change', 'models', 'elvish', 'ribosomes', 'sky-myths', 'hobbit-maps', 'silk-roads', 'printing', 'rosetta', 'gilgamesh', 'heros-journey', 'fellowship', 'dnd-dragons', 'dnd-magic', 'd20', 'graphs', 'testable-ideas'],
     sources: [{label: 'NIH NIDCD: American Sign Language', url: 'https://www.nidcd.nih.gov/health/american-sign-language'}]
   },
   {
@@ -207,7 +412,7 @@ const KNOWLEDGE = [
       'Decipherment was a cumulative effort involving comparison, hypotheses about names, and tests against other inscriptions. The stone also has a history of warfare and contested ownership. An artifact can be evidence for ancient politics, modern scholarship, and imperial collecting at once, depending on the questions we bring to it.'
     ],
     tryIt: 'Invent symbols for a short message, then give someone a second version with a few known names. What becomes easier?',
-    links: ['phonemes', 'testable-ideas', 'printing'],
+    links: ['phonemes', 'language-change', 'stratigraphy', 'testable-ideas', 'printing', 'elvish', 'gilgamesh', 'lidar-sites', 'silk-roads', 'hobbit-maps', 'signed-language', 'probability', 'ice-cores', 'shark-teeth-lineage', 'ribosomes', 'radiocarbon', 'measurement', 'sky-myths'],
     sources: [{label: 'British Museum: Hieroglyphs exhibition guide', url: 'https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum.pdf'}]
   },
   {
@@ -218,7 +423,7 @@ const KNOWLEDGE = [
       'A printing system needs more than individual letters. Materials, ink, presses, labor, financing, and readers all help determine whether it succeeds. Looking at the whole system changes a story about one inventor into a history of connected skills. Books themselves preserve clues about the processes and choices behind them.'
     ],
     tryIt: 'Imagine producing one hundred identical pages. Which tasks could be reused, and which must be repeated?',
-    links: ['silk-roads', 'language-change', 'ribosomes'],
+    links: ['silk-roads', 'language-change', 'rosetta', 'elvish', 'ribosomes', 'gilgamesh', 'lidar-sites', 'sky-myths', 'fellowship', 'graphs', 'signed-language', 'hobbit-maps', 'phonemes', 'dnd-dragons', 'heros-journey', 'd20', 'dnd-magic', 'models'],
     sources: [{label: 'Library of Congress: Johannes Gutenberg', url: 'https://guides.loc.gov/gutenberg/the-printer'}]
   },
   {
@@ -229,7 +434,7 @@ const KNOWLEDGE = [
       'Commercial exchange also brought languages, artistic practices, technologies, and religious ideas into contact. Cities became places where knowledge could be adapted rather than merely passed along unchanged. A network view helps explain how influence can travel much farther than any individual traveler, through a chain of encounters and reinterpretations.'
     ],
     tryIt: 'Trace five places involved in making an everyday object. How many different kinds of knowledge connect them?',
-    links: ['graphs', 'language-change', 'printing'],
+    links: ['language-change', 'printing', 'graphs', 'rosetta', 'sky-myths', 'hobbit-maps', 'fellowship', 'elvish', 'models', 'signed-language', 'gilgamesh', 'shark-ocean-roles', 'lidar-sites', 'dnd-magic', 'heros-journey', 'phonemes', 'd20', 'testable-ideas'],
     sources: [{label: 'UNESCO: About the Silk Roads', url: 'https://www.unesco.org/en/silk-roads/about-silk-roads?hub=196704'}]
   },
   {
@@ -240,7 +445,7 @@ const KNOWLEDGE = [
       'The Moon rotates while it orbits, keeping approximately the same face toward Earth. That familiar face still experiences day and night. Far side does not mean permanently dark side. Thinking about what the Sun, Earth, and Moon each see is a good way to untangle the different meanings of dark.'
     ],
     tryIt: 'Use a lamp and a ball to model phases, keeping the lamp fixed while moving the ball around you.',
-    links: ['models', 'starlight', 'circadian'],
+    links: ['starlight', 'circadian', 'black-holes', 'plate-tectonics', 'exoplanets', 'ice-cores', 'sky-myths', 'models', 'quantum-clocks', 'superposition', 'gravitational-waves', 'shark-greenland', 'radiocarbon', 'measurement', 'lidar-sites', 'selection', 'stellar-fusion', 'river-sediment'],
     sources: [{label: 'NASA: Moon Phases', url: 'https://science.nasa.gov/moon/moon-phases/'}]
   },
   {
@@ -251,7 +456,7 @@ const KNOWLEDGE = [
       'A transit-like dip is evidence to investigate, not automatic proof of a planet. Other stars and instrumental effects can imitate signals. Astronomers compare repeated observations and complementary measurements to rule out alternatives. This makes planet hunting a vivid example of reasoning from indirect evidence while keeping competing explanations in play.'
     ],
     tryIt: 'Move a small bead across a distant light from your viewpoint. How does its apparent size affect the blocked light?',
-    links: ['testable-ideas', 'starlight', 'probability'],
+    links: ['starlight', 'shark-hammerhead', 'probability', 'testable-ideas', 'moon-phases', 'gravitational-waves', 'black-holes', 'lidar-sites', 'shark-electroreception', 'measurement', 'superposition', 'entanglement', 'radiocarbon', 'circadian', 'primes', 'ice-cores', 'stellar-fusion', 'shark-whale-shark'],
     sources: [{label: 'NASA: How We Find and Characterize Exoplanets', url: 'https://science.nasa.gov/exoplanets/how-we-find-and-characterize/'}]
   },
   {
@@ -262,7 +467,7 @@ const KNOWLEDGE = [
       'A spectrum separates light by wavelength. Patterns in it can carry information about material that emitted or absorbed the light, as well as motion and temperature. A distant object becomes more than a bright dot. Interpreting its light turns observation into a conversation between astronomy, chemistry, and quantum physics.'
     ],
     tryIt: 'Think of a place viewed with ordinary and thermal cameras. What different questions would the images answer?',
-    links: ['periodic-table', 'superposition', 'stellar-fusion'],
+    links: ['superposition', 'stellar-fusion', 'moon-phases', 'exoplanets', 'black-holes', 'periodic-table', 'gravitational-waves', 'circadian', 'lidar-sites', 'shark-whale-shark', 'testable-ideas', 'quantum-clocks', 'models', 'entanglement', 'measurement', 'catalysts', 'probability', 'water'],
     sources: [{label: 'NASA: Sensing the Universe', url: 'https://science.nasa.gov/universe/sensing-the-universe/'}]
   },
   {
@@ -273,7 +478,7 @@ const KNOWLEDGE = [
       'Mass strongly influences a star’s lifetime. Massive stars use their fuel rapidly and can live much shorter lives than smaller stars. Later stages create and distribute many heavier elements through stellar evolution and explosive events. The materials in future planets can inherit a history that began inside earlier generations of stars.'
     ],
     tryIt: 'Why might a larger fuel supply still run out sooner? Compare a candle with a roaring bonfire.',
-    links: ['periodic-table', 'black-holes', 'catalysts'],
+    links: ['periodic-table', 'catalysts', 'black-holes', 'starlight', 'gravitational-waves', 'sky-myths', 'moon-phases', 'selection', 'mitochondria', 'exoplanets', 'language-change', 'mutation', 'shark-ocean-roles', 'plate-tectonics', 'dnd-magic', 'superposition', 'ice-cores', 'quantum-clocks'],
     sources: [{label: 'NASA: Stars', url: 'https://science.nasa.gov/universe/stars/'}]
   },
   {
@@ -284,7 +489,7 @@ const KNOWLEDGE = [
       'A black hole does not pull in everything regardless of distance. Far away, its gravitational influence depends on its mass, like other objects. Matter can orbit rather than fall straight in. Distinguishing the dark horizon from glowing gas around it helps make sense of the dramatic images associated with black holes.'
     ],
     tryIt: 'Draw a dark circle surrounded by a bright disk. Label which region emits light and which boundary prevents escape.',
-    links: ['gravitational-waves', 'stellar-fusion', 'models'],
+    links: ['gravitational-waves', 'starlight', 'moon-phases', 'stellar-fusion', 'circadian', 'exoplanets', 'models', 'quantum-clocks', 'superposition', 'radiocarbon', 'shark-greenland', 'ice-cores', 'measurement', 'entanglement', 'testable-ideas', 'sky-myths', 'catalysts', 'water'],
     sources: [{label: 'NASA: Black Holes', url: 'https://science.nasa.gov/universe/black-holes/'}]
   },
   {
@@ -295,7 +500,7 @@ const KNOWLEDGE = [
       'Detectors such as LIGO compare extremely small changes in distances along long instrument arms. A measured pattern can be compared with predictions for merging systems. Multiple detectors and careful checks help separate a cosmic signal from local disturbance. The discovery connects precise measurement on Earth with violent events far away.'
     ],
     tryIt: 'Imagine two detectors on different continents. Why would matching signals be more persuasive than a signal in only one?',
-    links: ['measurement', 'black-holes', 'testable-ideas'],
+    links: ['black-holes', 'measurement', 'testable-ideas', 'starlight', 'radiocarbon', 'exoplanets', 'stellar-fusion', 'superposition', 'quantum-clocks', 'moon-phases', 'probability', 'entanglement', 'shark-hammerhead', 'shark-electroreception', 'lidar-sites', 'ice-cores', 'immune-memory', 'river-predators'],
     sources: [{label: 'LIGO Laboratory: What are Gravitational Waves?', url: 'https://www.ligo.caltech.edu/page/what-are-gw'}]
   },
   {
@@ -306,7 +511,7 @@ const KNOWLEDGE = [
       'A trait’s usefulness depends on context. A feature that helps in one habitat may cost energy or create a disadvantage in another. Evolution therefore does not arrange all organisms on a single ladder of progress. It produces branching histories shaped by environments, ancestry, constraints, and changing opportunities for reproduction.'
     ],
     tryIt: 'Imagine pale and dark insects on two different backgrounds. Predict how a change of background could reverse an advantage.',
-    links: ['mutation', 'language-change', 'models'],
+    links: ['mutation', 'shark-teeth-lineage', 'language-change', 'circadian', 'shark-greenland', 'immune-memory', 'mitochondria', 'shark-reproduction', 'shark-epaulette', 'water', 'catalysts', 'ice-cores', 'ribosomes', 'membranes', 'radiocarbon', 'plate-tectonics', 'adaptive', 'shark-buoyancy-skin'],
     sources: [{label: 'UC Berkeley Museum of Paleontology: Natural Selection', url: 'https://evolution.berkeley.edu/evolution-101/mechanisms-the-processes-of-evolution/natural-selection/'}]
   },
   {
@@ -317,7 +522,7 @@ const KNOWLEDGE = [
       'In humans, mutations in egg or sperm lineages can be inherited by offspring, while mutations limited to other body cells generally are not. This distinction separates an individual cell’s history from the history of a family. DNA repair and many layers of regulation also complicate the simple metaphor of a genetic typo.'
     ],
     tryIt: 'Change one letter in a sentence, then delete one letter. Why might the consequences differ between positions?',
-    links: ['selection', 'ribosomes', 'adaptive'],
+    links: ['selection', 'ribosomes', 'mitochondria', 'water', 'catalysts', 'membranes', 'shark-reproduction', 'river-predators', 'circadian', 'shark-teeth-lineage', 'shark-greenland', 'adaptive', 'innate', 'immune-memory', 'dead-wood-habitat', 'plate-tectonics', 'shark-epaulette', 'shark-hammerhead'],
     sources: [{label: 'NHGRI: Mutation', url: 'https://www.genome.gov/genetics-glossary/Mutation'}]
   },
   {
@@ -328,7 +533,7 @@ const KNOWLEDGE = [
       'These rhythms involve molecular systems rather than a conscious decision to check the time. Genes and proteins participate in recurring processes, and a coordinating clock helps align the body’s many rhythms. Comparing biological clocks with atomic clocks reveals two very different answers to the same general problem: producing a reliable repeating pattern.'
     ],
     tryIt: 'Keep a short, nonjudgmental log of when you feel alert. Look for patterns without treating the log as a diagnosis.',
-    links: ['quantum-clocks', 'moon-phases', 'ribosomes'],
+    links: ['moon-phases', 'ribosomes', 'quantum-clocks', 'selection', 'ice-cores', 'dead-wood-habitat', 'black-holes', 'mutation', 'water', 'shark-greenland', 'measurement', 'plate-tectonics', 'river-sediment', 'immune-memory', 'radiocarbon', 'stratigraphy', 'innate', 'lidar-sites'],
     sources: [{label: 'NIH NIGMS: Circadian Rhythms', url: 'https://www.nigms.nih.gov/education/fact-sheets/Pages/circadian-rhythms'}]
   },
   {
@@ -339,7 +544,7 @@ const KNOWLEDGE = [
       'A qubit can be prepared in a superposition relative to a chosen measurement basis, but measuring it still produces an ordinary recorded outcome. Repeating preparations and measurements reveals a statistical pattern. Quantum computing uses controlled transformations and interference; superposition does not let a user read out unlimited answers from one measurement.'
     ],
     tryIt: 'Compare a hidden coin with overlapping waves. Which analogy includes cancellation, and where does each analogy fail?',
-    links: ['entanglement', 'starlight', 'models'],
+    links: ['entanglement', 'starlight', 'models', 'measurement', 'quantum-clocks', 'moon-phases', 'probability', 'gravitational-waves', 'primes', 'exoplanets', 'testable-ideas', 'black-holes', 'shark-hammerhead', 'periodic-table', 'ice-cores', 'catalysts', 'circadian', 'stellar-fusion'],
     sources: [{label: 'NIST: Quantum Computing Explained', url: 'https://www.nist.gov/quantum-information-science/quantum-computing-explained'}]
   },
   {
@@ -350,7 +555,7 @@ const KNOWLEDGE = [
       'Entanglement is useful in quantum information experiments, communication research, and sensing. It does not provide a controllable channel for sending messages faster than light. A measurement outcome is not freely chosen by the observer, and comparing distant records still requires ordinary communication. Strong correlations and usable signaling are different concepts.'
     ],
     tryIt: 'Distinguish receiving a random result from choosing a message. Why would that difference matter for communication?',
-    links: ['superposition', 'quantum-clocks', 'probability'],
+    links: ['superposition', 'quantum-clocks', 'probability', 'primes', 'gravitational-waves', 'radiocarbon', 'measurement', 'exoplanets', 'ribosomes', 'mutation', 'shark-hammerhead', 'testable-ideas', 'models', 'moon-phases', 'periodic-table', 'ice-cores', 'starlight', 'catalysts'],
     sources: [{label: 'NIST: Quantum Computing and Communication', url: 'https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=51022'}]
   },
   {
@@ -361,7 +566,7 @@ const KNOWLEDGE = [
       'Researchers investigate entanglement as a way to reduce particular kinds of measurement noise and improve clock performance. This is a carefully engineered advantage, not a promise of perfect timekeeping. Atomic clocks also support studies of gravity and relativity, showing how a practical measurement tool can become an instrument for testing basic physics.'
     ],
     tryIt: 'Invent a clock using a repeating event. List three things that could make its repetition less dependable.',
-    links: ['measurement', 'circadian', 'entanglement'],
+    links: ['entanglement', 'radiocarbon', 'circadian', 'measurement', 'superposition', 'moon-phases', 'periodic-table', 'gravitational-waves', 'ice-cores', 'shark-greenland', 'stratigraphy', 'black-holes', 'selection', 'immune-memory', 'models', 'testable-ideas', 'exoplanets', 'probability'],
     sources: [{label: 'NIST: Atomic Clocks Meet Quantum Entanglement', url: 'https://www.nist.gov/atomic-clocks/a-powerful-tool-for-science/future-directions-atomic-clocks-meet-quantum-entanglement'}]
   },
   {
@@ -372,7 +577,7 @@ const KNOWLEDGE = [
       'A membrane is more like an active border than the wall of a rigid box. Different materials cross by different routes, and surface proteins help cells interact. This boundary makes organized chemistry possible within a crowded world. It also places cell biology in direct conversation with chemistry and immune recognition.'
     ],
     tryIt: 'Design a city boundary that must admit supplies, remove waste, and recognize visitors. Which jobs need different gates?',
-    links: ['water', 'innate', 'mitochondria'],
+    links: ['water', 'innate', 'mitochondria', 'ribosomes', 'shark-electroreception', 'mutation', 'adaptive', 'wetlands-filters', 'catalysts', 'selection', 'models', 'immune-memory', 'shark-buoyancy-skin', 'circadian', 'dead-wood-habitat', 'river-sediment', 'testable-ideas', 'periodic-table'],
     sources: [{label: 'NHGRI: Cell Membrane', url: 'https://www.genome.gov/genetics-glossary/Cell-Membrane-Plasma-Membrane'}]
   },
   {
@@ -383,7 +588,7 @@ const KNOWLEDGE = [
       'Mitochondria have their own small genomes as well as a strong dependence on genes in the nucleus. Different cell types can contain different numbers of mitochondria, reflecting differing demands. Their internal membranes matter to their function, linking the organization of physical space with the management of chemical reactions.'
     ],
     tryIt: 'Compare the likely energy demands of an actively contracting muscle cell and a resting storage cell.',
-    links: ['membranes', 'catalysts', 'selection'],
+    links: ['membranes', 'catalysts', 'selection', 'ribosomes', 'mutation', 'water', 'adaptive', 'innate', 'immune-memory', 'circadian', 'shark-teeth-lineage', 'shark-greenland', 'shark-reproduction', 'shark-whale-shark', 'shark-epaulette', 'dead-wood-habitat', 'shark-hammerhead', 'stellar-fusion'],
     sources: [{label: 'NHGRI: Mitochondria', url: 'https://www.genome.gov/genetics-glossary/Mitochondria'}]
   },
   {
@@ -394,7 +599,7 @@ const KNOWLEDGE = [
       'The growing chain can fold into a shape that contributes to a protein’s function. This connects genetic information with the structures and activities that make cells work. The word translation is an analogy with language, but its mechanism is chemical: molecules interact according to their properties in a regulated cellular environment.'
     ],
     tryIt: 'Create a three-symbol code for colored beads. Translate a short message, then see what a shifted starting point changes.',
-    links: ['mutation', 'catalysts', 'phonemes'],
+    links: ['mutation', 'mitochondria', 'membranes', 'catalysts', 'phonemes', 'water', 'circadian', 'selection', 'adaptive', 'innate', 'immune-memory', 'signed-language', 'language-change', 'entanglement', 'dead-wood-habitat', 'elvish', 'hobbit-maps', 'rosetta'],
     sources: [{label: 'NHGRI: Ribosome', url: 'https://www.genome.gov/genetics-glossary/Ribosome'}]
   },
   {
@@ -405,7 +610,7 @@ const KNOWLEDGE = [
       'The immune system must respond in context. A useful response to infection can also damage surrounding tissue if poorly controlled. Thinking only in terms of stronger defenses misses the importance of regulation. A successful system balances detection, response, repair, and restraint across many types of cells and chemical messages.'
     ],
     tryIt: 'Imagine an alarm that detects both smoke and harmless steam. What tradeoff appears when you change its sensitivity?',
-    links: ['adaptive', 'membranes', 'probability'],
+    links: ['adaptive', 'membranes', 'immune-memory', 'mitochondria', 'probability', 'circadian', 'models', 'shark-greenland', 'mutation', 'shark-hammerhead', 'ribosomes', 'shark-epaulette', 'selection', 'shark-whale-shark', 'shark-reproduction', 'signed-language', 'wetlands-filters', 'shark-teeth-lineage'],
     sources: [{label: 'NIH Bookshelf: Innate Immunity', url: 'https://www.ncbi.nlm.nih.gov/books/NBK26846/'}]
   },
   {
@@ -416,7 +621,7 @@ const KNOWLEDGE = [
       'This specificity is powerful but does not operate in isolation. Signals from innate responses help shape adaptive responses, while mechanisms of tolerance help limit harmful reactions to the body’s own components. Understanding immunity therefore requires following communication and regulation, as well as recognizing the names of its many cellular participants.'
     ],
     tryIt: 'Compare a general motion alarm with a lock that recognizes a particular key. Where does each analogy help or mislead?',
-    links: ['innate', 'immune-memory', 'ribosomes'],
+    links: ['innate', 'immune-memory', 'ribosomes', 'membranes', 'mitochondria', 'shark-greenland', 'models', 'mutation', 'selection', 'shark-reproduction', 'shark-epaulette', 'shark-hammerhead', 'shark-whale-shark', 'shark-teeth-lineage', 'wetlands-filters', 'circadian', 'shark-electroreception', 'testable-ideas'],
     sources: [{label: 'NIH NIGMS: What Is the Immune System?', url: 'https://www.nigms.nih.gov/biobeat/2023/12/what-is-the-immune-system'}]
   },
   {
@@ -427,7 +632,7 @@ const KNOWLEDGE = [
       'Vaccination uses this capacity to prepare immune responses without requiring the full risks of the disease it targets. The strength and duration of protection vary by pathogen, vaccine, and person. General principles explain why preparation can help, while specific decisions and schedules belong to current clinical guidance and individual medical care.'
     ],
     tryIt: 'Compare training before a challenge with learning during the challenge. What does preparation change, and what remains uncertain?',
-    links: ['adaptive', 'selection', 'testable-ideas'],
+    links: ['adaptive', 'selection', 'innate', 'testable-ideas', 'shark-greenland', 'mitochondria', 'shark-hammerhead', 'ice-cores', 'shark-teeth-lineage', 'radiocarbon', 'stratigraphy', 'measurement', 'circadian', 'shark-electroreception', 'river-predators', 'probability', 'mutation', 'membranes'],
     sources: [{label: 'MedlinePlus: Immune response', url: 'https://www.medlineplus.gov/ency/article/000821.htm'}]
   },
   {
@@ -438,7 +643,7 @@ const KNOWLEDGE = [
       'Unique factorization makes primes useful building blocks, but their distribution contains subtle patterns. Testing small examples can suggest a conjecture; proving a statement requires an argument that covers every allowed case. Mathematics therefore distinguishes a long run of successful examples from a reason the pattern must always hold.'
     ],
     tryIt: 'Factor 60 into primes along two different paths. Do you reach the same prime factors?',
-    links: ['probability', 'testable-ideas', 'd20'],
+    links: ['probability', 'd20', 'periodic-table', 'testable-ideas', 'graphs', 'entanglement', 'superposition', 'measurement', 'exoplanets', 'models', 'quantum-clocks', 'catalysts', 'gravitational-waves', 'dnd-magic', 'stellar-fusion', 'rosetta', 'language-change', 'ice-cores'],
     sources: [{label: 'Eric W. Weisstein, MathWorld: Prime Number', url: 'https://mathworld.wolfram.com/PrimeNumber.html'}]
   },
   {
@@ -449,7 +654,7 @@ const KNOWLEDGE = [
       'For an undirected graph whose edge-bearing part is connected, an Eulerian trail exists when exactly zero or two vertices have odd degree. Degree counts the edges meeting at a vertex, with a loop counted twice. Entering and leaving usually uses paired edges; only the starting and finishing points can be exceptions.'
     ],
     tryIt: 'Draw a square with one diagonal. Count the odd-degree vertices and try tracing every edge once without lifting your pen.',
-    links: ['silk-roads', 'models', 'fellowship'],
+    links: ['silk-roads', 'models', 'shark-ocean-roles', 'probability', 'primes', 'river-predators', 'hobbit-maps', 'fellowship', 'printing', 'testable-ideas', 'measurement', 'circadian', 'selection', 'ice-cores', 'water', 'plate-tectonics', 'periodic-table', 'shark-greenland'],
     sources: [{label: 'Eric W. Weisstein, MathWorld: Eulerian Path', url: 'https://mathworld.wolfram.com/EulerianPath.html'}]
   },
   {
@@ -460,7 +665,7 @@ const KNOWLEDGE = [
       'The probability of A given B need not equal the probability of B given A. Confusing these directions can distort reasoning about evidence. Counting concrete possibilities is often a helpful first step. A clear statement of the conditions matters as much as the arithmetic, especially when observations are being used to update beliefs.'
     ],
     tryIt: 'On a fair die, what is the chance of an even result given that the result exceeds four? Count the remaining outcomes.',
-    links: ['d20', 'exoplanets', 'measurement'],
+    links: ['measurement', 'testable-ideas', 'd20', 'exoplanets', 'graphs', 'primes', 'models', 'ice-cores', 'shark-electroreception', 'superposition', 'river-predators', 'shark-hammerhead', 'radiocarbon', 'gravitational-waves', 'immune-memory', 'stratigraphy', 'shark-teeth-lineage', 'lidar-sites'],
     sources: [{label: 'Eric W. Weisstein, MathWorld: Conditional Probability', url: 'https://mathworld.wolfram.com/ConditionalProbability.html'}]
   },
   {
@@ -471,7 +676,7 @@ const KNOWLEDGE = [
       'Water’s polarity also affects how it interacts with other substances. Thinking in terms of molecular attractions helps explain why some materials mix readily with water while others separate. The visible behavior in a glass is an outcome of vast numbers of microscopic interactions, linking everyday chemistry with the environments inside living cells.'
     ],
     tryIt: 'Sketch a bent water molecule and mark its relatively positive and negative regions. Predict how a neighboring molecule might orient.',
-    links: ['membranes', 'catalysts', 'mitochondria'],
+    links: ['membranes', 'catalysts', 'shark-buoyancy-skin', 'mutation', 'ribosomes', 'river-sediment', 'mitochondria', 'wetlands-filters', 'periodic-table', 'circadian', 'ice-cores', 'selection', 'dead-wood-habitat', 'plate-tectonics', 'shark-electroreception', 'river-predators', 'testable-ideas', 'models'],
     sources: [{label: 'American Chemical Society: Water is a Polar Molecule', url: 'https://www.acs.org/middleschoolchemistry/lessonplans/chapter5/lesson1.html'}]
   },
   {
@@ -482,7 +687,7 @@ const KNOWLEDGE = [
       'A neutral atom has equal numbers of protons and electrons. Gaining or losing electrons forms an ion without changing the nucleus’s proton count. Keeping these three counts separate makes chemistry easier to navigate. It also helps distinguish ordinary chemical reactions, which rearrange electrons and bonds, from processes that transform atomic nuclei.'
     ],
     tryIt: 'An atom has six protons. Would adding one neutron or removing one electron turn it into a different element?',
-    links: ['starlight', 'stellar-fusion', 'primes'],
+    links: ['starlight', 'stellar-fusion', 'primes', 'water', 'catalysts', 'quantum-clocks', 'radiocarbon', 'testable-ideas', 'models', 'probability', 'graphs', 'measurement', 'mutation', 'circadian', 'selection', 'shark-teeth-lineage', 'ice-cores', 'superposition'],
     sources: [{label: 'American Chemical Society: The Periodic Table', url: 'https://www.acs.org/middleschoolchemistry/lessonplans/chapter4/lesson2.html'}]
   },
   {
@@ -493,7 +698,7 @@ const KNOWLEDGE = [
       'Biological catalysts, including many enzymes, make cellular chemistry possible at workable rates. The familiar shortcut analogy is useful: a route can become easier without changing the starting place or destination. Catalysis changes how rapidly a system approaches equilibrium rather than supplying unlimited energy or making every imaginable reaction possible.'
     ],
     tryIt: 'Draw two paths across the same hill, one high and one lower. Keep both endpoints fixed while comparing the barriers.',
-    links: ['ribosomes', 'mitochondria', 'models'],
+    links: ['ribosomes', 'mitochondria', 'models', 'mutation', 'stellar-fusion', 'water', 'periodic-table', 'selection', 'membranes', 'dnd-magic', 'testable-ideas', 'probability', 'graphs', 'circadian', 'measurement', 'quantum-clocks', 'starlight', 'exoplanets'],
     sources: [{label: 'American Chemical Society: A Catalyst and the Rate of Reaction', url: 'https://www.acs.org/middleschoolchemistry/lessonplans/chapter6/lesson5.html'}]
   },
   {
@@ -504,7 +709,7 @@ const KNOWLEDGE = [
       'There are two histories to keep apart: the languages’ fictional development inside Middle-earth and Tolkien’s real revisions while creating them. A form in an early manuscript may not match a later conception. This makes the study of Elvish an encounter with both invented historical linguistics and the evolving work of an author.'
     ],
     tryIt: 'Invent a place-name, then change one sound systematically to imagine how a related culture might pronounce it centuries later.',
-    links: ['phonemes', 'language-change', 'rosetta'],
+    links: ['phonemes', 'language-change', 'rosetta', 'hobbit-maps', 'signed-language', 'printing', 'fellowship', 'sky-myths', 'dnd-dragons', 'dnd-magic', 'd20', 'gilgamesh', 'silk-roads', 'ribosomes', 'heros-journey', 'graphs', 'selection', 'models'],
     sources: [{label: 'Tolkien Estate: Carl Hostetter on Tolkien’s Invented Languages', url: 'https://www.tolkienestate.com/scholarship/carl-hostetter-tolkiens-invented-languages/'}]
   },
   {
@@ -515,7 +720,7 @@ const KNOWLEDGE = [
       'Reading the quest as a network reveals how choices made far apart can depend on one another. Friendship, mercy, endurance, and cooperation matter alongside strength. These are literary themes to explore rather than scientific claims. The novel supports many interpretations, and distinguishing the written story from adaptations keeps discussions clearer.'
     ],
     tryIt: 'Map three decisions in the story that affect people far away. Which connections would a map of armies alone miss?',
-    links: ['graphs', 'models', 'dnd-dragons'],
+    links: ['graphs', 'models', 'gilgamesh', 'hobbit-maps', 'dnd-dragons', 'd20', 'elvish', 'sky-myths', 'heros-journey', 'dnd-magic', 'silk-roads', 'printing', 'rosetta', 'phonemes', 'language-change', 'signed-language', 'shark-ocean-roles', 'testable-ideas'],
     sources: [{label: 'Tolkien Estate: The Lord of the Rings', url: 'https://www.tolkienestate.com/writing/the-lord-of-the-rings/'}]
   },
   {
@@ -526,7 +731,7 @@ const KNOWLEDGE = [
       'A fictional map invites readers to imagine the space between scenes: the route, the obstacles, and the homes left behind. It also selects what to show. Comparing a map with a character’s experience can reveal how distance becomes suspense, how landscapes carry memory, and how a familiar place anchors an unfamiliar world.'
     ],
     tryIt: 'Draw a tiny map from a comfortable home to a dangerous mountain. Add one location that changes the emotional journey.',
-    links: ['models', 'fellowship', 'graphs'],
+    links: ['fellowship', 'sky-myths', 'models', 'elvish', 'dnd-dragons', 'd20', 'phonemes', 'language-change', 'graphs', 'heros-journey', 'dnd-magic', 'signed-language', 'rosetta', 'gilgamesh', 'silk-roads', 'ribosomes', 'printing', 'testable-ideas'],
     sources: [{label: 'Tolkien Estate: Illustrating The Hobbit', url: 'https://www.tolkienestate.com/painting/the-hobbit/'}]
   },
   {
@@ -537,7 +742,7 @@ const KNOWLEDGE = [
       'Advantage usually means rolling two d20s and using the higher result; disadvantage uses the lower. These rules change probabilities without making an outcome certain. Mechanics support the fiction by giving unexpected results a place in the story. Other editions and a table’s agreed house rules can handle details differently.'
     ],
     tryIt: 'For a fair d20 with no modifier, count the outcomes that meet DC 15. Then imagine taking the higher of two rolls.',
-    links: ['probability', 'primes', 'testable-ideas'],
+    links: ['dnd-magic', 'dnd-dragons', 'probability', 'primes', 'fellowship', 'hobbit-maps', 'testable-ideas', 'heros-journey', 'sky-myths', 'elvish', 'gilgamesh', 'graphs', 'language-change', 'rosetta', 'silk-roads', 'models', 'printing', 'phonemes'],
     sources: [{label: 'D&D Beyond: Playing the Game, 2024 rules', url: 'https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game'}]
   },
   {
@@ -548,7 +753,7 @@ const KNOWLEDGE = [
       'The distinction between description and mechanics helps a group tell a consistent shared story. A spell’s range, casting time, components, and other limits matter to play. Fantasy magic follows invented rules rather than experimental chemistry. Settings, editions, and agreed house rules can differ, so a table benefits from a common reference.'
     ],
     tryIt: 'Invent a harmless spell that changes a hat’s color. Describe its limits before deciding which school fits best.',
-    links: ['models', 'catalysts', 'elvish'],
+    links: ['models', 'catalysts', 'elvish', 'd20', 'dnd-dragons', 'hobbit-maps', 'fellowship', 'testable-ideas', 'heros-journey', 'silk-roads', 'sky-myths', 'rosetta', 'language-change', 'graphs', 'printing', 'probability', 'periodic-table', 'primes'],
     sources: [{label: 'D&D Beyond: Spells, 2024 rules', url: 'https://www.dndbeyond.com/sources/dnd/br-2024/spells'}]
   },
   {
@@ -559,7 +764,7 @@ const KNOWLEDGE = [
       'Lore varies across D&D settings, editions, and individual campaigns. Treat a familiar description as a starting point and ask which source or world a group is using. This makes room for mystery at the table while keeping expectations clear. A memorable encounter can turn on negotiation, conflicting goals, or surprising information.'
     ],
     tryIt: 'Create a dragon protecting something other than gold. Give it a motive that adventurers could discover through conversation.',
-    links: ['fellowship', 'd20', 'selection'],
+    links: ['fellowship', 'd20', 'selection', 'dnd-magic', 'hobbit-maps', 'sky-myths', 'elvish', 'heros-journey', 'gilgamesh', 'printing', 'silk-roads', 'rosetta', 'language-change', 'graphs', 'mutation', 'shark-teeth-lineage', 'shark-epaulette', 'shark-reproduction'],
     sources: [{label: 'D&D Beyond: A Commoner’s Guide to Dragon Attacks', url: 'https://www.dndbeyond.com/posts/1041-the-commoners-guide-to-surviving-dragon-attacks'}]
   },
   {
@@ -570,7 +775,7 @@ const KNOWLEDGE = [
       'Plates meet in three main ways. At divergent boundaries they pull apart and new crust forms. At convergent boundaries one plate may sink beneath another, or two continents may crumple together and raise mountains such as the Himalayas. At transform boundaries plates slide past each other, as along California’s San Andreas Fault. Many earthquakes and volcanoes cluster near these boundaries.'
     ],
     tryIt: 'Find a map of earthquakes or volcanoes. Trace one plate boundary with your finger and name one landform near it.',
-    links: ['models', 'testable-ideas', 'river-sediment'],
+    links: ['river-sediment', 'ice-cores', 'models', 'testable-ideas', 'stratigraphy', 'shark-teeth-lineage', 'dead-wood-habitat', 'wetlands-filters', 'circadian', 'radiocarbon', 'water', 'selection', 'river-predators', 'hobbit-maps', 'mutation', 'moon-phases', 'catalysts', 'graphs'],
     sources: [
       {label: 'U.S. Geological Survey: Understanding plate motions', url: 'https://pubs.usgs.gov/gip/dynamic/understanding.html'},
       {label: 'U.S. Geological Survey: Plate tectonics in a nutshell', url: 'https://volcanoes.usgs.gov/about/edu/dynamicplanet/nutshell.php'}
@@ -584,7 +789,7 @@ const KNOWLEDGE = [
       'Fast-moving water lifts and carries larger particles more easily than slow water. That is why rivers often look muddy after storms. The U.S. Geological Survey notes that more than half of the sediment a river moves in a year may travel during a single storm period. When the current slows, the particles settle to the bottom.'
     ],
     tryIt: 'After the next rain, compare a clear stream with a muddy one. Where do you think the moved soil will finally settle?',
-    links: ['water', 'plate-tectonics', 'wetlands-filters'],
+    links: ['plate-tectonics', 'wetlands-filters', 'water', 'ice-cores', 'stratigraphy', 'circadian', 'dead-wood-habitat', 'radiocarbon', 'shark-teeth-lineage', 'lidar-sites', 'shark-electroreception', 'sky-myths', 'shark-buoyancy-skin', 'moon-phases', 'membranes', 'testable-ideas', 'models', 'graphs'],
     sources: [
       {label: 'U.S. Geological Survey: Rivers and the landscape', url: 'https://www.usgs.gov/water-science-school/science/rivers-and-landscape'},
       {label: 'U.S. Geological Survey: Sediment and suspended sediment', url: 'https://www.usgs.gov/water-science-school/science/sediment-and-suspended-sediment', date: 'Aug 24, 2026'}
@@ -598,7 +803,7 @@ const KNOWLEDGE = [
       'As snow is squeezed into ice, tiny bubbles of ancient air get trapped inside, including greenhouse gases such as carbon dioxide and methane. The ice also keeps dust, ash, pollen, and sea salts that fell from the sky. Together, these clues help scientists reconstruct past temperatures, winds, volcanic eruptions, and the composition of the atmosphere.'
     ],
     tryIt: 'Picture a snowflake that falls today. What air, dust, or ash might it bury for a scientist to find thousands of years from now?',
-    links: ['water', 'models', 'graphs'],
+    links: ['stratigraphy', 'plate-tectonics', 'water', 'river-sediment', 'radiocarbon', 'circadian', 'shark-teeth-lineage', 'models', 'dead-wood-habitat', 'moon-phases', 'wetlands-filters', 'immune-memory', 'graphs', 'measurement', 'probability', 'testable-ideas', 'shark-greenland', 'selection'],
     sources: [
       {label: 'NASA Science: Core questions: An introduction to ice cores', url: 'https://science.nasa.gov/science-research/earth-science/climate-science/core-questions-an-introduction-to-ice-cores/', date: 'Oct 22, 2024'},
       {label: 'National Snow and Ice Data Center: What do ice cores reveal about the past?', url: 'https://nsidc.org/learn/ask-scientist/core-climate-history', date: 'Mar 24, 2023'}
@@ -612,7 +817,7 @@ const KNOWLEDGE = [
       'Wetlands also work like sponges. They soak up rain and floodwater, then let it go slowly, so floods are lower and streams keep flowing in dry spells. The EPA notes that bottomland wetlands along the Mississippi River once stored at least 60 days of floodwater. After many were drained or filled, they store only about 12 days.'
     ],
     tryIt: 'After heavy rain, find a low wet patch in a park. Watch where water slows, spreads, or sinks into the ground.',
-    links: ['water', 'river-sediment', 'dead-wood-habitat'],
+    links: ['dead-wood-habitat', 'river-sediment', 'water', 'plate-tectonics', 'ice-cores', 'membranes', 'river-predators', 'models', 'circadian', 'stratigraphy', 'shark-buoyancy-skin', 'shark-electroreception', 'shark-ocean-roles', 'innate', 'adaptive', 'sky-myths', 'moon-phases', 'selection'],
     sources: [
       {label: 'U.S. Environmental Protection Agency: Why are wetlands important?', url: 'https://www.epa.gov/wetlands/why-are-wetlands-important', date: 'Jul 2, 2026'},
       {label: 'U.S. National Park Service: Why are wetlands important?', url: 'https://www.nps.gov/subjects/wetlands/why.htm'}
@@ -626,7 +831,7 @@ const KNOWLEDGE = [
       'When a snag falls, it becomes a downed log. Logs shelter salamanders, toads, mice, and beetles, and more than 50 mammal species in the Southeast use them. Rotting wood feeds fungi and mosses and returns nutrients to the soil. Fallen logs can also be nurse logs: seedlings take root on them, using the water and nutrients stored in the decaying wood.'
     ],
     tryIt: 'On a woodland walk, look only, do not touch. Count the holes, mushrooms, moss, or insects on one fallen log. Who might use it after dark?',
-    links: ['wetlands-filters', 'river-sediment', 'testable-ideas'],
+    links: ['wetlands-filters', 'river-sediment', 'ice-cores', 'circadian', 'plate-tectonics', 'testable-ideas', 'river-predators', 'water', 'shark-teeth-lineage', 'stratigraphy', 'selection', 'mutation', 'membranes', 'sky-myths', 'shark-ocean-roles', 'mitochondria', 'ribosomes', 'moon-phases'],
     sources: [
       {label: 'NC State Extension: Snags and downed logs', url: 'https://content.ces.ncsu.edu/snags-and-downed-logs', date: 'May 28, 2024'},
       {label: 'U.S. National Park Service: Nurse log in Bartlett Cove', url: 'https://www.nps.gov/places/nurse-log-in-bartlett-cove.htm', date: 'May 17, 2021'}
@@ -640,7 +845,7 @@ const KNOWLEDGE = [
       'Yellowstone is the famous test case, because wolves returned in 1995. The National Park Service says most researchers agree wolves helped reduce elk numbers and change elk behavior. But scientists still debate whether willows and streams recovered because of wolves or because of other factors such as water levels and climate. A ten-year experiment found that less browsing alone did not restore willows along small streams; higher water tables also mattered.'
     ],
     tryIt: 'Draw a chain: wolf → elk → willow → streambank → river. Break one link and imagine what changes. What else, such as less rain or more beavers, could explain the same change?',
-    links: ['testable-ideas', 'models', 'river-sediment'],
+    links: ['shark-ocean-roles', 'testable-ideas', 'models', 'river-sediment', 'wetlands-filters', 'dead-wood-habitat', 'graphs', 'probability', 'ice-cores', 'shark-electroreception', 'immune-memory', 'stratigraphy', 'shark-teeth-lineage', 'radiocarbon', 'shark-hammerhead', 'measurement', 'lidar-sites', 'gravitational-waves'],
     sources: [
       {label: 'U.S. National Park Service: Cycles and processes (Yellowstone)', url: 'https://www.nps.gov/yell/learn/nature/cyclesprocesses.htm'},
       {label: 'Marshall, Hobbs & Cooper: Stream hydrology limits recovery of riparian ecosystems after wolf reintroduction', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3574379', date: '2013'}
@@ -654,7 +859,7 @@ const KNOWLEDGE = [
       'The clock is rough. People dig pits and graves through older layers, and roots, worms, and ploughs mix things up. So archaeologists record every layer and cut, then draw a diagram called a Harris matrix. It places the earliest events at the bottom and the latest at the top. Finds and scientific dates then slot into that order to build a site’s timeline.'
     ],
     tryIt: 'Look at a cut bank or building site near you. Point out the buried layers. Which is oldest, and what might a coin or old bottle inside tell you?',
-    links: ['measurement', 'models', 'probability'],
+    links: ['radiocarbon', 'ice-cores', 'measurement', 'plate-tectonics', 'shark-teeth-lineage', 'probability', 'river-sediment', 'immune-memory', 'models', 'lidar-sites', 'circadian', 'shark-greenland', 'river-predators', 'dead-wood-habitat', 'water', 'selection', 'testable-ideas', 'quantum-clocks'],
     sources: [
       {label: 'Historic England: Excavation recording manual 2018 — Stratigraphy and matrix compilation', url: 'https://historicengland.org.uk/content/docs/research/historic-england-archaeological-recording-manual-2018', date: '2018'},
       {label: 'Buckinghamshire’s Heritage Portal: Understanding stratigraphy', url: 'https://heritageportal.buckinghamshire.gov.uk/theme/tbc16'}
@@ -668,7 +873,7 @@ const KNOWLEDGE = [
       'By measuring what remains, scientists can estimate when the organism died. The method works on organic material up to about 50,000 years old; stone and pottery cannot be dated directly. Carbon-14 levels in the atmosphere have not been perfectly steady, so radiocarbon ages are calibrated against tree rings and other records of known age.'
     ],
     tryIt: 'Imagine 1,000 carbon-14 atoms in a buried seed. After one half-life, 500 remain. After two, 250. How many remain after three half-lives?',
-    links: ['measurement', 'probability', 'models'],
+    links: ['stratigraphy', 'measurement', 'quantum-clocks', 'probability', 'ice-cores', 'shark-teeth-lineage', 'models', 'gravitational-waves', 'immune-memory', 'lidar-sites', 'shark-greenland', 'circadian', 'periodic-table', 'plate-tectonics', 'selection', 'moon-phases', 'river-sediment', 'testable-ideas'],
     sources: [
       {label: 'Smithsonian Human Origins Program: Dating', url: 'https://humanorigins.si.edu/evidence/dating', date: 'Dec 2, 2026'},
       {label: 'Historic England: Radiocarbon dating and chronological modelling', url: 'https://historicengland.org.uk/images-books/publications/radiocarbon-dating-chronological-modelling/radiocarbon-dating', date: 'Sep 11, 2022'}
@@ -682,7 +887,7 @@ const KNOWLEDGE = [
       'Above Cambodia’s Angkor temples, a 370-square-kilometer lidar survey in 2012 revealed planned city blocks and canals hidden under forest. At Ceibal in Guatemala, a few days of flying mapped 470 square kilometers and more than 15,000 ancient Maya structures. Lidar does not replace digging: archaeologists still walk the new maps and excavate to date what the lasers found.'
     ],
     tryIt: 'Look at a wooded hill near you and sketch what you think lies under the trees. Then compare it with a free lidar or elevation map online.',
-    links: ['models', 'measurement', 'rosetta'],
+    links: ['rosetta', 'measurement', 'models', 'exoplanets', 'printing', 'stratigraphy', 'radiocarbon', 'circadian', 'river-sediment', 'moon-phases', 'ice-cores', 'probability', 'shark-hammerhead', 'shark-electroreception', 'shark-teeth-lineage', 'river-predators', 'gravitational-waves', 'testable-ideas'],
     sources: [
       {label: 'PNAS: Uncovering archaeological landscapes at Angkor using lidar', url: 'https://www.pnas.org/doi/full/10.1073/pnas.1306539110', date: 'Jul 30, 2013'},
       {label: 'University of Arizona News: Laser technology takes Maya archaeologists to new places', url: 'https://news.arizona.edu/news/laser-technology-takes-maya-archaeologists-new-places', date: 'Mar 5, 2018'}
@@ -696,7 +901,7 @@ const KNOWLEDGE = [
       'In the 1800s, excavators found thousands of clay tablets in the ruins of Nineveh, capital of the Assyrian king Ashurbanipal. Museum worker George Smith was sorting fragments when he recognized a flood story: a survivor builds a boat and sends out birds to find land. The tablet was part of the eleventh tablet of Gilgamesh. The epic ends with Gilgamesh returning home, having learned that he cannot escape death.'
     ],
     tryIt: 'Write down a flood story you already know. List the details it shares with the Gilgamesh version, such as a warning, a boat, birds, or a mountaintop. What does each version seem to teach?',
-    links: ['rosetta', 'language-change', 'hobbit-maps'],
+    links: ['language-change', 'rosetta', 'heros-journey', 'hobbit-maps', 'sky-myths', 'printing', 'fellowship', 'elvish', 'd20', 'dnd-dragons', 'silk-roads', 'lidar-sites', 'phonemes', 'graphs', 'dnd-magic', 'testable-ideas', 'models', 'river-sediment'],
     sources: [
       {label: 'British Museum: How to write cuneiform', url: 'https://www.britishmuseum.org/blog/how-write-cuneiform', date: 'Jan 21, 2021'},
       {label: 'British Museum: A library fit for a king', url: 'https://www.britishmuseum.org/blog/library-fit-king'},
@@ -711,7 +916,7 @@ const KNOWLEDGE = [
       'Scholars have since pointed out its limits. Campbell tended to fit stories from Indigenous and non-Western cultures into his pattern, and his heroes are almost always male. A 2021 study argued that he misread several myths and projected Western, individualistic values onto them. A 2026 analysis argued that a related hero pattern spread outward from the eastern Mediterranean over time, rather than appearing everywhere independently. Hero stories differ by place and culture, and those differences matter.'
     ],
     tryIt: 'Think of a film or book you love. Name the hero’s “call” and “return”. Then imagine how the same events would be told in a story that values family or community over one person’s triumph.',
-    links: ['fellowship', 'hobbit-maps', 'd20'],
+    links: ['gilgamesh', 'd20', 'hobbit-maps', 'fellowship', 'sky-myths', 'primes', 'periodic-table', 'dnd-dragons', 'dnd-magic', 'rosetta', 'silk-roads', 'language-change', 'elvish', 'printing', 'phonemes', 'graphs', 'models', 'testable-ideas'],
     sources: [
       {label: 'Glenda Hambly: The not so universal hero’s journey (Journal of Screenwriting)', url: 'https://intellectdiscover.com/content/journals/10.1386/josc_00056_1', date: 'Jun 1, 2021'},
       {label: 'Aaron Adair: The Raglan hero pattern: Psychometric analysis and cultural diffusion (PLOS One)', url: 'https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0363576', date: 'Dec 9, 2026'}
@@ -725,7 +930,7 @@ const KNOWLEDGE = [
       'Other cultures read the same sky differently. In Greek myth, the Pleiades were seven sisters pursued by Orion. For many Māori, the cluster’s first appearance in late June or early July marks the start of the Māori new year; they call it Matariki. In southern Africa, the Pleiades were used as a marker of the growing season. These are not one story in many masks, but living traditions tied to particular places and seasons.'
     ],
     tryIt: 'On the next clear night, look for the Pleiades or the Milky Way. Then learn one story about it from a culture far from your own. Does the story also track the seasons?',
-    links: ['moon-phases', 'starlight', 'exoplanets'],
+    links: ['moon-phases', 'heros-journey', 'gilgamesh', 'starlight', 'exoplanets', 'language-change', 'hobbit-maps', 'ice-cores', 'd20', 'silk-roads', 'dnd-dragons', 'fellowship', 'elvish', 'plate-tectonics', 'periodic-table', 'signed-language', 'stellar-fusion', 'printing'],
     sources: [
       {label: 'Smithsonian National Museum of the American Indian: Milky Way — The road in the sky', url: 'https://americanindian.si.edu/inkaroad/ancestors/creationstories/milky-way.html'},
       {label: 'Royal Museums Greenwich: Stellar jewels: The Pleiades', url: 'https://www.rmg.co.uk/stories/space-astronomy/what-are-pleiades'}
@@ -743,7 +948,7 @@ const SHARK_KNOWLEDGE = [
       'This is close-range detection, not an unlimited underwater radar. Sharks combine information from several senses, and each is useful under different conditions. Water movement can supply one clue, vision another, and an electric field another. Understanding the combination is more revealing than imagining a single super-sense that always finds everything.'
     ],
     tryIt: 'Design an imaginary search robot for murky water. Give it three different sensors and explain when each would help.',
-    links: ['shark-hammerhead', 'membranes', 'measurement'],
+    links: ['shark-hammerhead', 'membranes', 'measurement', 'shark-buoyancy-skin', 'shark-teeth-lineage', 'exoplanets', 'shark-greenland', 'shark-whale-shark', 'shark-epaulette', 'shark-reproduction', 'shark-ocean-roles', 'probability', 'immune-memory', 'river-predators', 'water', 'river-sediment', 'ice-cores', 'gravitational-waves'],
     sources: [{label: 'State of Hawaiʻi DLNR: Shark Senses', url: 'https://dlnr.hawaii.gov/sharks/about-sharks/senses/'}]
   },
   {
@@ -755,7 +960,7 @@ const SHARK_KNOWLEDGE = [
       'A meal’s importance depends on how much food can be gathered, not just the size of one bite. Concentrations of small animals can support a very large consumer. Researchers study whale-shark feeding anatomy, movement, and diet to understand how these giants find their meals and how changing ocean conditions may affect them.'
     ],
     tryIt: 'Imagine collecting floating beads with tweezers or a sieve. When would gathering many tiny items beat choosing one at a time?',
-    links: ['shark-ocean-roles', 'shark-teeth-lineage', 'models'],
+    links: ['shark-ocean-roles', 'shark-teeth-lineage', 'shark-epaulette', 'shark-reproduction', 'shark-buoyancy-skin', 'shark-greenland', 'shark-hammerhead', 'models', 'shark-electroreception', 'innate', 'adaptive', 'selection', 'mitochondria', 'immune-memory', 'mutation', 'starlight', 'exoplanets', 'circadian'],
     sources: [
       {label: 'Georgia Aquarium: Caring for the Ocean’s Gentle Giants', url: 'https://www.georgiaaquarium.org/resource-center/stories/caring-for-the-oceans-gentle-giants/'},
       {label: 'Georgia Aquarium: Whale Shark Research', url: 'https://www.georgiaaquarium.org/whale-shark-research/'}
@@ -770,7 +975,7 @@ const SHARK_KNOWLEDGE = [
       'The researchers found advantages in a wider lateral search area and sharper turning, rather than a longer electrical detection range. This distinction matters: covering more ground and sensing a fainter signal are different abilities. The result describes the species, ages, and experimental conditions tested; it is a question to investigate across other hammerheads.'
     ],
     tryIt: 'Draw a narrow and a wide scanning strip moving across a page. Keep detection distance equal. Which covers more area?',
-    links: ['shark-electroreception', 'testable-ideas', 'probability'],
+    links: ['shark-electroreception', 'shark-teeth-lineage', 'exoplanets', 'probability', 'testable-ideas', 'shark-greenland', 'shark-epaulette', 'shark-whale-shark', 'shark-reproduction', 'immune-memory', 'measurement', 'shark-buoyancy-skin', 'shark-ocean-roles', 'innate', 'river-predators', 'adaptive', 'ice-cores', 'selection'],
     sources: [{label: 'Kajiura & Holland: Electroreception in juvenile scalloped hammerhead and sandbar sharks', url: 'https://pubmed.ncbi.nlm.nih.gov/12409487/'}]
   },
   {
@@ -782,7 +987,7 @@ const SHARK_KNOWLEDGE = [
       'Radiocarbon in the ocean has a complicated history, and assumptions about it affect the answer. A Canadian scientific assessment emphasizes the large uncertainty and the need for validation. The remarkable lesson survives that caution: understanding such slow lives requires methods and conservation decisions that reach well beyond the span of a typical human project.'
     ],
     tryIt: 'Suppose an age estimate spans several generations. How would you describe it accurately without turning its midpoint into an exact birthday?',
-    links: ['measurement', 'shark-reproduction', 'shark-ocean-roles'],
+    links: ['shark-reproduction', 'shark-ocean-roles', 'measurement', 'shark-hammerhead', 'shark-epaulette', 'shark-whale-shark', 'shark-teeth-lineage', 'selection', 'immune-memory', 'shark-electroreception', 'shark-buoyancy-skin', 'circadian', 'ice-cores', 'radiocarbon', 'adaptive', 'mutation', 'moon-phases', 'innate'],
     sources: [{label: 'COSEWIC: Greenland Shark assessment and status report', url: 'https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/greenland-shark-2025.html'}]
   },
   {
@@ -794,7 +999,7 @@ const SHARK_KNOWLEDGE = [
       'Their skin also carries tiny tooth-like scales called dermal denticles. The shapes and arrangement of these structures influence how water flows along the body and have inspired engineering research. The useful question is not whether roughness is always better than smoothness, but which surface works for a particular movement and flow.'
     ],
     tryIt: 'Sketch a bottom-dwelling shark and an open-water swimmer. Mark the different jobs of support, steering, and reducing resistance.',
-    links: ['shark-epaulette', 'water', 'models'],
+    links: ['shark-epaulette', 'water', 'shark-electroreception', 'shark-whale-shark', 'shark-ocean-roles', 'shark-reproduction', 'models', 'shark-hammerhead', 'shark-teeth-lineage', 'shark-greenland', 'membranes', 'selection', 'river-sediment', 'wetlands-filters', 'testable-ideas', 'mitochondria', 'adaptive', 'mutation'],
     sources: [
       {label: 'Fisheries and Oceans Canada: Shark Anatomy', url: 'https://www.dfo-mpo.gc.ca/species-especes/sharks/anatomy-eng.html'},
       {label: 'NOAA Fisheries: Fascinating Shark Facts', url: 'https://www.fisheries.noaa.gov/feature-story/sharpen-your-shark-facts'}
@@ -809,7 +1014,7 @@ const SHARK_KNOWLEDGE = [
       'The shark lineage reaches back before dinosaurs, but living sharks are not unchanged copies of ancient animals. Their history includes branching relationships, extinctions, and continuing evolution. Comparing fossil teeth with living species can suggest connections, while other evidence helps test them. An ancient lineage can contain thoroughly modern adaptations and striking diversity.'
     ],
     tryIt: 'Draw a tooth for holding a slippery fish and one for crushing a shell. What could shape suggest, and what could it leave uncertain?',
-    links: ['selection', 'shark-whale-shark', 'shark-buoyancy-skin'],
+    links: ['shark-whale-shark', 'shark-hammerhead', 'stratigraphy', 'shark-buoyancy-skin', 'selection', 'shark-greenland', 'shark-reproduction', 'shark-epaulette', 'shark-electroreception', 'ice-cores', 'plate-tectonics', 'radiocarbon', 'immune-memory', 'shark-ocean-roles', 'mutation', 'dead-wood-habitat', 'river-sediment', 'river-predators'],
     sources: [{label: 'Smithsonian Ocean: Sharks — Anatomy and Evolution', url: 'https://ocean.si.edu/ocean-life/sharks-rays/sharks'}]
   },
   {
@@ -821,7 +1026,7 @@ const SHARK_KNOWLEDGE = [
       'Litter size, pregnancy length, and the time between births also differ. Those details shape how quickly a population can replace animals that die or are caught. A large number of pups in one species does not make every shark population resilient. Conservation needs the life history of the particular species being studied.'
     ],
     tryIt: 'Compare two imaginary species: one matures early and breeds often; one matures late and breeds rarely. Which would recover more slowly after losses?',
-    links: ['shark-greenland', 'shark-ocean-roles', 'selection'],
+    links: ['shark-greenland', 'shark-ocean-roles', 'selection', 'shark-whale-shark', 'shark-epaulette', 'shark-buoyancy-skin', 'shark-teeth-lineage', 'shark-hammerhead', 'mutation', 'shark-electroreception', 'adaptive', 'immune-memory', 'mitochondria', 'innate', 'testable-ideas', 'probability', 'membranes', 'water'],
     sources: [{label: 'NOAA Fisheries: Eight Surprising Shark Facts', url: 'https://www.fisheries.noaa.gov/feature-story/eight-surprising-shark-facts'}]
   },
   {
@@ -833,7 +1038,7 @@ const SHARK_KNOWLEDGE = [
       'Many sharks are vulnerable to excessive fishing because they grow slowly, mature late, or produce relatively few young. They may be caught intentionally or as bycatch in fisheries targeting something else. Species-level data, careful fishery management, and protection of important habitats help turn concern into decisions that match how particular shark populations actually live.'
     ],
     tryIt: 'Draw a food web with plankton, small fish, a filter-feeding shark, and a larger predator. Add two connections a straight food chain would miss.',
-    links: ['graphs', 'shark-whale-shark', 'shark-reproduction'],
+    links: ['shark-whale-shark', 'shark-reproduction', 'river-predators', 'graphs', 'shark-buoyancy-skin', 'shark-epaulette', 'shark-teeth-lineage', 'shark-electroreception', 'shark-greenland', 'shark-hammerhead', 'wetlands-filters', 'dead-wood-habitat', 'stellar-fusion', 'silk-roads', 'testable-ideas', 'plate-tectonics', 'ice-cores', 'periodic-table'],
     sources: [
       {label: 'NOAA Fisheries: Shark Conservation', url: 'https://www.fisheries.noaa.gov/international-affairs/shark-conservation'},
       {label: 'Smithsonian Ocean: Sharks — Ecology and Diversity', url: 'https://ocean.si.edu/ocean-life/sharks-rays/sharks'}
@@ -848,7 +1053,7 @@ const SHARK_KNOWLEDGE = [
       'Its environment can also become low in dissolved oxygen. Epaulette sharks have physiological adaptations that help them tolerate such conditions, and experiments investigate how oxygen delivery and metabolism respond. This ability has limits and varies with conditions. It is a specialized solution to a changing reef habitat, not evidence that sharks can generally live on land.'
     ],
     tryIt: 'Imagine a tide pool becoming warmer and more isolated. What changes in movement and oxygen supply would an animal need to cope?',
-    links: ['shark-buoyancy-skin', 'mitochondria', 'selection'],
+    links: ['shark-buoyancy-skin', 'selection', 'shark-whale-shark', 'shark-reproduction', 'mitochondria', 'shark-greenland', 'shark-hammerhead', 'shark-ocean-roles', 'shark-teeth-lineage', 'shark-electroreception', 'innate', 'adaptive', 'mutation', 'immune-memory', 'probability', 'models', 'circadian', 'testable-ideas'],
     sources: [
       {label: 'Florida Museum of Natural History: Epaulette Shark', url: 'https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/epaulette-shark/'},
       {label: 'Speers-Roesch et al.: Hypoxia tolerance in elasmobranchs', url: 'https://pubmed.ncbi.nlm.nih.gov/22162858/'}
@@ -857,30 +1062,6 @@ const SHARK_KNOWLEDGE = [
 ];
 
 KNOWLEDGE.push(...SHARK_KNOWLEDGE);
-// Add routes from existing discoveries into the new ocean expedition.
-for (const [id, related] of Object.entries({
-  'testable-ideas':'shark-hammerhead',
-  selection:'shark-teeth-lineage',
-  membranes:'shark-electroreception',
-  graphs:'shark-ocean-roles',
-  water:'shark-buoyancy-skin'
-})) {
-  const entry = KNOWLEDGE.find(value => value.id === id);
-  entry.links = [...entry.links.slice(0,2),related];
-}
-// Add routes from existing discoveries into the four new subjects.
-for (const [id, related] of Object.entries({
-  'moon-phases':'plate-tectonics',
-  models:'ice-cores',
-  rosetta:'stratigraphy',
-  measurement:'radiocarbon',
-  fellowship:'gilgamesh',
-  'hobbit-maps':'sky-myths',
-  mutation:'river-predators'
-})) {
-  const entry = KNOWLEDGE.find(value => value.id === id);
-  entry.links = [...entry.links.slice(0,2),related];
-}
 
 function mountGames(container) {
   const escape = escapeHTML;
@@ -1165,6 +1346,26 @@ const families = [
   {id:'humanities',label:'Language & time',subjects:['Linguistics','History','Archaeology']},
   {id:'imagination',label:'Imagined worlds',subjects:['Tolkien lore','D&D lore','Mythology']}
 ];
+const subjectColors = {
+  Science: 'linear-gradient(135deg,#ffe66d,#ffc53d)',
+  Linguistics: 'linear-gradient(135deg,#ffb6d2,#ff86ac)',
+  History: 'linear-gradient(135deg,#ffcf96,#ff9c72)',
+  Astronomy: 'linear-gradient(135deg,#c7b5ff,#9376ff)',
+  Astrophysics: 'linear-gradient(135deg,#a9b8ff,#6b87ff)',
+  Biology: 'linear-gradient(135deg,#a8f8cd,#56e4a7)',
+  'Quantum physics': 'linear-gradient(135deg,#7de8ff,#3ab8ff)',
+  'Cell biology': 'linear-gradient(135deg,#b0f3b8,#67dd90)',
+  'Immune biology': 'linear-gradient(135deg,#ffd5aa,#ffb074)',
+  Math: 'linear-gradient(135deg,#bdcaff,#829bff)',
+  Chemistry: 'linear-gradient(135deg,#ffd4f3,#ffa2e0)',
+  'Tolkien lore': 'linear-gradient(135deg,#fff0a3,#ffd85c)',
+  'D&D lore': 'linear-gradient(135deg,#ffbe92,#ff8b6b)',
+  'Earth science': 'linear-gradient(135deg,#ffd49a,#f0ac63)',
+  Ecology: 'linear-gradient(135deg,#a5ffca,#52e5a3)',
+  Archaeology: 'linear-gradient(135deg,#f6c998,#e3a46f)',
+  Mythology: 'linear-gradient(135deg,#d1beff,#a583ff)',
+  Sharks: 'linear-gradient(135deg,#8beeff,#35b9f2 55%,#2f6fe8)'
+};
 const featuredIds = ['shark-whale-shark','starlight','elvish','black-holes','membranes','rosetta','entanglement','water','language-change','d20','shark-electroreception','immune-memory'];
 const orderedKnowledge = [...featuredIds.map(id => byId.get(id)).filter(Boolean),...KNOWLEDGE.filter(entry => !featuredIds.includes(entry.id))];
 const STORE_KEY = 'wonderbrain-v3.1';
@@ -1187,6 +1388,8 @@ let currentFamily = 'all';
 let visibleLimit = 12;
 let currentSharkGroup = 'All sharks';
 let trail = [];
+let rabbitGuide = null;
+let currentArticleId = null;
 let dialogOpener = null;
 let announceTimer;
 let copyResetTimer;
@@ -1212,7 +1415,7 @@ function persist() {
 function applySettings() {
   const s = state.settings, root = document.documentElement;
   root.dataset.theme = s.theme === 'system' ? (systemTheme.matches ? 'dark' : 'light') : s.theme;
-  $('meta[name="theme-color"]').content = root.dataset.theme === 'dark' ? '#10242d' : '#faf7ef';
+  $('meta[name="theme-color"]').content = root.dataset.theme === 'dark' ? '#10152b' : '#fff4d6';
   root.dataset.text = s.text;
   root.dataset.contrast = String(s.contrast);
   root.dataset.spacing = String(s.spacing);
@@ -1231,12 +1434,11 @@ function updateStats() {
 }
 function card(entry) {
   const index = subjects.indexOf(entry.subject);
-  const family = families.find(value => value.subjects.includes(entry.subject))?.id;
-  const color = {cosmos:'var(--purple)',life:'var(--green)',humanities:'#f0d7c8',imagination:'var(--yellow)'}[family] || 'var(--blue)';
+  const color = subjectColors[entry.subject] || 'linear-gradient(135deg,#ffe66d,#ffc53d)';
   const saved = state.saved.includes(entry.id), read = state.read.includes(entry.id);
   const minutes = Math.max(1, Math.ceil((entry.body.join(' ').split(/\s+/).length + entry.hook.split(/\s+/).length) / 180));
   const symbol = entry.subject === 'Sharks' ? (SHARK_ART[entry.id] || art[5]) : art[[0,2,2,0,4,1,4,1,1,3,0,2,3,4,1,2,0,5][index] ?? 0];
-  return `<article class="discovery-card${entry.subject === 'Sharks' ? ' shark-card' : ''}"><div class="card-art" style="--card-color:${color}"><div class="art-grid"></div><span class="card-tag">${escapeHTML(entry.subject)}</span><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">${symbol}</svg><button type="button" class="save-button" data-save="${entry.id}" aria-pressed="${saved}" aria-label="${saved ? 'Unsave' : 'Save'} ${escapeHTML(entry.title)}">${bookmarkIcon}</button></div><div class="card-content"><div class="card-meta"><span>${escapeHTML(entry.subject)}</span><span class="${read ? 'read-mark' : ''}">${read ? '✓ Explored' : minutes + ' min read'}</span></div><h3><a href="#topic=${entry.id}">${escapeHTML(entry.title)}</a></h3><p>${escapeHTML(entry.hook)}</p><div class="card-bottom"><span>3 connected ideas</span><a href="#topic=${entry.id}" aria-label="Explore ${escapeHTML(entry.title)}">Explore <span aria-hidden="true">↗</span></a></div></div></article>`;
+  return `<article class="discovery-card${entry.subject === 'Sharks' ? ' shark-card' : ''}"><div class="card-art" style="--card-color:${color}"><div class="art-grid"></div><span class="card-tag">${escapeHTML(entry.subject)}</span><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">${symbol}</svg><button type="button" class="save-button" data-save="${entry.id}" aria-pressed="${saved}" aria-label="${saved ? 'Unsave' : 'Save'} ${escapeHTML(entry.title)}">${bookmarkIcon}</button></div><div class="card-content"><div class="card-meta"><span>${escapeHTML(entry.subject)}</span><span class="${read ? 'read-mark' : ''}">${read ? '✓ Explored' : minutes + ' min read'}</span></div><h3><a href="#topic=${entry.id}">${escapeHTML(entry.title)}</a></h3><p>${escapeHTML(entry.hook)}</p><div class="card-bottom"><span>${entry.links.length} connected ideas</span><a href="#topic=${entry.id}" aria-label="Explore ${escapeHTML(entry.title)}">Explore <span aria-hidden="true">↗</span></a></div></div></article>`;
 }
 function renderFilters() {
   $('#filters').innerHTML = [{id:'all',label:'All discoveries'},...families].map(family => `<button type="button" class="filter" data-family="${family.id}" aria-pressed="${currentFamily === family.id}">${escapeHTML(family.label)}</button>`).join('');
@@ -1358,10 +1560,58 @@ async function copyDiscoveryLink(id) {
     }, 2500);
   }
 }
+function buildLongRoute(startId, length = 12) {
+  if (!byId.has(startId)) return [];
+  const route = [startId], seen = new Set(route);
+  let current = byId.get(startId);
+  while (route.length < length) {
+    const candidates = (current.links || []).filter(id => id !== current.id && !seen.has(id) && byId.has(id));
+    if (!candidates.length) break;
+    const seenSubjects = new Set(route.map(id => byId.get(id).subject));
+    let bestId = null, bestScore = -Infinity;
+    for (const id of candidates) {
+      const next = byId.get(id);
+      const onward = next.links.filter(value => value !== id && !seen.has(value) && byId.has(value)).length;
+      const freshSubject = seenSubjects.has(next.subject) ? 0 : 2.5;
+      const stayBonus = next.subject === current.subject ? -0.5 : 0.4;
+      const orderPenalty = current.links.indexOf(id) * 0.45;
+      const score = onward * 0.35 + freshSubject + stayBonus - orderPenalty;
+      if (score > bestScore) { bestScore = score; bestId = id; }
+    }
+    if (!bestId) break;
+    route.push(bestId); seen.add(bestId); current = byId.get(bestId);
+  }
+  return route;
+}
+function guideMarkup(entry) {
+  if (!rabbitGuide || !rabbitGuide.ids.includes(entry.id)) return '';
+  const index = Math.max(0, Math.min(rabbitGuide.index, rabbitGuide.ids.length - 1));
+  const nextId = rabbitGuide.ids[index + 1];
+  const done = !nextId;
+  const dots = rabbitGuide.ids.map((_, i) => `<span${i <= index ? ' class="done"' : ''}></span>`).join('');
+  const action = done
+    ? `<button type="button" class="button small" data-guide-restart="${entry.id}">Start a new route <span aria-hidden="true">↻</span></button>`
+    : `<button type="button" class="button small" data-guide-next="${nextId}">Next stop: ${escapeHTML(byId.get(nextId).title)} <span aria-hidden="true">→</span></button>`;
+  return `<section class="rabbit-guide" aria-label="Long rabbit hole progress"><div class="guide-copy"><p class="eyebrow">Long rabbit hole</p><p class="guide-line"><strong>Stop ${index + 1} of ${rabbitGuide.ids.length}</strong><span>${done ? 'You reached the end. Pick another door below.' : 'Keep going. Each page opens the next.'}</span></p><div class="guide-dots" aria-hidden="true">${dots}</div></div><div class="guide-actions">${action}<button type="button" class="guide-exit" data-guide-exit>Leave route</button></div></section>`;
+}
+function longRouteMarkup(entry) {
+  if (rabbitGuide) return '';
+  const route = buildLongRoute(entry.id);
+  if (route.length < 2) return '';
+  return `<section class="long-rabbit" aria-labelledby="long-rabbit-title"><div><p class="eyebrow">The long way down</p><h3 id="long-rabbit-title">Take a ${route.length}-stop rabbit hole.</h3><p>One idea leads to the next. Start here and follow a guided trail through ${route.length} discoveries. Or pick any door below.</p></div><button type="button" class="button long-rabbit-start" data-long-start="${entry.id}">Start the route <span aria-hidden="true">→</span></button></section>`;
+}
+function startRabbitGuide(startId) {
+  const route = buildLongRoute(startId);
+  if (route.length < 2) { announce('That rabbit hole could not be started.'); return; }
+  rabbitGuide = {ids: route, index: 1};
+  const next = byId.get(route[1]);
+  navigateTopic(next.id, $('[data-long-start]'));
+  announce(`Long rabbit hole started. Stop 2 of ${route.length}: ${next.title}.`);
+}
 function articleMarkup(entry) {
   const saved = state.saved.includes(entry.id);
   const crumbs = trail.slice(-5);
-  return `<nav class="trail" aria-label="Your rabbit hole trail">${crumbs.length > 1 ? 'Your trail: ' + crumbs.map((id,index) => index === crumbs.length - 1 ? escapeHTML(byId.get(id).title) : `<button type="button" data-trail="${id}">${escapeHTML(byId.get(id).title)}</button>`).join(' <span aria-hidden="true">→</span> ') : 'A new rabbit hole begins here.'}</nav><p class="eyebrow" style="margin-top:22px">${escapeHTML(entry.subject)}${entry.subject.includes('lore') ? ' · Fictional worlds' : ''}</p><h2 id="article-title" tabindex="-1">${escapeHTML(entry.title)}</h2><p class="article-hook">${escapeHTML(entry.hook)}</p><div class="article-copy">${entry.body.map(p => `<p>${escapeHTML(p)}</p>`).join('')}</div><div class="article-tools"><button type="button" class="button secondary article-save" data-save="${entry.id}" aria-pressed="${saved}" aria-label="${saved ? 'Unsave' : 'Save'} ${escapeHTML(entry.title)}">${bookmarkIcon}${saved ? 'Saved to collection' : 'Save discovery'}</button><button type="button" class="button secondary article-copy-link" data-copy-link="${entry.id}">${copyIcon}<span class="copy-label">Copy link</span></button></div><aside class="thought"><h3>Pause & wonder</h3><p>${escapeHTML(entry.tryIt)}</p></aside><section class="rabbit-section" aria-labelledby="rabbit-title"><h3 id="rabbit-title">Follow a thread.</h3><p>An idea is only the beginning. See where it leads.</p><div class="rabbit-links">${entry.links.map(id => {const related = byId.get(id); return `<a class="rabbit-link" href="#topic=${id}"><span><small>${escapeHTML(related.subject)}</small><strong>${escapeHTML(related.title)}</strong></span><span aria-hidden="true">↗</span></a>`;}).join('')}</div></section><div class="sources"><strong>Go a little deeper</strong><ul>${entry.sources.map(source => { const host = sourceHost(source.url); const date = source.date || SOURCE_DATES.get(source.url); const meta = [host, date ? 'Page date: ' + date : ''].filter(Boolean).join(' · '); return `<li><a href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source.label)} <span class="sr-only">(opens in a new tab)</span><span aria-hidden="true">↗</span></a>${meta ? `<small class="source-meta">${escapeHTML(meta)}</small>` : ''}</li>`; }).join('')}</ul><p>WonderBrain summaries are original introductions. Follow the sources for context and detail.</p></div>`;
+  return `${guideMarkup(entry)}<nav class="trail" aria-label="Your rabbit hole trail">${crumbs.length > 1 ? 'Your trail: ' + crumbs.map((id,index) => index === crumbs.length - 1 ? escapeHTML(byId.get(id).title) : `<button type="button" data-trail="${id}">${escapeHTML(byId.get(id).title)}</button>`).join(' <span aria-hidden="true">→</span> ') : 'A new rabbit hole begins here.'}</nav><p class="eyebrow" style="margin-top:22px">${escapeHTML(entry.subject)}${entry.subject.includes('lore') ? ' · Fictional worlds' : ''}</p><h2 id="article-title" tabindex="-1">${escapeHTML(entry.title)}</h2><p class="article-hook">${escapeHTML(entry.hook)}</p><div class="article-copy">${entry.body.map(p => `<p>${escapeHTML(p)}</p>`).join('')}</div><div class="article-tools"><button type="button" class="button secondary article-save" data-save="${entry.id}" aria-pressed="${saved}" aria-label="${saved ? 'Unsave' : 'Save'} ${escapeHTML(entry.title)}">${bookmarkIcon}${saved ? 'Saved to collection' : 'Save discovery'}</button><button type="button" class="button secondary article-copy-link" data-copy-link="${entry.id}">${copyIcon}<span class="copy-label">Copy link</span></button></div><aside class="thought"><h3>Pause & wonder</h3><p>${escapeHTML(entry.tryIt)}</p></aside>${longRouteMarkup(entry)}<section class="rabbit-section" aria-labelledby="rabbit-title"><p class="eyebrow">Pick your own door</p><h3 id="rabbit-title">${entry.links.length} connected ideas.</h3><p>Some share a method. Some share a mystery. Follow whichever one pulls you in.</p><div class="rabbit-links">${entry.links.map((id, index) => {const related = byId.get(id); return `<a class="rabbit-link" href="#topic=${id}"><span class="rabbit-num" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><span class="rabbit-copy"><small>${escapeHTML(related.subject)}</small><strong>${escapeHTML(related.title)}</strong></span><span class="rabbit-go" aria-hidden="true">↗</span></a>`;}).join('')}</div></section><div class="sources"><strong>Go a little deeper</strong><ul>${entry.sources.map(source => { const host = sourceHost(source.url); const date = source.date || SOURCE_DATES.get(source.url); const meta = [host, date ? 'Page date: ' + date : ''].filter(Boolean).join(' · '); return `<li><a href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source.label)} <span class="sr-only">(opens in a new tab)</span><span aria-hidden="true">↗</span></a>${meta ? `<small class="source-meta">${escapeHTML(meta)}</small>` : ''}</li>`; }).join('')}</ul><p>WonderBrain summaries are original introductions. Follow the sources for context and detail.</p></div>`;
 }
 function setTopicURL(id, replace) {
   const url = location.pathname + location.search + '#topic=' + encodeURIComponent(id);
@@ -1375,16 +1625,23 @@ function navigateTopic(id, opener = null) {
 }
 function openArticle(id, opener = null) {
   const entry = byId.get(id); if (!entry) { announce('That discovery could not be found.'); return; }
-  if (!articleDialog.open) { dialogOpener = opener || document.activeElement; trail = []; }
+  if (!articleDialog.open) { dialogOpener = opener || document.activeElement; trail = []; rabbitGuide = null; }
+  if (rabbitGuide) {
+    const routeIndex = rabbitGuide.ids.indexOf(id);
+    if (routeIndex === -1) rabbitGuide = null;
+    else rabbitGuide.index = routeIndex;
+  }
   const earlier = trail.lastIndexOf(id);
   if (earlier === -1) trail.push(id);
   else trail = trail.slice(0, earlier + 1);
+  currentArticleId = id;
   if (!state.read.includes(id)) { state.read.push(id); persist(); }
   $('#article-content').innerHTML = articleMarkup(entry);
   if (!articleDialog.open) articleDialog.showModal();
   articleDialog.scrollTop = 0;
   $('#article-title').focus({preventScroll:true});
   document.title = `${entry.title} · WonderBrain`;
+  if (rabbitGuide && rabbitGuide.ids[rabbitGuide.index] === id) announce(`Long rabbit hole, stop ${rabbitGuide.index + 1} of ${rabbitGuide.ids.length}: ${entry.title}.`);
   updateStats();
 }
 function handleHash() {
@@ -1413,6 +1670,8 @@ function closeArticle() {
   clearTopicURL();
 }
 articleDialog.addEventListener('close', () => {
+  rabbitGuide = null;
+  currentArticleId = null;
   clearTopicURL();
   document.title = 'WonderBrain · A little more curious';
   const opener = dialogOpener;
@@ -1443,6 +1702,14 @@ $('#clear-filters').addEventListener('click',() => { clearFilters(); $('#search'
 $('#surprise').addEventListener('click', () => { const unread = KNOWLEDGE.filter(entry => !state.read.includes(entry.id)); const pool = unread.length ? unread : KNOWLEDGE; const entry = pool[Math.floor(Math.random()*pool.length)]; navigateTopic(entry.id); });
 $('#shark-surprise').addEventListener('click', () => { const entries = KNOWLEDGE.filter(entry => entry.subject === 'Sharks'); const unread = entries.filter(entry => !state.read.includes(entry.id)); const pool = unread.length ? unread : entries; navigateTopic(pool[Math.floor(Math.random()*pool.length)].id); });
 document.addEventListener('click',event => {
+  const longStart = event.target.closest('[data-long-start]');
+  if (longStart) { event.preventDefault(); startRabbitGuide(longStart.dataset.longStart); return; }
+  const guideNext = event.target.closest('[data-guide-next]');
+  if (guideNext) { event.preventDefault(); if (rabbitGuide) { const nextId = rabbitGuide.ids[rabbitGuide.index + 1]; if (nextId && nextId === guideNext.dataset.guideNext) { rabbitGuide.index += 1; navigateTopic(nextId, guideNext); } } return; }
+  const guideRestart = event.target.closest('[data-guide-restart]');
+  if (guideRestart) { event.preventDefault(); startRabbitGuide(guideRestart.dataset.guideRestart); return; }
+  const guideExit = event.target.closest('[data-guide-exit]');
+  if (guideExit) { event.preventDefault(); rabbitGuide = null; const entry = byId.get(currentArticleId); if (entry) { $('#article-content').innerHTML = articleMarkup(entry); $('#article-title').focus({preventScroll:true}); announce('You left the guided route. Pick any door below.'); } return; }
   const save = event.target.closest('[data-save]'); if (save) { toggleSave(save.dataset.save); return; }
   const copy = event.target.closest('[data-copy-link]'); if (copy) { copyDiscoveryLink(copy.dataset.copyLink); return; }
   const topicLink = event.target.closest('a[href^="#topic="]');
