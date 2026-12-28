@@ -1,0 +1,45 @@
+name: One-time WonderBrain release
+on:
+  workflow_dispatch:
+    inputs:
+      patch_url:
+        description: Patch bundle URL
+        required: true
+      patch_sha256:
+        description: SHA-256 of patch bundle
+        required: true
+      expected_head:
+        description: Expected main commit
+        required: true
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply tested release
+        env:
+          PATCH_URL: ${{ inputs.patch_url }}
+          PATCH_SHA256: ${{ inputs.patch_sha256 }}
+          EXPECTED_HEAD: ${{ inputs.expected_head }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          curl -fsSL --retry 3 "$PATCH_URL" -o /tmp/release.b64
+          echo "$PATCH_SHA256  /tmp/release.b64" | sha256sum -c -
+          base64 -d /tmp/release.b64 | gzip -dc > /tmp/release.patch
+          git apply --check /tmp/release.patch
+          git apply /tmp/release.patch
+          node scripts/prepare-release.cjs
+          git diff --check
+          git rm .github/workflows/wonderbrain-release.yml
+          git config user.name "WonderBrain Release"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html README.md sw.js
+          git diff --cached --quiet && exit 1
+          git commit -m "Fix discovery history, add link sharing and improve mobile readability" -m "Repair article history and rabbit-hole trails; add a Copy link button and quiz-to-discovery links; improve keyboard focus rings, mobile readability and touch targets; remove dead game styles and refresh the offline cache revision." -m "🤖 Generated with Freebuff
+Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          git push origin HEAD:main
