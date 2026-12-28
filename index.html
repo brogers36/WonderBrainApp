@@ -1689,11 +1689,29 @@ function mountGames(container) {
     button.type = 'button'; button.className = `button ${extraClass}`.trim(); button.textContent = label;
     button.addEventListener('click', onClick); return button;
   }
+  function scrollMode() {
+    return document.documentElement.dataset.motion === 'reduce' || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth';
+  }
+  function placeFeedback(host, status, actionsSelector) {
+    const bar = host.querySelector(actionsSelector);
+    if (bar) bar.before(status);
+  }
+  function revealFeedback(status, actions) {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const pad = 16;
+    const box = status.getBoundingClientRect();
+    const bar = actions.getBoundingClientRect();
+    const top = Math.min(box.top, bar.top), bottom = Math.max(box.bottom, bar.bottom);
+    if (top >= pad && bottom <= vh - pad) return;
+    if (bottom - top <= vh - pad * 2) window.scrollBy({top: bottom > vh - pad ? bottom - (vh - pad) : top - pad, behavior: scrollMode()});
+    else status.scrollIntoView({block: 'center', inline: 'nearest', behavior: scrollMode()});
+  }
   function quiz(host, status) {
     const pool = shuffle(KNOWLEDGE).slice(0, 5);
     const subjects = [...new Set(KNOWLEDGE.map(entry => entry.subject))];
     let index = 0, score = 0;
-    host.innerHTML = '<p class="game-instructions">Read a discovery, then choose its subject. Five questions, no clock. Each answer opens a little more of the story.</p><div class="quiz-question"></div><div class="game-actions quiz-actions"></div>';
+    host.innerHTML = '<p class="game-instructions">Read a discovery, then choose its subject. Five questions, no clock. Each answer opens a little more of the story, shown just below the choices.</p><div class="quiz-question"></div><div class="game-actions quiz-actions"></div>';
+    placeFeedback(host, status, '.quiz-actions');
     const question = host.querySelector('.quiz-question');
     const actions = host.querySelector('.quiz-actions');
     function render(focus) {
@@ -1723,9 +1741,9 @@ function mountGames(container) {
         const explore = document.createElement('a');
         explore.className = 'button secondary'; explore.href = '#topic=' + encodeURIComponent(entry.id);
         explore.textContent = 'Explore this discovery';
-        actions.append(explore, next); next.focus();
+        actions.append(explore, next); next.focus({preventScroll: true}); revealFeedback(status, actions);
       }));
-      if (focus) question.querySelector('legend').focus();
+      if (focus) { question.querySelector('legend').focus({preventScroll: true}); question.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: scrollMode()}); }
     }
     render(false);
   }
@@ -1738,6 +1756,7 @@ function mountGames(container) {
     let left = null, right = null, pairs = 0, attempts = 0;
     const solved = new Set();
     host.innerHTML = '<p class="game-instructions">Choose a title on the left and its matching clue on the right, in either order. Find all four pairs. Use Tab and Enter or Space; dragging is never needed.</p><div class="game-meta"><span class="match-score">0 of 4 pairs</span><span class="match-attempts">0 attempts</span></div><div class="match-columns"><div><p class="eyebrow">Discoveries</p><div class="match-stack match-left"></div></div><div><p class="eyebrow">Clues</p><div class="match-stack match-right"></div></div></div><div class="game-actions match-actions"></div>';
+    placeFeedback(host, status, '.match-actions');
     const buttons = [];
     function update() {
       buttons.forEach(({button, entry, side}) => {
@@ -1783,6 +1802,7 @@ function mountGames(container) {
     let order = shuffle(events), moves = 0, revealed = false;
     if (order.every((event, index) => event === events[index])) [order[0], order[1]] = [order[1], order[0]];
     host.innerHTML = '<p class="game-instructions">Arrange five milestones from earliest at the top to latest at the bottom. Use the Up and Down buttons. Check your order whenever you like; checking also reveals the years.</p><p class="muted timeline-count">0 moves</p><ol class="timeline-list"></ol><div class="game-actions timeline-actions"></div><p class="game-sources">Date sources: '+events.map(event => `<a href="${escape(event.source)}" target="_blank" rel="noopener noreferrer">${escape(event.label)} ↗</a>`).join(' ')+'</p>';
+    placeFeedback(host, status, '.timeline-actions');
     const list = host.querySelector('.timeline-list');
     function render(focusId, direction) {
       list.innerHTML = order.map((event, index) => `<li><div class="timeline-row"><span>${escape(event.title)}${revealed ? `<span class="timeline-year">${event.year}</span>` : ''}</span><div class="timeline-moves"><button class="button secondary" type="button" data-id="${event.id}" data-direction="up" aria-label="Move ${escape(event.title)} up" ${index === 0 ? 'disabled' : ''}>↑ <span>Up</span></button><button class="button secondary" type="button" data-id="${event.id}" data-direction="down" aria-label="Move ${escape(event.title)} down" ${index === order.length - 1 ? 'disabled' : ''}>↓ <span>Down</span></button></div></div></li>`).join('');
@@ -1819,6 +1839,7 @@ function mountGames(container) {
     const elements = [{symbol:'H',name:'Hydrogen'},{symbol:'C',name:'Carbon'},{symbol:'N',name:'Nitrogen'},{symbol:'O',name:'Oxygen'}];
     let targetIndex = 0, counts = {H:0,C:0,N:0,O:0}, completed = false;
     host.innerHTML = '<p class="game-instructions">Decode each formula by adding the right number of atoms. A small subscript tells you how many; no subscript means one. This is an atom-count puzzle, not a guide to chemical reactions.</p><div class="lab-round"></div><div class="atom-grid"></div><p class="formula-display"><span class="sr-only">Your atom counts: </span><span class="formula-value"></span></p><div class="game-actions lab-actions"></div>';
+    placeFeedback(host, status, '.lab-actions');
     const round = host.querySelector('.lab-round');
     const grid = host.querySelector('.atom-grid');
     const actions = host.querySelector('.lab-actions');
@@ -1932,6 +1953,7 @@ function mountGames(container) {
       </details>
       <div class="sindarin-question"></div><div class="game-actions sindarin-actions"></div>
       <p class="game-sources">Sindarin references: <a href="https://eldamo.org/content/words/word-1765108261.html" target="_blank" rel="noopener noreferrer">Eldamo: basic grammar ↗</a> <a href="https://eldamo.org/content/words/word-3345651089.html" target="_blank" rel="noopener noreferrer">Eldamo: soft mutation ↗</a> <a href="https://ardalambion.net/sindarin.htm" target="_blank" rel="noopener noreferrer">Ardalambion: Sindarin ↗</a></p>`;
+    placeFeedback(host, status, '.sindarin-actions');
     const question = host.querySelector('.sindarin-question');
     const actions = host.querySelector('.sindarin-actions');
     function render(focus) {
@@ -1960,9 +1982,9 @@ function mountGames(container) {
             question.querySelector('h3').focus();
           }
         });
-        actions.append(next); next.focus();
+        actions.append(next); next.focus({preventScroll: true}); revealFeedback(status, actions);
       }));
-      if (focus) question.querySelector('legend').focus();
+      if (focus) { question.querySelector('legend').focus({preventScroll: true}); question.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: scrollMode()}); }
     }
     render(false);
   }
