@@ -1,0 +1,57 @@
+name: WonderBrain release
+
+on:
+  workflow_dispatch:
+    inputs:
+      expected_head:
+        description: Expected main commit SHA
+        required: true
+      payload:
+        description: Compressed release patch as base64
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify expected head
+        env:
+          EXPECTED_HEAD: ${{ inputs.expected_head }}
+        run: |
+          set -euo pipefail
+          actual="$(git rev-parse HEAD)"
+          if [ "$actual" != "$EXPECTED_HEAD" ]; then
+            echo "Head changed: expected $EXPECTED_HEAD, found $actual"
+            exit 1
+          fi
+      - name: Apply and check release
+        env:
+          PAYLOAD: ${{ inputs.payload }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$PAYLOAD" | base64 -d > /tmp/release.patch.gz
+          gzip -dc /tmp/release.patch.gz > /tmp/release.patch
+          git apply --check /tmp/release.patch
+          git apply /tmp/release.patch
+          node scripts/prepare-release.cjs
+          node scripts/check-release.cjs
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "WonderBrain release"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js manifest.webmanifest README.md scripts/check-release.cjs
+          git rm .github/workflows/wonderbrain-release.yml
+          git commit -m "Brighten layout and expand every rabbit hole to 18 links"
+          git push origin HEAD:main
