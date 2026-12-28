@@ -177,7 +177,7 @@ async function checkLinks() {
   let next = 0;
   async function checkOne(link) {
     const result = {url: link.url, usedBy: link.usedBy, attempts: 0, status: null};
-    for (let attempt = 0; attempt < 2; attempt++) {
+    for (let attempt = 0; attempt < 3; attempt++) {
       result.attempts++;
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 20000);
@@ -189,18 +189,18 @@ async function checkLinks() {
         const kind = checkStatus(response.status, link, result);
         if (kind === 'ok') { result.kind = 'ok'; return result; }
         if (kind === 'blocked') { result.kind = 'blocked'; return result; }
-        if (response.status < 500 || attempt === 1) { result.kind = 'error'; return result; }
+        if (response.status < 500 || attempt === 2) { result.kind = 'error'; return result; }
       } catch (error) {
         clearTimeout(timer);
         result.status = null;
         result.networkError = String(error.cause?.code || error.name || error).slice(0, 80);
-        if (attempt === 1) { result.kind = 'unreachable'; return result; }
+        if (attempt === 2) { result.kind = 'unreachable'; return result; }
       }
-      await new Promise(resolve => setTimeout(resolve, 800));
+      await new Promise(resolve => setTimeout(resolve, 1200 * (attempt + 1)));
     }
     return result;
   }
-  await Promise.all(Array.from({length: 6}, async () => {
+  await Promise.all(Array.from({length: 4}, async () => {
     while (next < links.length) results.push(await checkOne(links[next++]));
   }));
   results.sort((a, b) => a.url.localeCompare(b.url));
