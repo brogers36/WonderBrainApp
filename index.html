@@ -408,6 +408,23 @@ dialog::backdrop{background:rgba(10,16,42,.62);backdrop-filter:blur(5px)}
  .game-panel {padding:14px}
  .game-feedback {padding:12px;font-size:.92rem}
 }
+/* Backup reminder and read-aloud improvements. */
+.backup-reminder{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;margin:24px 0 0;padding:18px 22px;border:1.5px dashed var(--frame,var(--line));border-radius:18px;background:var(--paper);box-shadow:3px 3px 0 var(--sticker,var(--line))}
+.backup-reminder[hidden]{display:none}
+.backup-reminder-copy{min-width:0;flex:1 1 320px}
+.backup-reminder .eyebrow{color:var(--accent);font-weight:800;margin-bottom:3px}
+.backup-reminder h2{font-size:clamp(1.3rem,2.2vw,1.65rem);line-height:1.2;letter-spacing:-.025em;margin:0 0 6px}
+.backup-reminder p:not(.eyebrow){font-size:.82rem;color:var(--muted);max-width:68ch}
+.backup-reminder-actions{display:flex;flex-wrap:wrap;gap:9px;flex-shrink:0}
+.backup-last{font-size:.72rem;color:var(--muted);margin:-4px 0 14px}
+.article-pause[hidden]{display:none}
+.setting-row[hidden]{display:none}
+#read-voice{max-width:210px}
+.article-hook.speaking,.article-copy p.speaking,#article-title.speaking,.thought p.speaking{background:var(--soft);box-shadow:0 0 0 6px var(--soft);border-radius:8px;outline:2px solid var(--accent);outline-offset:2px}
+.thought p.speaking{background:rgba(20,33,61,.14);box-shadow:0 0 0 6px rgba(20,33,61,.14)}
+@media(max-width:760px){.backup-reminder{padding:18px 16px}.backup-reminder-actions .button{flex:1 1 auto;min-height:44px}}
+@media(max-width:440px){.backup-reminder-actions{flex-direction:column;width:100%}.backup-reminder-actions .button{width:100%}#read-voice{max-width:150px}}
+@media(forced-colors:active){.speaking{outline:3px solid Highlight;outline-offset:3px}}
 </style>
 </head>
 <body>
@@ -448,6 +465,7 @@ dialog::backdrop{background:rgba(10,16,42,.62);backdrop-filter:blur(5px)}
   <path d="M108 16L111.2 24.8L120 28L111.2 31.2L108 40L104.8 31.2L96 28L104.8 24.8Z" fill="#e8cf68" stroke="#112c38" stroke-width="2.5" stroke-linejoin="round"/>
 </svg></div><span class="wonder-chip one"><b aria-hidden="true">✦</b> Small questions. Big worlds.</span><span class="wonder-chip two"><b aria-hidden="true">⌁</b> 18 doors in every discovery.</span><span class="wonder-star" aria-hidden="true">✳</span><span class="wonder-dot"></span><span class="orbit-word" aria-hidden="true">Curiosity has no edges</span></div></section>
 <aside class="discovery-band" aria-label="Your exploration progress"><div class="band-text"><span class="band-symbol" aria-hidden="true">↳</span><div><strong>A little wonder goes a long way.</strong><p>Every discovery opens 18 connected ideas and a 12-stop rabbit hole.</p></div></div><div class="progress-pill"><div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div><span id="progress-label">0 discoveries explored</span></div></aside>
+<aside class="backup-reminder" id="backup-reminder" aria-labelledby="backup-reminder-title" hidden><div class="backup-reminder-copy"><p class="eyebrow">A gentle reminder</p><h2 id="backup-reminder-title">Keep your progress safe.</h2><p id="backup-reminder-text"></p></div><div class="backup-reminder-actions"><button type="button" class="button small" id="backup-reminder-export">Export my progress</button><button type="button" class="button secondary small" id="backup-reminder-snooze">Remind me later</button></div></aside>
 <section class="today-card" id="today-card" aria-labelledby="today-title"></section>
 <section class="pathways" aria-labelledby="pathways-title"><div class="section-heading"><div><p class="eyebrow">Pick a starting point</p><h2 id="pathways-title">A world for every kind of curious.</h2></div><p>Four paths in. Countless connections out.</p></div><div class="pathway-grid">
 <button type="button" class="pathway cosmos" data-family="cosmos"><span class="path-icon" aria-hidden="true">✦</span><span class="path-arrow" aria-hidden="true">↗</span><strong>Cosmos & matter</strong><span class="path-desc">Stars, strange physics, and the patterns behind it all.</span><span class="path-count">7 subjects · 21 discoveries</span></button>
@@ -483,7 +501,7 @@ dialog::backdrop{background:rgba(10,16,42,.62);backdrop-filter:blur(5px)}
   <path d="M108 16L111.2 24.8L120 28L111.2 31.2L108 40L104.8 31.2L96 28L104.8 24.8Z" fill="#e8cf68" stroke="#112c38" stroke-width="2.5" stroke-linejoin="round"/>
 </svg></span>Stay wonderfully curious.</span><p>WonderBrain v3.1 · Small questions. Bigger worlds.<br>Science follows evidence. Tolkien and D&D entries explore fictional worlds.</p></div></footer>
 <dialog id="article-dialog" aria-labelledby="article-title"><div class="dialog-bar"><span class="eyebrow">Down the rabbit hole</span><div class="dialog-bar-actions"><button type="button" class="icon-button" id="article-top" data-start-top hidden aria-label="Back to top of discovery" title="Back to top"><span aria-hidden="true">↑</span></button><button type="button" class="icon-button" id="article-close" aria-label="Close discovery"><span aria-hidden="true">✕</span></button></div></div><div id="article-content" class="dialog-body"></div></dialog>
-<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"><div class="dialog-bar"><span class="eyebrow">Make yourself comfortable</span><button type="button" class="icon-button" id="settings-close" aria-label="Close settings"><span aria-hidden="true">✕</span></button></div><div class="dialog-body"><h2 id="settings-title">Your way to wander.</h2><p class="settings-intro">Adjust WonderBrain to suit you. Every activity works with a keyboard, without a time limit.</p><div class="setting-row"><label for="theme">Appearance</label><select id="theme"><option value="system">Use device setting</option><option value="light">Light</option><option value="dark">Dark</option></select></div><div class="setting-row"><label for="text-size">Text size</label><select id="text-size"><option value="standard">Standard</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="contrast">Higher contrast<small>Stronger text and borders.</small></label><input id="contrast" type="checkbox"></div><div class="setting-row"><label for="spacing">Roomier reading<small>More space between lines and words.</small></label><input id="spacing" type="checkbox"></div><div class="setting-row"><label for="motion">Reduce motion<small>Your device's reduced motion preference is also respected.</small></label><input id="motion" type="checkbox"></div><div class="setting-row backup-row"><div><span class="setting-title">Backup</span><small>Save your saved topics, explored topics, path progress, game results, reading places, and display settings to a file. Restore them on this device or another one.</small></div><div class="backup-actions"><button type="button" class="button secondary small" id="backup-export">Export my progress</button><button type="button" class="button secondary small" id="backup-import">Import backup</button><input type="file" id="backup-file" accept=".json,application/json" hidden></div></div><p class="backup-status" id="backup-status" role="status"></p><p class="storage-status">Use Tab to move, Enter or Space to activate buttons, and Escape to close a dialog. Settings save on this device when browser storage is available.</p></div></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"><div class="dialog-bar"><span class="eyebrow">Make yourself comfortable</span><button type="button" class="icon-button" id="settings-close" aria-label="Close settings"><span aria-hidden="true">✕</span></button></div><div class="dialog-body"><h2 id="settings-title">Your way to wander.</h2><p class="settings-intro">Adjust WonderBrain to suit you. Every activity works with a keyboard, without a time limit.</p><div class="setting-row"><label for="theme">Appearance</label><select id="theme"><option value="system">Use device setting</option><option value="light">Light</option><option value="dark">Dark</option></select></div><div class="setting-row"><label for="text-size">Text size</label><select id="text-size"><option value="standard">Standard</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="contrast">Higher contrast<small>Stronger text and borders.</small></label><input id="contrast" type="checkbox"></div><div class="setting-row"><label for="spacing">Roomier reading<small>More space between lines and words.</small></label><input id="spacing" type="checkbox"></div><div class="setting-row"><label for="motion">Reduce motion<small>Your device's reduced motion preference is also respected.</small></label><input id="motion" type="checkbox"></div><div class="setting-row" data-speech-setting><label for="read-voice">Read-aloud voice<small>Used by Listen on discoveries.</small></label><select id="read-voice"><option value="auto">Device default</option></select></div><div class="setting-row" data-speech-setting><label for="read-rate">Reading speed<small>How fast WonderBrain reads aloud.</small></label><select id="read-rate"><option value="0.8">Slower</option><option value="1">Normal</option><option value="1.25">Faster</option><option value="1.5">Fastest</option></select></div><div class="setting-row backup-row"><div><span class="setting-title">Backup</span><small>Save your saved topics, explored topics, path progress, game results, reading places, and display and read-aloud settings to a file. Restore them on this device or another one.</small></div><div class="backup-actions"><button type="button" class="button secondary small" id="backup-export">Export my progress</button><button type="button" class="button secondary small" id="backup-import">Import backup</button><input type="file" id="backup-file" accept=".json,application/json" hidden></div></div><p class="backup-status" id="backup-status" role="status"></p><p class="backup-last" id="backup-last"></p><p class="storage-status">Use Tab to move, Enter or Space to activate buttons, and Escape to close a dialog. Settings save on this device when browser storage is available.</p></div></dialog>
 <dialog id="install-dialog" class="install-dialog" aria-labelledby="install-title"><div class="dialog-bar"><span class="eyebrow">A home for your curiosity</span><button type="button" id="install-close" class="icon-button" aria-label="Close installation help"><span aria-hidden="true">✕</span></button></div><div class="dialog-body"><div class="install-brand"><img src="./icons/icon-192.png" width="72" height="72" alt=""><div><p class="eyebrow">Take WonderBrain with you</p><h2 id="install-title">Install WonderBrain.</h2></div></div><p>Add WonderBrain to your home screen. It opens like an app and works offline.</p><p id="offline-state" class="install-state" role="status" aria-live="polite">Preparing offline access…</p><button type="button" id="install-confirm" class="button" hidden>Install WonderBrain <span aria-hidden="true">↗</span></button><p id="install-result" class="install-result" role="status" aria-live="polite" hidden></p><section class="install-help" aria-labelledby="install-steps-title"><div class="install-help-title"><h3 id="install-steps-title">Add to your Home screen</h3><span id="install-device-note" class="install-device-note" hidden></span></div><div class="install-tabs" role="group" aria-label="Choose your phone"><button type="button" class="install-tab" data-install-platform="ios" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 5h3"/></svg>iPhone / iPad</button><button type="button" class="install-tab" data-install-platform="android" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg>Android</button></div><div class="install-panel" data-install-panel="ios"><ol class="install-steps-list" role="list"><li>Open this page in <strong>Safari</strong>. If you are in another app, copy the link into Safari first.</li><li>Tap the <strong>Share</strong> button (the square with an up arrow).</li><li>Scroll down and tap <strong>Add to Home Screen</strong>.</li><li>Turn on <strong>Open as Web App</strong> if you see it, then tap <strong>Add</strong>.</li></ol></div><div class="install-panel" data-install-panel="android" hidden><ol class="install-steps-list" role="list"><li>Open this page in <strong>Chrome</strong>. If you are in another app, copy the link into Chrome first.</li><li>Tap the <strong>⋮</strong> menu in the top corner.</li><li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>Tap <strong>Install</strong> if asked, then <strong>Add</strong>. If you already have an old shortcut with the Chrome badge, remove it after the new app appears.</li></ol></div></section><p class="install-hint">Installation steps depend on your browser and phone. The app cannot add the icon for you; you must confirm the final step in Safari or Chrome.</p></div></dialog>
 <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 <script>
@@ -2408,23 +2426,41 @@ function normalizePaths(raw) {
   }
   return paths;
 }
+function normalizeBackupMeta(raw) {
+  const meta = {lastExport: null, snoozedUntil: null, since: null};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return meta;
+  if (typeof raw.lastExport === 'string') {
+    const time = Date.parse(raw.lastExport);
+    if (Number.isFinite(time) && time <= Date.now() + 86400000) meta.lastExport = new Date(time).toISOString();
+  }
+  const dayKeyPattern = /^\d{4}-\d{2}-\d{2}$/;
+  if (typeof raw.snoozedUntil === 'string' && dayKeyPattern.test(raw.snoozedUntil)) meta.snoozedUntil = raw.snoozedUntil;
+  if (typeof raw.since === 'string' && dayKeyPattern.test(raw.since)) meta.since = raw.since;
+  return meta;
+}
 function normalizeDaily(raw) {
   const today = localDayKey();
   return raw && typeof raw === 'object' && raw.date === today ? {date:today, ideaRead:raw.ideaRead === true, quizDone:raw.quizDone === true} : {date:today, ideaRead:false, quizDone:false};
 }
 const STORE_KEY = 'wonderbrain-v3.1';
+const SPEECH_RATES = [0.8, 1, 1.25, 1.5];
+const BACKUP_REMIND_DAYS = 14;
+const BACKUP_GRACE_DAYS = 3;
+const BACKUP_SNOOZE_DAYS = 7;
 let storageAvailable = true;
-const defaults = {saved:[], read:[], lastId:null, settings:{theme:'system', text:'standard', contrast:false, spacing:false, motion:false}, games:{best:{},missed:{quiz:[],sindarin:[]}}, positions:{}, daily:{date:localDayKey(),ideaRead:false,quizDone:false}, paths:{}};
+const defaults = {saved:[], read:[], lastId:null, settings:{theme:'system', text:'standard', contrast:false, spacing:false, motion:false, voice:'auto', rate:1}, games:{best:{},missed:{quiz:[],sindarin:[]}}, positions:{}, daily:{date:localDayKey(),ideaRead:false,quizDone:false}, paths:{}, backup:{lastExport:null, snoozedUntil:null, since:null}};
 let state;
 try {
   const raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
   const read = [...new Set((Array.isArray(raw?.read) ? raw.read : []).filter(id => byId.has(id)))];
-  state = {saved:[...new Set((Array.isArray(raw?.saved) ? raw.saved : []).filter(id => byId.has(id)))], read, lastId:byId.has(raw?.lastId) ? raw.lastId : (read.length ? read[read.length - 1] : null), settings:{...defaults.settings}, games:normalizeGames(raw?.games), positions:normalizePositions(raw?.positions), daily:normalizeDaily(raw?.daily), paths:normalizePaths(raw?.paths)};
+  state = {saved:[...new Set((Array.isArray(raw?.saved) ? raw.saved : []).filter(id => byId.has(id)))], read, lastId:byId.has(raw?.lastId) ? raw.lastId : (read.length ? read[read.length - 1] : null), settings:{...defaults.settings}, games:normalizeGames(raw?.games), positions:normalizePositions(raw?.positions), daily:normalizeDaily(raw?.daily), paths:normalizePaths(raw?.paths), backup:normalizeBackupMeta(raw?.backup)};
   const settings = raw?.settings;
   if (settings && typeof settings === 'object') {
     if (['system','light','dark'].includes(settings.theme)) state.settings.theme = settings.theme;
     if (['standard','large','xlarge'].includes(settings.text)) state.settings.text = settings.text;
     for (const key of ['contrast','spacing','motion']) state.settings[key] = settings[key] === true;
+    if (typeof settings.voice === 'string' && settings.voice && settings.voice.length <= 400) state.settings.voice = settings.voice;
+    if (SPEECH_RATES.includes(settings.rate)) state.settings.rate = settings.rate;
   }
 } catch { state = structuredClone(defaults); storageAvailable = false; }
 let currentView = 'explore';
@@ -2433,6 +2469,8 @@ let pathContextId = null;
 let pendingPathActivity = null;
 let pendingQuizMode = null;
 let speechActiveId = null;
+let speechPaused = false;
+let speechTarget = null;
 let speechRunning = false;
 let speechToken = 0;
 let positionSaveTimer = null;
@@ -2462,9 +2500,11 @@ const art = [
 ];
 function announce(message) { clearTimeout(announceTimer); $('#announcer').textContent = ''; announceTimer = setTimeout(() => $('#announcer').textContent = message, 60); }
 function persist() {
+  if (!state.backup.since && backupHasProgress()) state.backup.since = localDayKey();
   try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
   catch { storageAvailable = false; }
   $('#storage-status').textContent = storageAvailable ? 'Your collection and settings stay in this browser. No account needed.' : 'Browser storage is unavailable. Your collection works for this visit; it may not be kept after you leave.';
+  updateBackupUI();
 }
 function ensureDaily() {
   const today = localDayKey();
@@ -2546,10 +2586,68 @@ function applySettings() {
   root.dataset.motion = s.motion ? 'reduce' : 'auto';
   $('#theme').value = s.theme; $('#text-size').value = s.text;
   for (const key of ['contrast','spacing','motion']) $('#' + key).checked = s[key];
+  $('#read-rate').value = String(SPEECH_RATES.includes(s.rate) ? s.rate : 1);
+  for (const row of $$('[data-speech-setting]')) row.hidden = !speechSupported();
+  populateVoiceOptions();
 }
 systemTheme.addEventListener('change', applySettings);
 const BACKUP_FORMAT = 1;
 const BACKUP_LIMIT_BYTES = 1024 * 1024;
+function backupHasProgress() {
+  return state.saved.length > 0 || state.read.length > 0 || Object.keys(state.games.best).length > 0 || Object.keys(state.positions).length > 0 || Object.values(state.paths).some(item => item && (item.place || item.activityDone));
+}
+function dayKeyValue(key) {
+  const [year, month, day] = key.split('-').map(Number);
+  return Date.UTC(year, month - 1, day);
+}
+function dayKeyOffset(days) {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return localDayKey(date);
+}
+function backupReminderDue() {
+  if (!backupHasProgress()) return false;
+  const meta = state.backup;
+  const today = localDayKey();
+  if (meta.snoozedUntil && meta.snoozedUntil > today) return false;
+  if (meta.lastExport) return Date.now() - Date.parse(meta.lastExport) >= BACKUP_REMIND_DAYS * 86400000;
+  if (!meta.since) return false;
+  return Math.floor((dayKeyValue(today) - dayKeyValue(meta.since)) / 86400000) >= BACKUP_GRACE_DAYS;
+}
+function backupSummary() {
+  const parts = [];
+  if (state.saved.length) parts.push(`${state.saved.length} saved ${state.saved.length === 1 ? 'discovery' : 'discoveries'}`);
+  if (state.read.length) parts.push(`${state.read.length} explored ${state.read.length === 1 ? 'discovery' : 'discoveries'}`);
+  const pathCount = Object.values(state.paths).filter(item => item && (item.place || item.activityDone)).length;
+  if (pathCount) parts.push(`${pathCount} guided ${pathCount === 1 ? 'path' : 'paths'} with progress`);
+  const bestCount = Object.keys(state.games.best).length;
+  if (bestCount) parts.push(`${bestCount} game ${bestCount === 1 ? 'result' : 'results'}`);
+  if (parts.length > 1) return `${parts.slice(0, -1).join(', ')}, and ${parts[parts.length - 1]}`;
+  return parts[0] || '';
+}
+function formatBackupDate(iso) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  return date.toLocaleDateString(undefined, {day: 'numeric', month: 'long', year: 'numeric'});
+}
+function updateBackupUI() {
+  const reminder = $('#backup-reminder');
+  if (reminder) {
+    const due = backupReminderDue();
+    reminder.hidden = !due;
+    if (due) {
+      const summary = backupSummary();
+      const detail = state.backup.lastExport ? `Your last backup was on ${formatBackupDate(state.backup.lastExport)}.` : 'You have not exported a backup yet.';
+      const progressLine = summary ? `Your progress on this device: ${summary}. It lives only in this browser. ` : 'Your progress lives only in this browser. ';
+      $('#backup-reminder-text').textContent = `${progressLine}${detail} Export a backup file to keep your saved progress, path places, and game results safe. It stays on your device, and no account is needed.`;
+    }
+  }
+  const last = $('#backup-last');
+  if (last) {
+    const dateText = state.backup.lastExport ? formatBackupDate(state.backup.lastExport) : '';
+    last.textContent = dateText ? `Last backup on this device: ${dateText}.` : 'No backup exported on this device yet.';
+  }
+}
 function setBackupStatus(message, error = false) {
   const status = $('#backup-status');
   status.textContent = message;
@@ -2560,7 +2658,7 @@ function backupDate(date) {
 }
 function exportBackup() {
   const now = new Date();
-  const backup = {app: 'WonderBrain', format: BACKUP_FORMAT, exportedAt: now.toISOString(), saved: [...state.saved], read: [...state.read], lastId: state.lastId, settings: {...state.settings}, games: {best: {...state.games.best}, missed: {quiz: [...state.games.missed.quiz], sindarin: [...state.games.missed.sindarin]}}, positions: {...state.positions}, daily: {...ensureDaily()}, paths: pathBackupData()};
+  const backup = {app: 'WonderBrain', format: BACKUP_FORMAT, exportedAt: now.toISOString(), saved: [...state.saved], read: [...state.read], lastId: state.lastId, settings: {...state.settings}, games: {best: {...state.games.best}, missed: {quiz: [...state.games.missed.quiz], sindarin: [...state.games.missed.sindarin]}}, positions: {...state.positions}, daily: {...ensureDaily()}, backup: {...state.backup}, paths: pathBackupData()};
   try {
     const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], {type: 'application/json'}));
     const link = document.createElement('a');
@@ -2570,8 +2668,13 @@ function exportBackup() {
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
+    state.backup.lastExport = now.toISOString();
+    state.backup.snoozedUntil = null;
+    if (!state.backup.since) state.backup.since = localDayKey();
+    persist();
+    announce('Backup file created.');
     const readCount = state.read.length;
-    setBackupStatus(`Backup file created with ${state.saved.length} saved and ${readCount} explored ${readCount === 1 ? 'discovery' : 'discoveries'}, plus game results, reading places, path progress, and display settings.`);
+    setBackupStatus(`Backup file created with ${state.saved.length} saved and ${readCount} explored ${readCount === 1 ? 'discovery' : 'discoveries'}, plus game results, reading places, path progress, and display and read-aloud settings.`);
   } catch {
     setBackupStatus('Could not create the backup file. Try again. Nothing was changed.', true);
   }
@@ -2597,12 +2700,14 @@ function parseBackup(raw) {
     if (['system', 'light', 'dark'].includes(raw.settings.theme)) settings.theme = raw.settings.theme;
     if (['standard', 'large', 'xlarge'].includes(raw.settings.text)) settings.text = raw.settings.text;
     for (const key of ['contrast', 'spacing', 'motion']) settings[key] = raw.settings[key] === true;
+    if (typeof raw.settings.voice === 'string' && raw.settings.voice && raw.settings.voice.length <= 400) settings.voice = raw.settings.voice;
+    if (SPEECH_RATES.includes(raw.settings.rate)) settings.rate = raw.settings.rate;
   }
   const games = normalizeGames(raw.games);
   const positions = normalizePositions(raw.positions);
   const daily = normalizeDaily(raw.daily);
   const paths = normalizePaths(raw.paths);
-  return {saved, read, lastId, settings, games, positions, daily, paths};
+  return {saved, read, lastId, settings, games, positions, daily, paths, backup: normalizeBackupMeta(raw.backup)};
 }
 async function handleBackupFile(file) {
   if (!file) return;
@@ -2625,6 +2730,7 @@ async function handleBackupFile(file) {
   state.positions = imported.positions;
   state.daily = imported.daily;
   state.paths = imported.paths;
+  state.backup = {lastExport: new Date().toISOString(), snoozedUntil: null, since: imported.backup.since || localDayKey()};
   applySettings();
   persist();
   renderCards();
@@ -2632,7 +2738,7 @@ async function handleBackupFile(file) {
   if (currentView === 'games') mountGames($('#games-root'));
   if (currentView === 'paths') renderPaths();
   const readCount = state.read.length;
-  setBackupStatus(`Backup restored: ${state.saved.length} saved and ${readCount} explored ${readCount === 1 ? 'discovery' : 'discoveries'}, plus display settings, game results, reading places, and path progress.${storageAvailable ? '' : ' Browser storage is unavailable, so this may last only for this visit.'}`);
+  setBackupStatus(`Backup restored: ${state.saved.length} saved and ${readCount} explored ${readCount === 1 ? 'discovery' : 'discoveries'}, plus display and read-aloud settings, game results, reading places, and path progress.${storageAvailable ? '' : ' Browser storage is unavailable, so this may last only for this visit.'}`);
 }
 function updateStats() {
   $('#saved-count').textContent = String(state.saved.length);
@@ -2968,66 +3074,160 @@ function splitSpeechText(text, limit = 220) {
   if (remaining) parts.push(remaining);
   return parts;
 }
-function speechChunksFor(entry) {
-  return [entry.title, entry.hook, ...entry.body, `Pause and wonder. ${entry.tryIt}`].flatMap(text => splitSpeechText(text));
+function speechVoices() {
+  if (!speechSupported()) return [];
+  try {
+    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+    return Array.isArray(voices) ? voices.filter(voice => voice && voice.name) : [];
+  } catch { return []; }
 }
 function pickSpeechVoice() {
-  if (!speechSupported()) return null;
-  const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-  return voices.find(voice => /^en([-_]|$)/i.test(voice.lang) && voice.default) || voices.find(voice => /^en([-_]|$)/i.test(voice.lang)) || voices.find(voice => String(voice.lang || '').toLowerCase().startsWith('en')) || null;
+  const voices = speechVoices();
+  const english = voices.filter(voice => /^en([-_]|$)/i.test(voice.lang || ''));
+  return english.find(voice => voice.default && voice.localService) || english.find(voice => voice.localService) || english.find(voice => voice.default) || english[0] || null;
+}
+function populateVoiceOptions() {
+  const select = $('#read-voice');
+  if (!select) return;
+  const saved = state.settings.voice || 'auto';
+  const voices = speechVoices();
+  const english = voices.filter(voice => /^en([-_]|$)/i.test(voice.lang || '')).sort((a, b) => a.name.localeCompare(b.name));
+  const other = voices.filter(voice => !/^en([-_]|$)/i.test(voice.lang || '')).sort((a, b) => a.name.localeCompare(b.name));
+  const option = voice => `<option value="${escapeHTML(voice.voiceURI || voice.name)}">${escapeHTML(voice.name)}${voice.lang ? ` (${escapeHTML(voice.lang)})` : ''}</option>`;
+  let html = '<option value="auto">Device default</option>';
+  if (english.length) html += `<optgroup label="English voices">${english.map(option).join('')}</optgroup>`;
+  if (other.length) html += `<optgroup label="Other languages">${other.map(option).join('')}</optgroup>`;
+  const values = new Set(['auto', ...voices.map(voice => voice.voiceURI || voice.name)]);
+  if (saved !== 'auto' && !values.has(saved)) html += `<option value="${escapeHTML(saved)}">Saved voice (not available right now)</option>`;
+  select.innerHTML = html;
+  select.value = saved;
+  if (select.value !== saved) select.value = 'auto';
+}
+function speechQueue() {
+  const root = $('#article-content');
+  if (!root) return [];
+  const parts = [];
+  const title = $('[data-speak="title"]', root); if (title) parts.push({el: title, text: title.textContent});
+  const hook = $('[data-speak="hook"]', root); if (hook) parts.push({el: hook, text: hook.textContent});
+  for (const paragraph of $$('[data-speak="body"]', root)) parts.push({el: paragraph, text: paragraph.textContent});
+  const thought = $('[data-speak="thought"]', root); if (thought) parts.push({el: thought, text: `Pause and wonder. ${thought.textContent}`});
+  return parts.flatMap(({el, text}) => splitSpeechText(text).map(chunk => ({el, text: chunk})));
 }
 function speechButtonMarkup(entry) {
   if (!speechSupported()) return '';
   const active = speechRunning && speechActiveId === entry.id;
-  return `<button type="button" class="button secondary article-listen" data-listen="${entry.id}" aria-pressed="${active}" aria-label="${active ? 'Stop reading aloud' : `Listen to ${escapeHTML(entry.title)}`}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg><span class="listen-label">${active ? 'Stop listening' : 'Listen'}</span></button>`;
+  return `<button type="button" class="button secondary article-listen" data-listen="${entry.id}" aria-pressed="${active}" aria-label="${active ? 'Stop reading aloud' : `Listen to ${escapeHTML(entry.title)}`}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg><span class="listen-label">${active ? 'Stop listening' : 'Listen'}</span></button><button type="button" class="button secondary article-pause" data-speech-pause aria-label="${speechPaused ? 'Resume reading aloud' : 'Pause reading aloud'}"${active ? '' : ' hidden'}><span class="pause-label">${speechPaused ? 'Resume' : 'Pause'}</span></button>`;
 }
 function syncSpeechButton() {
-  const button = $('.article-listen');
-  if (!button) return;
-  const active = speechRunning && speechActiveId === button.dataset.listen;
-  const entry = byId.get(button.dataset.listen);
-  button.setAttribute('aria-pressed', String(active));
-  button.setAttribute('aria-label', active ? 'Stop reading aloud' : `Listen to ${entry ? entry.title : 'this discovery'}`);
-  const label = button.querySelector('.listen-label');
-  if (label) label.textContent = active ? 'Stop listening' : 'Listen';
+  for (const button of $$('.article-listen')) {
+    const active = speechRunning && speechActiveId === button.dataset.listen;
+    const entry = byId.get(button.dataset.listen);
+    button.setAttribute('aria-pressed', String(active));
+    button.setAttribute('aria-label', active ? 'Stop reading aloud' : `Listen to ${entry ? entry.title : 'this discovery'}`);
+    const label = button.querySelector('.listen-label');
+    if (label) label.textContent = active ? 'Stop listening' : 'Listen';
+  }
+  for (const button of $$('.article-pause')) {
+    button.hidden = !speechRunning;
+    button.setAttribute('aria-label', speechPaused ? 'Resume reading aloud' : 'Pause reading aloud');
+    const label = button.querySelector('.pause-label');
+    if (label) label.textContent = speechPaused ? 'Resume' : 'Pause';
+  }
+}
+function clearSpeechHighlight() {
+  for (const el of $$('.speaking')) el.classList.remove('speaking');
+  speechTarget = null;
+}
+function keepSpeechTargetVisible(el) {
+  if (!el || !articleDialog.open) return;
+  const bar = $('.dialog-bar', articleDialog);
+  const dialogRect = articleDialog.getBoundingClientRect();
+  const barRect = bar ? bar.getBoundingClientRect() : null;
+  const topLimit = (barRect ? barRect.bottom : dialogRect.top) + 12;
+  const rect = el.getBoundingClientRect();
+  if (rect.top >= topLimit && rect.top <= dialogRect.bottom - 48) return;
+  const barHeight = barRect ? barRect.height : 0;
+  const top = rect.top - dialogRect.top + articleDialog.scrollTop - barHeight - 20;
+  const reduceMotion = state.settings.motion || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  articleDialog.scrollTo({top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth'});
+}
+function highlightSpeechTarget(el) {
+  if (speechTarget === el) return;
+  if (speechTarget) speechTarget.classList.remove('speaking');
+  speechTarget = el || null;
+  if (!speechTarget) return;
+  speechTarget.classList.add('speaking');
+  keepSpeechTargetVisible(speechTarget);
+}
+function toggleSpeechPause() {
+  if (!speechRunning || !speechSupported()) return;
+  try {
+    if (speechPaused) {
+      window.speechSynthesis.resume();
+      speechPaused = false;
+      announce('Reading resumed.');
+    } else {
+      window.speechSynthesis.pause();
+      speechPaused = window.speechSynthesis.paused === true;
+      announce(speechPaused ? 'Reading paused.' : 'This device cannot pause reading. Use Stop listening to stop.');
+    }
+  } catch {
+    speechPaused = false;
+    announce('This device cannot pause reading. Use Stop listening to stop.');
+  }
+  syncSpeechButton();
 }
 function stopSpeech(notify = false) {
   const wasActive = Boolean(speechActiveId);
   speechToken++;
-  speechActiveId = null; speechRunning = false;
-  if (speechSupported()) { try { window.speechSynthesis.cancel(); } catch {} }
+  speechActiveId = null; speechRunning = false; speechPaused = false;
+  clearSpeechHighlight();
+  if (speechSupported()) { try { window.speechSynthesis.cancel(); if (window.speechSynthesis.paused) window.speechSynthesis.resume(); } catch {} }
   syncSpeechButton();
   if (notify && wasActive) announce('Stopped reading aloud.');
 }
 function startSpeech(entry) {
   if (!speechSupported()) { announce('This browser cannot read aloud.'); return; }
-  const chunks = speechChunksFor(entry);
+  const chunks = speechQueue();
   if (!chunks.length) return;
   speechToken++;
   const token = speechToken;
-  try { window.speechSynthesis.cancel(); } catch {}
-  speechActiveId = entry.id; speechRunning = true;
+  try { window.speechSynthesis.cancel(); if (window.speechSynthesis.paused) window.speechSynthesis.resume(); } catch {}
+  speechActiveId = entry.id; speechRunning = true; speechPaused = false;
+  clearSpeechHighlight();
   syncSpeechButton();
+  const wantedVoice = state.settings.voice && state.settings.voice !== 'auto' ? speechVoices().find(voice => (voice.voiceURI || voice.name) === state.settings.voice) : null;
+  const fallbackVoice = pickSpeechVoice();
+  const rate = SPEECH_RATES.includes(state.settings.rate) ? state.settings.rate : 1;
   let index = 0;
+  const finish = message => {
+    speechRunning = false; speechActiveId = null; speechPaused = false;
+    clearSpeechHighlight();
+    syncSpeechButton();
+    announce(message);
+  };
   const speakNext = () => {
     if (token !== speechToken || !speechRunning) return;
-    if (index >= chunks.length) { speechRunning = false; speechActiveId = null; syncSpeechButton(); announce('Finished reading aloud.'); return; }
-    const voice = pickSpeechVoice();
-    const utterance = new SpeechSynthesisUtterance(chunks[index++]);
-    // Let the browser pick its own matching voice. Forcing one voice can fail on some devices.
-    utterance.lang = voice && voice.lang ? voice.lang : (document.documentElement.lang || 'en');
+    if (index >= chunks.length) { finish('Finished reading aloud.'); return; }
+    const chunk = chunks[index++];
+    highlightSpeechTarget(chunk.el);
+    const utterance = new SpeechSynthesisUtterance(chunk.text);
+    // Let the browser pick its own matching voice unless the reader chose one.
+    if (wantedVoice) utterance.voice = wantedVoice;
+    const languageVoice = wantedVoice || fallbackVoice;
+    utterance.lang = languageVoice && languageVoice.lang ? languageVoice.lang : (document.documentElement.lang || 'en');
+    utterance.rate = rate;
     utterance.onend = speakNext;
     utterance.onerror = event => {
       if (token !== speechToken) return;
       if (event.error === 'canceled' || event.error === 'interrupted') return;
-      speechRunning = false; speechActiveId = null; syncSpeechButton();
-      announce('Read aloud stopped because the device voice could not continue.');
+      finish('Read aloud stopped because the device voice could not continue.');
     };
     try { window.speechSynthesis.speak(utterance); }
-    catch { speechRunning = false; speechActiveId = null; syncSpeechButton(); announce('Read aloud is not available right now.'); }
+    catch { finish('Read aloud is not available right now.'); }
   };
   speakNext();
-  if (token === speechToken && speechRunning) announce('Reading aloud. Press Stop listening to stop.');
+  if (token === speechToken && speechRunning) announce('Reading aloud. Press Pause or Stop listening at any time.');
 }
 function captureParagraphIndex() {
   const paragraphs = $$('.article-copy p', $('#article-content'));
@@ -3081,7 +3281,7 @@ function articleMarkup(entry) {
   const saved = state.saved.includes(entry.id);
   const nextUnseen = nextUnseenFrom(entry.id);
   const crumbs = trail.slice(-5);
-  return `${guideMarkup(entry)}<nav class="trail" aria-label="Your rabbit hole trail">${crumbs.length > 1 ? 'Your trail: ' + crumbs.map((id,index) => index === crumbs.length - 1 ? escapeHTML(byId.get(id).title) : `<button type="button" data-trail="${id}">${escapeHTML(byId.get(id).title)}</button>`).join(' <span aria-hidden="true">→</span> ') : 'A new rabbit hole begins here.'}</nav><p class="eyebrow" style="margin-top:22px">${escapeHTML(entry.subject)}${entry.subject.includes('lore') ? ' · Fictional worlds' : ''}</p><h2 id="article-title" tabindex="-1">${escapeHTML(entry.title)}</h2><p class="article-hook">${escapeHTML(entry.hook)}</p><div class="article-copy">${entry.body.map(p => `<p tabindex="-1">${escapeHTML(p)}</p>`).join('')}</div><div class="article-tools"><button type="button" class="button secondary article-save" data-save="${entry.id}" aria-pressed="${saved}" aria-label="${saved ? 'Unsave' : 'Save'} ${escapeHTML(entry.title)}">${bookmarkIcon}${saved ? 'Saved to collection' : 'Save discovery'}</button>${speechButtonMarkup(entry)}<button type="button" class="button secondary article-copy-link" data-copy-link="${entry.id}">${copyIcon}<span class="copy-label">Copy link</span></button>${nextUnseen ? `<button type="button" class="button article-next-unseen" data-next-unseen="${nextUnseen.id}" aria-label="Next unseen: ${escapeHTML(nextUnseen.title)}">Next unseen <span aria-hidden="true">→</span></button>` : ''}</div><aside class="thought"><h3>Pause & wonder</h3><p>${escapeHTML(entry.tryIt)}</p></aside>${pathStopNavMarkup(entry)}${longRouteMarkup(entry)}<section class="rabbit-section" aria-labelledby="rabbit-title"><p class="eyebrow">Pick your own door</p><h3 id="rabbit-title">${entry.links.length} connected ideas.</h3><p>Some share a method. Some share a mystery. Follow whichever one pulls you in.</p><div class="rabbit-links">${entry.links.map((id, index) => {const related = byId.get(id); return `<a class="rabbit-link" href="#topic=${id}"><span class="rabbit-num" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><span class="rabbit-copy"><small>${escapeHTML(related.subject)}</small><strong>${escapeHTML(related.title)}</strong></span><span class="rabbit-go" aria-hidden="true">↗</span></a>`;}).join('')}</div></section><div class="sources"><strong>Go a little deeper</strong><ul>${entry.sources.map(source => { const host = sourceHost(source.url); const date = source.date || SOURCE_DATES.get(source.url); const meta = [host, date ? 'Page date: ' + date : ''].filter(Boolean).join(' · '); return `<li><a href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source.label)} <span class="sr-only">(opens in a new tab)</span><span aria-hidden="true">↗</span></a>${meta ? `<small class="source-meta">${escapeHTML(meta)}</small>` : ''}</li>`; }).join('')}</ul><p>WonderBrain summaries are original introductions. Follow the sources for context and detail.</p></div>`;
+  return `${guideMarkup(entry)}<nav class="trail" aria-label="Your rabbit hole trail">${crumbs.length > 1 ? 'Your trail: ' + crumbs.map((id,index) => index === crumbs.length - 1 ? escapeHTML(byId.get(id).title) : `<button type="button" data-trail="${id}">${escapeHTML(byId.get(id).title)}</button>`).join(' <span aria-hidden="true">→</span> ') : 'A new rabbit hole begins here.'}</nav><p class="eyebrow" style="margin-top:22px">${escapeHTML(entry.subject)}${entry.subject.includes('lore') ? ' · Fictional worlds' : ''}</p><h2 id="article-title" tabindex="-1" data-speak="title">${escapeHTML(entry.title)}</h2><p class="article-hook" data-speak="hook">${escapeHTML(entry.hook)}</p><div class="article-copy">${entry.body.map(p => `<p tabindex="-1" data-speak="body">${escapeHTML(p)}</p>`).join('')}</div><div class="article-tools"><button type="button" class="button secondary article-save" data-save="${entry.id}" aria-pressed="${saved}" aria-label="${saved ? 'Unsave' : 'Save'} ${escapeHTML(entry.title)}">${bookmarkIcon}${saved ? 'Saved to collection' : 'Save discovery'}</button>${speechButtonMarkup(entry)}<button type="button" class="button secondary article-copy-link" data-copy-link="${entry.id}">${copyIcon}<span class="copy-label">Copy link</span></button>${nextUnseen ? `<button type="button" class="button article-next-unseen" data-next-unseen="${nextUnseen.id}" aria-label="Next unseen: ${escapeHTML(nextUnseen.title)}">Next unseen <span aria-hidden="true">→</span></button>` : ''}</div><aside class="thought"><h3>Pause & wonder</h3><p data-speak="thought">${escapeHTML(entry.tryIt)}</p></aside>${pathStopNavMarkup(entry)}${longRouteMarkup(entry)}<section class="rabbit-section" aria-labelledby="rabbit-title"><p class="eyebrow">Pick your own door</p><h3 id="rabbit-title">${entry.links.length} connected ideas.</h3><p>Some share a method. Some share a mystery. Follow whichever one pulls you in.</p><div class="rabbit-links">${entry.links.map((id, index) => {const related = byId.get(id); return `<a class="rabbit-link" href="#topic=${id}"><span class="rabbit-num" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><span class="rabbit-copy"><small>${escapeHTML(related.subject)}</small><strong>${escapeHTML(related.title)}</strong></span><span class="rabbit-go" aria-hidden="true">↗</span></a>`;}).join('')}</div></section><div class="sources"><strong>Go a little deeper</strong><ul>${entry.sources.map(source => { const host = sourceHost(source.url); const date = source.date || SOURCE_DATES.get(source.url); const meta = [host, date ? 'Page date: ' + date : ''].filter(Boolean).join(' · '); return `<li><a href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source.label)} <span class="sr-only">(opens in a new tab)</span><span aria-hidden="true">↗</span></a>${meta ? `<small class="source-meta">${escapeHTML(meta)}</small>` : ''}</li>`; }).join('')}</ul><p>WonderBrain summaries are original introductions. Follow the sources for context and detail.</p></div>`;
 }
 function setTopicURL(id, replace) {
   const url = location.pathname + location.search + '#topic=' + encodeURIComponent(id);
@@ -3192,7 +3392,7 @@ articleDialog.addEventListener('close', () => {
   else $('#main').focus({preventScroll:true});
 });
 $('#article-close').addEventListener('click',closeArticle);
-$('#settings-open').addEventListener('click',() => { setBackupStatus(''); settingsDialog.showModal(); });
+$('#settings-open').addEventListener('click',() => { setBackupStatus(''); populateVoiceOptions(); updateBackupUI(); settingsDialog.showModal(); });
 $('#settings-close').addEventListener('click', () => settingsDialog.close());
 $('#backup-export').addEventListener('click', exportBackup);
 $('#backup-import').addEventListener('click', () => $('#backup-file').click());
@@ -3203,7 +3403,7 @@ $('#backup-file').addEventListener('change', event => {
   handleBackupFile(file);
 });
 for (const dialog of [articleDialog,settingsDialog]) dialog.addEventListener('click',event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) { if (dialog === articleDialog) { saveReadingPosition(true); stopSpeech(); } dialog.close(); } } });
-$('#settings-dialog').addEventListener('change',() => { state.settings = {theme:$('#theme').value,text:$('#text-size').value,contrast:$('#contrast').checked,spacing:$('#spacing').checked,motion:$('#motion').checked}; applySettings(); persist(); });
+$('#settings-dialog').addEventListener('change',() => { const rate = Number($('#read-rate').value); state.settings = {theme:$('#theme').value,text:$('#text-size').value,contrast:$('#contrast').checked,spacing:$('#spacing').checked,motion:$('#motion').checked,voice:$('#read-voice').value || 'auto',rate:SPEECH_RATES.includes(rate) ? rate : 1}; applySettings(); persist(); });
 $('#search').addEventListener('input',() => { visibleLimit = 12; renderCards(); });
 $('#subject-filter').addEventListener('change',event => { currentSubject = event.target.value; visibleLimit = 12; renderCards(); });
 $('#load-more').addEventListener('click',() => {
@@ -3226,6 +3426,7 @@ document.addEventListener('click',event => {
     }
     return;
   }
+  if (event.target.closest('[data-speech-pause]')) { toggleSpeechPause(); return; }
   const startTop = event.target.closest('[data-start-top]');
   if (startTop) {
     articleDialog.scrollTop = 0;
@@ -3319,7 +3520,24 @@ document.addEventListener('click',event => {
 window.addEventListener('hashchange',handleHash);
 window.addEventListener('focus', syncToday);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncToday(); });
+$('#backup-reminder-export').addEventListener('click', () => {
+  exportBackup();
+  if ($('#backup-reminder').hidden) { const next = $('#today-open') || $('#hero-title'); next?.focus({preventScroll:true}); }
+});
+$('#backup-reminder-snooze').addEventListener('click', () => {
+  state.backup.snoozedUntil = dayKeyOffset(BACKUP_SNOOZE_DAYS);
+  persist();
+  updateBackupUI();
+  announce('Backup reminder snoozed for 7 days.');
+  const next = $('#today-open') || $('#hero-title');
+  next?.focus({preventScroll:true});
+});
 window.addEventListener('pagehide', () => stopSpeech());
+if (speechSupported()) {
+  const synth = window.speechSynthesis;
+  if (typeof synth.addEventListener === 'function') synth.addEventListener('voiceschanged', populateVoiceOptions);
+  else synth.onvoiceschanged = populateVoiceOptions;
+}
 applySettings(); persist(); updateCatalogCounts(); renderToday(); renderFilters(); renderCards(); handleHash();
 
 // Installation is an enhancement: the full app also works in a normal browser tab.
