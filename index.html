@@ -425,6 +425,19 @@ dialog::backdrop{background:rgba(10,16,42,.62);backdrop-filter:blur(5px)}
 @media(max-width:760px){.backup-reminder{padding:18px 16px}.backup-reminder-actions .button{flex:1 1 auto;min-height:44px}}
 @media(max-width:440px){.backup-reminder-actions{flex-direction:column;width:100%}.backup-reminder-actions .button{width:100%}#read-voice{max-width:150px}}
 @media(forced-colors:active){.speaking{outline:3px solid Highlight;outline-offset:3px}}
+/* Fact of the day dialog. */
+.fact-dialog{width:min(620px,100% - 32px)}
+.fact-dialog .dialog-body{padding:30px 36px 32px;background:linear-gradient(150deg,var(--soft),var(--paper) 58%)}
+.fact-dialog .dialog-bar .eyebrow{color:var(--accent);font-weight:800}
+#fact-subject{color:var(--accent);font-weight:800;margin-bottom:9px}
+.fact-dialog h2{font-size:clamp(1.55rem,3.6vw,2.25rem);line-height:1.28;letter-spacing:-.025em;margin:0 0 12px;overflow-wrap:anywhere}
+.fact-source{font-size:.82rem;color:var(--muted);margin:0}
+.fact-source strong{color:var(--ink);font-weight:750}
+.fact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fact-note{font-size:.72rem;color:var(--muted);margin-top:16px;max-width:60ch}
+#fact-title:focus,#fact-title:focus-visible{outline:none;box-shadow:none}
+@media(max-width:760px){.fact-dialog .dialog-body{padding:26px 22px 28px}}
+@media(max-width:440px){.fact-dialog .dialog-body{padding:22px 18px 24px}.fact-actions{flex-direction:column}.fact-actions .button{width:100%}}
 </style>
 </head>
 <body>
@@ -500,8 +513,9 @@ dialog::backdrop{background:rgba(10,16,42,.62);backdrop-filter:blur(5px)}
   <path d="M14.55 91.29A56 22-28 0 0 113.45 38.71" stroke="#ef9273" stroke-width="4.8" stroke-linecap="round"/>
   <path d="M108 16L111.2 24.8L120 28L111.2 31.2L108 40L104.8 31.2L96 28L104.8 24.8Z" fill="#e8cf68" stroke="#112c38" stroke-width="2.5" stroke-linejoin="round"/>
 </svg></span>Stay wonderfully curious.</span><p>WonderBrain v3.1 · Small questions. Bigger worlds.<br>Science follows evidence. Tolkien and D&D entries explore fictional worlds.</p></div></footer>
+<dialog id="fact-dialog" class="fact-dialog" aria-labelledby="fact-title"><div class="dialog-bar"><span class="eyebrow">Fact of the day</span><button type="button" class="icon-button" id="fact-close" aria-label="Close fact of the day"><span aria-hidden="true">✕</span></button></div><div class="dialog-body"><p class="eyebrow" id="fact-subject"></p><h2 id="fact-title" tabindex="-1"></h2><p class="fact-source" id="fact-source"></p><div class="fact-actions"><button type="button" class="button" id="fact-pursue">Pursue it further <span aria-hidden="true">→</span></button><button type="button" class="button secondary" id="fact-dismiss">Not now</button></div><p class="fact-note" id="fact-note"></p></div></dialog>
 <dialog id="article-dialog" aria-labelledby="article-title"><div class="dialog-bar"><span class="eyebrow">Down the rabbit hole</span><div class="dialog-bar-actions"><button type="button" class="icon-button" id="article-top" data-start-top hidden aria-label="Back to top of discovery" title="Back to top"><span aria-hidden="true">↑</span></button><button type="button" class="icon-button" id="article-close" aria-label="Close discovery"><span aria-hidden="true">✕</span></button></div></div><div id="article-content" class="dialog-body"></div></dialog>
-<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"><div class="dialog-bar"><span class="eyebrow">Make yourself comfortable</span><button type="button" class="icon-button" id="settings-close" aria-label="Close settings"><span aria-hidden="true">✕</span></button></div><div class="dialog-body"><h2 id="settings-title">Your way to wander.</h2><p class="settings-intro">Adjust WonderBrain to suit you. Every activity works with a keyboard, without a time limit.</p><div class="setting-row"><label for="theme">Appearance</label><select id="theme"><option value="system">Use device setting</option><option value="light">Light</option><option value="dark">Dark</option></select></div><div class="setting-row"><label for="text-size">Text size</label><select id="text-size"><option value="standard">Standard</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="contrast">Higher contrast<small>Stronger text and borders.</small></label><input id="contrast" type="checkbox"></div><div class="setting-row"><label for="spacing">Roomier reading<small>More space between lines and words.</small></label><input id="spacing" type="checkbox"></div><div class="setting-row"><label for="motion">Reduce motion<small>Your device's reduced motion preference is also respected.</small></label><input id="motion" type="checkbox"></div><div class="setting-row" data-speech-setting><label for="read-voice">Read-aloud voice<small>Used by Listen on discoveries.</small></label><select id="read-voice"><option value="auto">Device default</option></select></div><div class="setting-row" data-speech-setting><label for="read-rate">Reading speed<small>How fast WonderBrain reads aloud.</small></label><select id="read-rate"><option value="0.8">Slower</option><option value="1">Normal</option><option value="1.25">Faster</option><option value="1.5">Fastest</option></select></div><div class="setting-row backup-row"><div><span class="setting-title">Backup</span><small>Save your saved topics, explored topics, path progress, game results, reading places, and display and read-aloud settings to a file. Restore them on this device or another one.</small></div><div class="backup-actions"><button type="button" class="button secondary small" id="backup-export">Export my progress</button><button type="button" class="button secondary small" id="backup-import">Import backup</button><input type="file" id="backup-file" accept=".json,application/json" hidden></div></div><p class="backup-status" id="backup-status" role="status"></p><p class="backup-last" id="backup-last"></p><p class="storage-status">Use Tab to move, Enter or Space to activate buttons, and Escape to close a dialog. Settings save on this device when browser storage is available.</p></div></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"><div class="dialog-bar"><span class="eyebrow">Make yourself comfortable</span><button type="button" class="icon-button" id="settings-close" aria-label="Close settings"><span aria-hidden="true">✕</span></button></div><div class="dialog-body"><h2 id="settings-title">Your way to wander.</h2><p class="settings-intro">Adjust WonderBrain to suit you. Every activity works with a keyboard, without a time limit.</p><div class="setting-row"><label for="theme">Appearance</label><select id="theme"><option value="system">Use device setting</option><option value="light">Light</option><option value="dark">Dark</option></select></div><div class="setting-row"><label for="text-size">Text size</label><select id="text-size"><option value="standard">Standard</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="contrast">Higher contrast<small>Stronger text and borders.</small></label><input id="contrast" type="checkbox"></div><div class="setting-row"><label for="spacing">Roomier reading<small>More space between lines and words.</small></label><input id="spacing" type="checkbox"></div><div class="setting-row"><label for="motion">Reduce motion<small>Your device's reduced motion preference is also respected.</small></label><input id="motion" type="checkbox"></div><div class="setting-row" data-speech-setting><label for="read-voice">Read-aloud voice<small>Used by Listen on discoveries.</small></label><select id="read-voice"><option value="auto">Device default</option></select></div><div class="setting-row" data-speech-setting><label for="read-rate">Reading speed<small>How fast WonderBrain reads aloud.</small></label><select id="read-rate"><option value="0.8">Slower</option><option value="1">Normal</option><option value="1.25">Faster</option><option value="1.5">Fastest</option></select></div><div class="setting-row" data-notify-setting><label for="daily-notify">Daily fact notifications<small>Show today’s fact as a phone or computer notification. Your browser must allow notifications.</small></label><input id="daily-notify" type="checkbox"></div><p class="backup-status" id="notify-status" role="status"></p><div class="setting-row backup-row"><div><span class="setting-title">Backup</span><small>Save your saved topics, explored topics, path progress, game results, reading places, and display, read-aloud, and notification settings to a file. Restore them on this device or another one.</small></div><div class="backup-actions"><button type="button" class="button secondary small" id="backup-export">Export my progress</button><button type="button" class="button secondary small" id="backup-import">Import backup</button><input type="file" id="backup-file" accept=".json,application/json" hidden></div></div><p class="backup-status" id="backup-status" role="status"></p><p class="backup-last" id="backup-last"></p><p class="storage-status">Use Tab to move, Enter or Space to activate buttons, and Escape to close a dialog. Settings save on this device when browser storage is available.</p></div></dialog>
 <dialog id="install-dialog" class="install-dialog" aria-labelledby="install-title"><div class="dialog-bar"><span class="eyebrow">A home for your curiosity</span><button type="button" id="install-close" class="icon-button" aria-label="Close installation help"><span aria-hidden="true">✕</span></button></div><div class="dialog-body"><div class="install-brand"><img src="./icons/icon-192.png" width="72" height="72" alt=""><div><p class="eyebrow">Take WonderBrain with you</p><h2 id="install-title">Install WonderBrain.</h2></div></div><p>Add WonderBrain to your home screen. It opens like an app and works offline.</p><p id="offline-state" class="install-state" role="status" aria-live="polite">Preparing offline access…</p><button type="button" id="install-confirm" class="button" hidden>Install WonderBrain <span aria-hidden="true">↗</span></button><p id="install-result" class="install-result" role="status" aria-live="polite" hidden></p><section class="install-help" aria-labelledby="install-steps-title"><div class="install-help-title"><h3 id="install-steps-title">Add to your Home screen</h3><span id="install-device-note" class="install-device-note" hidden></span></div><div class="install-tabs" role="group" aria-label="Choose your phone"><button type="button" class="install-tab" data-install-platform="ios" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 5h3"/></svg>iPhone / iPad</button><button type="button" class="install-tab" data-install-platform="android" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg>Android</button></div><div class="install-panel" data-install-panel="ios"><ol class="install-steps-list" role="list"><li>Open this page in <strong>Safari</strong>. If you are in another app, copy the link into Safari first.</li><li>Tap the <strong>Share</strong> button (the square with an up arrow).</li><li>Scroll down and tap <strong>Add to Home Screen</strong>.</li><li>Turn on <strong>Open as Web App</strong> if you see it, then tap <strong>Add</strong>.</li></ol></div><div class="install-panel" data-install-panel="android" hidden><ol class="install-steps-list" role="list"><li>Open this page in <strong>Chrome</strong>. If you are in another app, copy the link into Chrome first.</li><li>Tap the <strong>⋮</strong> menu in the top corner.</li><li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>Tap <strong>Install</strong> if asked, then <strong>Add</strong>. If you already have an old shortcut with the Chrome badge, remove it after the new app appears.</li></ol></div></section><p class="install-hint">Installation steps depend on your browser and phone. The app cannot add the icon for you; you must confirm the final step in Safari or Chrome.</p></div></dialog>
 <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 <script>
@@ -2440,15 +2454,17 @@ function normalizeBackupMeta(raw) {
 }
 function normalizeDaily(raw) {
   const today = localDayKey();
-  return raw && typeof raw === 'object' && raw.date === today ? {date:today, ideaRead:raw.ideaRead === true, quizDone:raw.quizDone === true} : {date:today, ideaRead:false, quizDone:false};
+  return raw && typeof raw === 'object' && raw.date === today ? {date:today, ideaRead:raw.ideaRead === true, quizDone:raw.quizDone === true, factSeen:raw.factSeen === true} : {date:today, ideaRead:false, quizDone:false, factSeen:false};
 }
 const STORE_KEY = 'wonderbrain-v3.1';
 const SPEECH_RATES = [0.8, 1, 1.25, 1.5];
+const DAILY_FACT_TAG = 'wonderbrain-daily-fact';
+const DAILY_FACT_SYNC_TAG = 'wonderbrain-daily-fact';
 const BACKUP_REMIND_DAYS = 14;
 const BACKUP_GRACE_DAYS = 3;
 const BACKUP_SNOOZE_DAYS = 7;
 let storageAvailable = true;
-const defaults = {saved:[], read:[], lastId:null, settings:{theme:'system', text:'standard', contrast:false, spacing:false, motion:false, voice:'auto', rate:1}, games:{best:{},missed:{quiz:[],sindarin:[]}}, positions:{}, daily:{date:localDayKey(),ideaRead:false,quizDone:false}, paths:{}, backup:{lastExport:null, snoozedUntil:null, since:null}};
+const defaults = {saved:[], read:[], lastId:null, settings:{theme:'system', text:'standard', contrast:false, spacing:false, motion:false, voice:'auto', rate:1, notify:false}, games:{best:{},missed:{quiz:[],sindarin:[]}}, positions:{}, daily:{date:localDayKey(),ideaRead:false,quizDone:false,factSeen:false}, paths:{}, backup:{lastExport:null, snoozedUntil:null, since:null}};
 let state;
 try {
   const raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
@@ -2458,7 +2474,7 @@ try {
   if (settings && typeof settings === 'object') {
     if (['system','light','dark'].includes(settings.theme)) state.settings.theme = settings.theme;
     if (['standard','large','xlarge'].includes(settings.text)) state.settings.text = settings.text;
-    for (const key of ['contrast','spacing','motion']) state.settings[key] = settings[key] === true;
+    for (const key of ['contrast','spacing','motion','notify']) state.settings[key] = settings[key] === true;
     if (typeof settings.voice === 'string' && settings.voice && settings.voice.length <= 400) state.settings.voice = settings.voice;
     if (SPEECH_RATES.includes(settings.rate)) state.settings.rate = settings.rate;
   }
@@ -2483,10 +2499,13 @@ let trail = [];
 let rabbitGuide = null;
 let currentArticleId = null;
 let dialogOpener = null;
+let factOpener = null;
+let factPursueId = null;
 let announceTimer;
 let copyResetTimer;
 const articleDialog = $('#article-dialog');
 const settingsDialog = $('#settings-dialog');
+const factDialog = $('#fact-dialog');
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 const bookmarkIcon = '<svg width="15" height="18" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 2h12v18l-6-4-6 4z"/></svg>';
 const copyIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
@@ -2508,7 +2527,7 @@ function persist() {
 }
 function ensureDaily() {
   const today = localDayKey();
-  if (!state.daily || state.daily.date !== today) { state.daily = {date:today, ideaRead:false, quizDone:false}; persist(); }
+  if (!state.daily || state.daily.date !== today) { state.daily = {date:today, ideaRead:false, quizDone:false, factSeen:false}; persist(); }
   return state.daily;
 }
 function updateDailyGoalUI() {
@@ -2544,6 +2563,32 @@ function markDailyIdea(id) {
   if (!entry || entry.id !== id) return;
   const daily = ensureDaily();
   if (!daily.ideaRead) { daily.ideaRead = true; persist(); updateDailyGoalUI(); }
+}
+function renderFactDialog(entry) {
+  $('#fact-subject').textContent = `Fact of the day · ${entry.subject}${entry.subject.includes('lore') ? ' · Fictional worlds' : ''}`;
+  $('#fact-title').textContent = entry.hook;
+  $('#fact-source').innerHTML = `From <strong>${escapeHTML(entry.title)}</strong>`;
+  $('#fact-note').textContent = notificationSupported() ? 'A new fact appears each day. Turn on daily fact notifications in Settings to get it on your phone.' : 'A new fact appears each day when you open WonderBrain.';
+  $('#fact-pursue').dataset.factPursue = entry.id;
+}
+function maybeShowDailyFact() {
+  const daily = ensureDaily();
+  if (daily.factSeen) return;
+  if (document.visibilityState !== 'visible') return;
+  if (document.querySelector('dialog[open]')) return;
+  showDailyFact(todaysEntry());
+}
+function showDailyFact(entry) {
+  if (!factDialog || factDialog.open) return;
+  const daily = ensureDaily();
+  if (daily.factSeen) return;
+  daily.factSeen = true;
+  persist();
+  renderFactDialog(entry);
+  factOpener = document.activeElement;
+  factDialog.showModal();
+  $('#fact-title')?.focus({preventScroll:true});
+  showDailyFactNotification(entry).catch(() => {});
 }
 function bestDescription(key) {
   const best = state.games.best[key];
@@ -2589,6 +2634,7 @@ function applySettings() {
   $('#read-rate').value = String(SPEECH_RATES.includes(s.rate) ? s.rate : 1);
   for (const row of $$('[data-speech-setting]')) row.hidden = !speechSupported();
   populateVoiceOptions();
+  updateNotifyUI();
 }
 systemTheme.addEventListener('change', applySettings);
 const BACKUP_FORMAT = 1;
@@ -2648,6 +2694,172 @@ function updateBackupUI() {
     last.textContent = dateText ? `Last backup on this device: ${dateText}.` : 'No backup exported on this device yet.';
   }
 }
+function notificationSupported() {
+  return typeof window.Notification !== 'undefined' && typeof window.Notification.requestPermission === 'function';
+}
+function iosNeedsHomeScreen() {
+  const ua = navigator.userAgent || '';
+  const ios = /iPad|iPhone|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  return ios && !(navigator.standalone === true || matchMedia('(display-mode: standalone)').matches);
+}
+function notificationsActive() {
+  return state.settings.notify === true && notificationSupported() && Notification.permission === 'granted' && !iosNeedsHomeScreen();
+}
+function setNotifyStatus(message, error = false) {
+  const status = $('#notify-status');
+  if (!status) return;
+  status.textContent = message;
+  status.dataset.kind = error ? 'error' : '';
+}
+function updateNotifyUI() {
+  const checkbox = $('#daily-notify');
+  if (!checkbox) return;
+  const supported = notificationSupported();
+  for (const row of $$('[data-notify-setting]')) row.hidden = !supported;
+  if (!supported) return;
+  const installedRequired = iosNeedsHomeScreen();
+  checkbox.checked = state.settings.notify === true && Notification.permission === 'granted' && !installedRequired;
+  checkbox.disabled = Notification.permission === 'denied' || installedRequired;
+}
+function refreshNotifyStatus() {
+  if (!notificationSupported()) return;
+  if (iosNeedsHomeScreen()) { setNotifyStatus('On iPhone and iPad, add WonderBrain to your Home Screen first. Then turn on notifications here.'); return; }
+  if (Notification.permission === 'denied') { setNotifyStatus('Notifications are blocked for this site. Allow notifications in your browser’s site settings to turn them on.', true); return; }
+  setNotifyStatus('');
+}
+function requestNotificationPermission() {
+  return new Promise(resolve => {
+    try {
+      const result = Notification.requestPermission(permission => resolve(permission));
+      if (result && typeof result.then === 'function') result.then(permission => resolve(permission)).catch(() => resolve(Notification.permission));
+    } catch { resolve(Notification.permission); }
+  });
+}
+function dailyFactsCacheName() { return `wonderbrain-daily-facts:${encodeURIComponent(new URL('./', location.href).href)}`; }
+function dailyFactsCacheUrl(name) { return new URL('./' + name, location.href).href; }
+async function readDailyFactsCache(name) {
+  if (!('caches' in window)) return null;
+  try {
+    const cache = await caches.open(dailyFactsCacheName());
+    const response = await cache.match(dailyFactsCacheUrl(name));
+    return response ? await response.json() : null;
+  } catch { return null; }
+}
+async function writeDailyFactsCache(name, value) {
+  if (!('caches' in window)) return false;
+  try {
+    const cache = await caches.open(dailyFactsCacheName());
+    await cache.put(dailyFactsCacheUrl(name), new Response(JSON.stringify(value), {headers: {'Content-Type': 'application/json'}}));
+    return true;
+  } catch { return false; }
+}
+async function deleteDailyFactData() {
+  if (!('caches' in window)) return;
+  try { const name = dailyFactsCacheName(); if (await caches.has(name)) await caches.delete(name); } catch {}
+}
+async function storeDailyFactsForNotifications() {
+  return writeDailyFactsCache('facts.json', orderedKnowledge.map(entry => ({id: entry.id, title: entry.title, hook: entry.hook, subject: entry.subject})));
+}
+async function dailyFactNotifiedToday() {
+  const notified = await readDailyFactsCache('notified.json');
+  return Boolean(notified && notified.date === localDayKey());
+}
+async function registerDailyNotificationSync() {
+  if (!notificationsActive() || !('serviceWorker' in navigator) || !['https:','http:'].includes(location.protocol)) return;
+  try {
+    const registration = await navigator.serviceWorker.ready;
+    if (registration.periodicSync) await registration.periodicSync.register(DAILY_FACT_SYNC_TAG, {minInterval: 24 * 60 * 60 * 1000});
+  } catch { /* Background checks are optional and controlled by the browser. */ }
+}
+async function unregisterDailyNotificationSync() {
+  if (!('serviceWorker' in navigator) || !['https:','http:'].includes(location.protocol)) return;
+  try {
+    const registration = await navigator.serviceWorker.getRegistration();
+    if (registration && registration.periodicSync) await registration.periodicSync.unregister(DAILY_FACT_SYNC_TAG);
+  } catch {}
+}
+async function closeDailyFactNotification() {
+  if (!('serviceWorker' in navigator) || !['https:','http:'].includes(location.protocol)) return;
+  try {
+    const registration = await navigator.serviceWorker.getRegistration();
+    if (registration && typeof registration.getNotifications === 'function') {
+      for (const notification of await registration.getNotifications({tag: DAILY_FACT_TAG})) notification.close();
+    }
+  } catch {}
+}
+async function showDailyFactNotification(entry) {
+  if (!notificationsActive() || !entry) return false;
+  const day = localDayKey();
+  if (await dailyFactNotifiedToday()) return false;
+  const options = {
+    body: entry.hook,
+    tag: DAILY_FACT_TAG,
+    icon: new URL('./icons/icon-192.png', location.href).href,
+    badge: new URL('./icons/icon-192.png', location.href).href,
+    lang: document.documentElement.lang || 'en',
+    data: {url: new URL('./', location.href).href, factId: entry.id, date: day}
+  };
+  let shown = false;
+  if ('serviceWorker' in navigator && ['https:','http:'].includes(location.protocol)) {
+    try {
+      const registration = await Promise.race([
+        navigator.serviceWorker.ready,
+        new Promise(resolve => setTimeout(() => resolve(null), 2000))
+      ]);
+      if (registration && registration.active) {
+        await registration.showNotification(entry.title, options);
+        shown = true;
+      }
+    } catch {}
+  }
+  if (!shown) {
+    try {
+      const notification = new Notification(entry.title, options);
+      notification.onclick = () => { window.focus(); notification.close(); maybeShowDailyFact(); };
+      shown = true;
+    } catch {}
+  }
+  if (shown) await writeDailyFactsCache('notified.json', {date: day});
+  return shown;
+}
+function syncDailyNotificationState() {
+  if (!notificationsActive()) { unregisterDailyNotificationSync(); deleteDailyFactData(); return; }
+  storeDailyFactsForNotifications().then(registerDailyNotificationSync).catch(() => {});
+}
+async function enableDailyFactNotifications() {
+  if (!notificationSupported()) { updateNotifyUI(); return; }
+  if (iosNeedsHomeScreen()) { updateNotifyUI(); refreshNotifyStatus(); return; }
+  let permission = Notification.permission;
+  if (permission === 'default') permission = await requestNotificationPermission();
+  if (permission !== 'granted') {
+    state.settings.notify = false;
+    persist();
+    updateNotifyUI();
+    setNotifyStatus(permission === 'denied' ? 'Notifications are blocked for this site. Allow notifications in your browser’s site settings to turn this on.' : 'Notifications were not allowed. You can turn them on later in Settings.', permission === 'denied');
+    return;
+  }
+  state.settings.notify = true;
+  persist();
+  updateNotifyUI();
+  await storeDailyFactsForNotifications();
+  await registerDailyNotificationSync();
+  const alreadyNotified = await dailyFactNotifiedToday();
+  if (!alreadyNotified) {
+    const shown = await showDailyFactNotification(todaysEntry());
+    setNotifyStatus(shown ? "Daily fact notifications are on. Today's fact was sent as a notification." : 'Daily fact notifications are on. This browser could not show the notification right now.');
+  } else {
+    setNotifyStatus('Daily fact notifications are on.');
+  }
+}
+async function disableDailyFactNotifications() {
+  state.settings.notify = false;
+  persist();
+  updateNotifyUI();
+  setNotifyStatus('Daily fact notifications are off.');
+  await closeDailyFactNotification();
+  await unregisterDailyNotificationSync();
+  await deleteDailyFactData();
+}
 function setBackupStatus(message, error = false) {
   const status = $('#backup-status');
   status.textContent = message;
@@ -2674,7 +2886,7 @@ function exportBackup() {
     persist();
     announce('Backup file created.');
     const readCount = state.read.length;
-    setBackupStatus(`Backup file created with ${state.saved.length} saved and ${readCount} explored ${readCount === 1 ? 'discovery' : 'discoveries'}, plus game results, reading places, path progress, and display and read-aloud settings.`);
+    setBackupStatus(`Backup file created with ${state.saved.length} saved and ${readCount} explored ${readCount === 1 ? 'discovery' : 'discoveries'}, plus game results, reading places, path progress, and display, read-aloud, and notification settings.`);
   } catch {
     setBackupStatus('Could not create the backup file. Try again. Nothing was changed.', true);
   }
@@ -2699,7 +2911,7 @@ function parseBackup(raw) {
     if (!raw.settings || typeof raw.settings !== 'object' || Array.isArray(raw.settings)) return {error: 'This backup is damaged. Display settings must be a group of values.' + untouched};
     if (['system', 'light', 'dark'].includes(raw.settings.theme)) settings.theme = raw.settings.theme;
     if (['standard', 'large', 'xlarge'].includes(raw.settings.text)) settings.text = raw.settings.text;
-    for (const key of ['contrast', 'spacing', 'motion']) settings[key] = raw.settings[key] === true;
+    for (const key of ['contrast', 'spacing', 'motion', 'notify']) settings[key] = raw.settings[key] === true;
     if (typeof raw.settings.voice === 'string' && raw.settings.voice && raw.settings.voice.length <= 400) settings.voice = raw.settings.voice;
     if (SPEECH_RATES.includes(raw.settings.rate)) settings.rate = raw.settings.rate;
   }
@@ -2737,8 +2949,9 @@ async function handleBackupFile(file) {
   renderToday();
   if (currentView === 'games') mountGames($('#games-root'));
   if (currentView === 'paths') renderPaths();
+  syncDailyNotificationState();
   const readCount = state.read.length;
-  setBackupStatus(`Backup restored: ${state.saved.length} saved and ${readCount} explored ${readCount === 1 ? 'discovery' : 'discoveries'}, plus display and read-aloud settings, game results, reading places, and path progress.${storageAvailable ? '' : ' Browser storage is unavailable, so this may last only for this visit.'}`);
+  setBackupStatus(`Backup restored: ${state.saved.length} saved and ${readCount} explored ${readCount === 1 ? 'discovery' : 'discoveries'}, plus display, read-aloud, and notification settings, game results, reading places, and path progress.${storageAvailable ? '' : ' Browser storage is unavailable, so this may last only for this visit.'}`);
 }
 function updateStats() {
   $('#saved-count').textContent = String(state.saved.length);
@@ -3392,8 +3605,22 @@ articleDialog.addEventListener('close', () => {
   else $('#main').focus({preventScroll:true});
 });
 $('#article-close').addEventListener('click',closeArticle);
-$('#settings-open').addEventListener('click',() => { setBackupStatus(''); populateVoiceOptions(); updateBackupUI(); settingsDialog.showModal(); });
-$('#settings-close').addEventListener('click', () => settingsDialog.close());
+$('#settings-open').addEventListener('click',() => { setBackupStatus(''); setNotifyStatus(''); populateVoiceOptions(); updateBackupUI(); updateNotifyUI(); refreshNotifyStatus(); settingsDialog.showModal(); });
+$('#settings-close').addEventListener('click',() => settingsDialog.close());
+$('#fact-close').addEventListener('click', () => factDialog.close());
+$('#fact-dismiss').addEventListener('click', () => factDialog.close());
+$('#fact-pursue').addEventListener('click', event => { factPursueId = event.currentTarget.dataset.factPursue || null; factDialog.close(); });
+factDialog.addEventListener('close', () => {
+  const pursueId = factPursueId;
+  factPursueId = null;
+  if (pursueId && byId.has(pursueId)) { navigateTopic(pursueId, $('#today-open') || $('#hero-title')); return; }
+  const opener = factOpener;
+  factOpener = null;
+  if (opener && opener !== document.body && opener.isConnected && !opener.hidden) opener.focus({preventScroll:true});
+  else ($('#today-open') || $('#hero-title') || $('#main'))?.focus({preventScroll:true});
+});
+articleDialog.addEventListener('close', () => maybeShowDailyFact());
+settingsDialog.addEventListener('close', () => maybeShowDailyFact());
 $('#backup-export').addEventListener('click', exportBackup);
 $('#backup-import').addEventListener('click', () => $('#backup-file').click());
 $('#backup-file').addEventListener('change', event => {
@@ -3402,8 +3629,17 @@ $('#backup-file').addEventListener('change', event => {
   event.target.value = '';
   handleBackupFile(file);
 });
-for (const dialog of [articleDialog,settingsDialog]) dialog.addEventListener('click',event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) { if (dialog === articleDialog) { saveReadingPosition(true); stopSpeech(); } dialog.close(); } } });
-$('#settings-dialog').addEventListener('change',() => { const rate = Number($('#read-rate').value); state.settings = {theme:$('#theme').value,text:$('#text-size').value,contrast:$('#contrast').checked,spacing:$('#spacing').checked,motion:$('#motion').checked,voice:$('#read-voice').value || 'auto',rate:SPEECH_RATES.includes(rate) ? rate : 1}; applySettings(); persist(); });
+for (const dialog of [articleDialog,settingsDialog,factDialog]) dialog.addEventListener('click',event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) { if (dialog === articleDialog) { saveReadingPosition(true); stopSpeech(); } dialog.close(); } } });
+$('#settings-dialog').addEventListener('change', event => {
+  if (event.target?.id === 'daily-notify') return;
+  const rate = Number($('#read-rate').value);
+  state.settings = {theme:$('#theme').value,text:$('#text-size').value,contrast:$('#contrast').checked,spacing:$('#spacing').checked,motion:$('#motion').checked,voice:$('#read-voice').value || 'auto',rate:SPEECH_RATES.includes(rate) ? rate : 1,notify:state.settings.notify};
+  applySettings(); persist();
+});
+$('#daily-notify').addEventListener('change', event => {
+  if (event.target.checked) enableDailyFactNotifications();
+  else disableDailyFactNotifications();
+});
 $('#search').addEventListener('input',() => { visibleLimit = 12; renderCards(); });
 $('#subject-filter').addEventListener('change',event => { currentSubject = event.target.value; visibleLimit = 12; renderCards(); });
 $('#load-more').addEventListener('click',() => {
@@ -3518,8 +3754,8 @@ document.addEventListener('click',event => {
     const crumb = event.target.closest('[data-trail]'); if (crumb) { navigateTopic(crumb.dataset.trail); return; }
 });
 window.addEventListener('hashchange',handleHash);
-window.addEventListener('focus', syncToday);
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncToday(); });
+window.addEventListener('focus', () => { syncToday(); maybeShowDailyFact(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { syncToday(); maybeShowDailyFact(); } });
 $('#backup-reminder-export').addEventListener('click', () => {
   exportBackup();
   if ($('#backup-reminder').hidden) { const next = $('#today-open') || $('#hero-title'); next?.focus({preventScroll:true}); }
@@ -3539,9 +3775,17 @@ if (speechSupported()) {
   else synth.onvoiceschanged = populateVoiceOptions;
 }
 applySettings(); persist(); updateCatalogCounts(); renderToday(); renderFilters(); renderCards(); handleHash();
+syncDailyNotificationState();
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('message', event => {
+    if (event.data && event.data.type === 'wonderbrain-daily-fact') maybeShowDailyFact();
+  });
+}
+setTimeout(maybeShowDailyFact, 300);
 
 // Installation is an enhancement: the full app also works in a normal browser tab.
 const installDialog = $('#install-dialog');
+installDialog.addEventListener('close', () => maybeShowDailyFact());
 const installConfirm = $('#install-confirm');
 const standaloneMode = matchMedia('(display-mode: standalone)');
 let pendingInstallPrompt = null;

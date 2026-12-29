@@ -2,7 +2,7 @@
    Run node scripts/prepare-release.cjs after changing the published app files. */
 'use strict';
 
-const VERSION = 'v3.1-492d257c2ed90090f54687113b7d7fec22b0e30b7d9630b6edb9e48fc186623a';
+const VERSION = 'v3.1-978d1f578b4aef4ec5bae096b13bc6514c5fe152e43713851c51836ba537d9a8';
 const SCOPE = new URL(self.registration.scope);
 const CACHE_PREFIX = `wonderbrain:${encodeURIComponent(SCOPE.href)}:`;
 const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`;
@@ -137,4 +137,73 @@ self.addEventListener('fetch', event => {
   }
   const asset = ASSET_BY_URL.get(canonicalURL);
   if (asset) event.respondWith(appAsset(request, asset));
+});
+
+// Daily fact notifications. The app stores a small fact list and the last
+// notified day in this cache; no server or push service is involved.
+const DAILY_FACT_CACHE = `wonderbrain-daily-facts:${encodeURIComponent(ROOT_URL)}`;
+const DAILY_FACT_TAG = 'wonderbrain-daily-fact';
+const DAILY_FACT_SYNC_TAG = 'wonderbrain-daily-fact';
+const DAILY_FACTS_URL = new URL('./facts.json', SCOPE).href;
+const DAILY_NOTIFIED_URL = new URL('./notified.json', SCOPE).href;
+
+function factDayKey(date = new Date()) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+async function readDailyFactJson(url) {
+  try {
+    const cache = await caches.open(DAILY_FACT_CACHE);
+    const response = await cache.match(url);
+    return response ? await response.json() : null;
+  } catch { return null; }
+}
+async function writeDailyFactJson(url, value) {
+  try {
+    const cache = await caches.open(DAILY_FACT_CACHE);
+    await cache.put(url, new Response(JSON.stringify(value), {headers: {'Content-Type': 'application/json'}}));
+    return true;
+  } catch { return false; }
+}
+function factForDate(facts, date = new Date()) {
+  if (!Array.isArray(facts) || !facts.length) return null;
+  const day = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
+  return facts[((day % facts.length) + facts.length) % facts.length] || null;
+}
+async function showDailyFactFromWorker() {
+  if (typeof Notification !== 'undefined' && Notification.permission === 'denied') return false;
+  const facts = await readDailyFactJson(DAILY_FACTS_URL);
+  const fact = factForDate(facts);
+  if (!fact || typeof fact.id !== 'string' || typeof fact.title !== 'string' || typeof fact.hook !== 'string') return false;
+  const date = factDayKey();
+  const notified = await readDailyFactJson(DAILY_NOTIFIED_URL);
+  if (notified && notified.date === date) return false;
+  try {
+    await self.registration.showNotification(fact.title, {
+      body: fact.hook,
+      tag: DAILY_FACT_TAG,
+      icon: new URL('./icons/icon-192.png', SCOPE).href,
+      badge: new URL('./icons/icon-192.png', SCOPE).href,
+      lang: 'en',
+      data: {url: ROOT_URL, factId: fact.id, date}
+    });
+  } catch { return false; }
+  await writeDailyFactJson(DAILY_NOTIFIED_URL, {date});
+  return true;
+}
+self.addEventListener('periodicsync', event => {
+  if (event.tag === DAILY_FACT_SYNC_TAG) event.waitUntil(showDailyFactFromWorker());
+});
+self.addEventListener('notificationclick', event => {
+  if (!event.notification || event.notification.tag !== DAILY_FACT_TAG) return;
+  event.notification.close();
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({type: 'window', includeUncontrolled: true});
+    const client = windows.find(item => { try { return withinScope(new URL(item.url)); } catch { return false; } });
+    if (client) {
+      try { await client.focus(); } catch {}
+      try { client.postMessage({type: 'wonderbrain-daily-fact'}); } catch {}
+      return;
+    }
+    await self.clients.openWindow(ROOT_URL);
+  })());
 });
