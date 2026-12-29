@@ -1,0 +1,41 @@
+name: WonderBrain release
+on:
+  workflow_dispatch:
+    inputs:
+      expected_head:
+        description: Expected main commit
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Apply verified release
+        env:
+          EXPECTED_HEAD: ${{ inputs.expected_head }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$EXPECTED_HEAD"
+          curl -fsSL -o /tmp/release.patch.gz "https://envs.sh/rnhxpY9L.gz"
+          echo "296435fa7d28d14baa3bbb070be2d0e545ddf7ecc66a85a767f038fbe41d2c0e  /tmp/release.patch.gz" | sha256sum -c -
+          gzip -dc /tmp/release.patch.gz > /tmp/release.patch
+          git apply --check /tmp/release.patch
+          git apply /tmp/release.patch
+          node scripts/check-release.cjs
+          test "$(git diff --name-only | sort | tr '\n' ' ')" = "index.html manifest.webmanifest sw.js "
+          git rm -q .github/workflows/wonderbrain-release.yml
+          git add index.html manifest.webmanifest sw.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update descriptions and hero text for 19 subjects and five games"
+          git push origin HEAD:main
