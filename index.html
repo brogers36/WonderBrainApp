@@ -358,6 +358,24 @@ dialog::backdrop{background:rgba(10,16,42,.62);backdrop-filter:blur(5px)}
 .path-activity details {margin-top:12px;font-size:.82rem;color:var(--muted)}
 .path-activity summary {cursor:pointer;color:var(--accent);font-weight:700;min-height:1.5rem}
 .path-activity details p {margin-top:8px}
+.path-detail-progress .path-progress-text {margin-left:auto}
+.path-continue-row {margin:0}
+.path-step.place {border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.path-step-place {display:inline-block;margin:7px 0 0 6px;font-size:.68rem;font-weight:750;color:var(--accent)}
+.path-finish {margin:0 0 20px;padding:18px 20px;border:2px solid var(--accent);border-radius:16px;background:var(--soft)}
+.path-finish h3 {font-size:1.15rem;margin:2px 0 6px}
+.path-finish p:not(.eyebrow) {font-size:.85rem;color:var(--muted)}
+.path-card.finished {border-color:var(--accent)}
+.path-finished-pill {border:1px solid var(--accent);font-weight:700}
+.path-activity.done {border-color:var(--accent)}
+.path-activity-actions {display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:14px}
+.path-activity-note {font-size:.78rem;color:var(--muted)}
+.path-activity,.path-finish {scroll-margin-top:96px}
+.path-stop-nav {margin:28px 0 0;padding:20px 22px;border:2px solid var(--ink);border-radius:18px;background:var(--soft);display:grid;gap:8px;justify-items:start}
+.path-stop-nav .eyebrow {color:var(--accent)}
+.path-stop-path {font-weight:750;font-size:.95rem}
+.path-stop-end {font-size:.85rem;color:var(--muted)}
+.path-next-stop,.path-finish-link {max-width:100%;text-align:left}
 .collection-actions {margin-top:16px}
 .dialog-bar-actions {display:flex;align-items:center;gap:8px}
 .dialog-bar .icon-button {width:44px;height:44px}
@@ -465,7 +483,7 @@ dialog::backdrop{background:rgba(10,16,42,.62);backdrop-filter:blur(5px)}
   <path d="M108 16L111.2 24.8L120 28L111.2 31.2L108 40L104.8 31.2L96 28L104.8 24.8Z" fill="#e8cf68" stroke="#112c38" stroke-width="2.5" stroke-linejoin="round"/>
 </svg></span>Stay wonderfully curious.</span><p>WonderBrain v3.1 · Small questions. Bigger worlds.<br>Science follows evidence. Tolkien and D&D entries explore fictional worlds.</p></div></footer>
 <dialog id="article-dialog" aria-labelledby="article-title"><div class="dialog-bar"><span class="eyebrow">Down the rabbit hole</span><div class="dialog-bar-actions"><button type="button" class="icon-button" id="article-top" data-start-top hidden aria-label="Back to top of discovery" title="Back to top"><span aria-hidden="true">↑</span></button><button type="button" class="icon-button" id="article-close" aria-label="Close discovery"><span aria-hidden="true">✕</span></button></div></div><div id="article-content" class="dialog-body"></div></dialog>
-<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"><div class="dialog-bar"><span class="eyebrow">Make yourself comfortable</span><button type="button" class="icon-button" id="settings-close" aria-label="Close settings"><span aria-hidden="true">✕</span></button></div><div class="dialog-body"><h2 id="settings-title">Your way to wander.</h2><p class="settings-intro">Adjust WonderBrain to suit you. Every activity works with a keyboard, without a time limit.</p><div class="setting-row"><label for="theme">Appearance</label><select id="theme"><option value="system">Use device setting</option><option value="light">Light</option><option value="dark">Dark</option></select></div><div class="setting-row"><label for="text-size">Text size</label><select id="text-size"><option value="standard">Standard</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="contrast">Higher contrast<small>Stronger text and borders.</small></label><input id="contrast" type="checkbox"></div><div class="setting-row"><label for="spacing">Roomier reading<small>More space between lines and words.</small></label><input id="spacing" type="checkbox"></div><div class="setting-row"><label for="motion">Reduce motion<small>Your device's reduced motion preference is also respected.</small></label><input id="motion" type="checkbox"></div><div class="setting-row backup-row"><div><span class="setting-title">Backup</span><small>Save your saved topics, explored topics, game results, reading places, and display settings to a file. Restore them on this device or another one.</small></div><div class="backup-actions"><button type="button" class="button secondary small" id="backup-export">Export my progress</button><button type="button" class="button secondary small" id="backup-import">Import backup</button><input type="file" id="backup-file" accept=".json,application/json" hidden></div></div><p class="backup-status" id="backup-status" role="status"></p><p class="storage-status">Use Tab to move, Enter or Space to activate buttons, and Escape to close a dialog. Settings save on this device when browser storage is available.</p></div></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"><div class="dialog-bar"><span class="eyebrow">Make yourself comfortable</span><button type="button" class="icon-button" id="settings-close" aria-label="Close settings"><span aria-hidden="true">✕</span></button></div><div class="dialog-body"><h2 id="settings-title">Your way to wander.</h2><p class="settings-intro">Adjust WonderBrain to suit you. Every activity works with a keyboard, without a time limit.</p><div class="setting-row"><label for="theme">Appearance</label><select id="theme"><option value="system">Use device setting</option><option value="light">Light</option><option value="dark">Dark</option></select></div><div class="setting-row"><label for="text-size">Text size</label><select id="text-size"><option value="standard">Standard</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="contrast">Higher contrast<small>Stronger text and borders.</small></label><input id="contrast" type="checkbox"></div><div class="setting-row"><label for="spacing">Roomier reading<small>More space between lines and words.</small></label><input id="spacing" type="checkbox"></div><div class="setting-row"><label for="motion">Reduce motion<small>Your device's reduced motion preference is also respected.</small></label><input id="motion" type="checkbox"></div><div class="setting-row backup-row"><div><span class="setting-title">Backup</span><small>Save your saved topics, explored topics, path progress, game results, reading places, and display settings to a file. Restore them on this device or another one.</small></div><div class="backup-actions"><button type="button" class="button secondary small" id="backup-export">Export my progress</button><button type="button" class="button secondary small" id="backup-import">Import backup</button><input type="file" id="backup-file" accept=".json,application/json" hidden></div></div><p class="backup-status" id="backup-status" role="status"></p><p class="storage-status">Use Tab to move, Enter or Space to activate buttons, and Escape to close a dialog. Settings save on this device when browser storage is available.</p></div></dialog>
 <dialog id="install-dialog" class="install-dialog" aria-labelledby="install-title"><div class="dialog-bar"><span class="eyebrow">A home for your curiosity</span><button type="button" id="install-close" class="icon-button" aria-label="Close installation help"><span aria-hidden="true">✕</span></button></div><div class="dialog-body"><div class="install-brand"><img src="./icons/icon-192.png" width="72" height="72" alt=""><div><p class="eyebrow">Take WonderBrain with you</p><h2 id="install-title">Install WonderBrain.</h2></div></div><p>Add WonderBrain to your home screen. It opens like an app and works offline.</p><p id="offline-state" class="install-state" role="status" aria-live="polite">Preparing offline access…</p><button type="button" id="install-confirm" class="button" hidden>Install WonderBrain <span aria-hidden="true">↗</span></button><p id="install-result" class="install-result" role="status" aria-live="polite" hidden></p><section class="install-help" aria-labelledby="install-steps-title"><div class="install-help-title"><h3 id="install-steps-title">Add to your Home screen</h3><span id="install-device-note" class="install-device-note" hidden></span></div><div class="install-tabs" role="group" aria-label="Choose your phone"><button type="button" class="install-tab" data-install-platform="ios" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 5h3"/></svg>iPhone / iPad</button><button type="button" class="install-tab" data-install-platform="android" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg>Android</button></div><div class="install-panel" data-install-panel="ios"><ol class="install-steps-list" role="list"><li>Open this page in <strong>Safari</strong>. If you are in another app, copy the link into Safari first.</li><li>Tap the <strong>Share</strong> button (the square with an up arrow).</li><li>Scroll down and tap <strong>Add to Home Screen</strong>.</li><li>Turn on <strong>Open as Web App</strong> if you see it, then tap <strong>Add</strong>.</li></ol></div><div class="install-panel" data-install-panel="android" hidden><ol class="install-steps-list" role="list"><li>Open this page in <strong>Chrome</strong>. If you are in another app, copy the link into Chrome first.</li><li>Tap the <strong>⋮</strong> menu in the top corner.</li><li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>Tap <strong>Install</strong> if asked, then <strong>Add</strong>. If you already have an old shortcut with the Chrome badge, remove it after the new app appears.</li></ol></div></section><p class="install-hint">Installation steps depend on your browser and phone. The app cannot add the icon for you; you must confirm the final step in Safari or Chrome.</p></div></dialog>
 <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 <script>
@@ -2378,18 +2396,30 @@ function normalizePositions(raw) {
   }
   return positions;
 }
+function normalizePaths(raw) {
+  const paths = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return paths;
+  for (const path of GUIDED_PATHS) {
+    const saved = raw[path.id];
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) continue;
+    const place = typeof saved.place === 'string' && path.steps.some(step => step.id === saved.place) ? saved.place : null;
+    const activityDone = saved.activityDone === true;
+    if (place || activityDone) paths[path.id] = {place, activityDone};
+  }
+  return paths;
+}
 function normalizeDaily(raw) {
   const today = localDayKey();
   return raw && typeof raw === 'object' && raw.date === today ? {date:today, ideaRead:raw.ideaRead === true, quizDone:raw.quizDone === true} : {date:today, ideaRead:false, quizDone:false};
 }
 const STORE_KEY = 'wonderbrain-v3.1';
 let storageAvailable = true;
-const defaults = {saved:[], read:[], lastId:null, settings:{theme:'system', text:'standard', contrast:false, spacing:false, motion:false}, games:{best:{},missed:{quiz:[],sindarin:[]}}, positions:{}, daily:{date:localDayKey(),ideaRead:false,quizDone:false}};
+const defaults = {saved:[], read:[], lastId:null, settings:{theme:'system', text:'standard', contrast:false, spacing:false, motion:false}, games:{best:{},missed:{quiz:[],sindarin:[]}}, positions:{}, daily:{date:localDayKey(),ideaRead:false,quizDone:false}, paths:{}};
 let state;
 try {
   const raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
   const read = [...new Set((Array.isArray(raw?.read) ? raw.read : []).filter(id => byId.has(id)))];
-  state = {saved:[...new Set((Array.isArray(raw?.saved) ? raw.saved : []).filter(id => byId.has(id)))], read, lastId:byId.has(raw?.lastId) ? raw.lastId : (read.length ? read[read.length - 1] : null), settings:{...defaults.settings}, games:normalizeGames(raw?.games), positions:normalizePositions(raw?.positions), daily:normalizeDaily(raw?.daily)};
+  state = {saved:[...new Set((Array.isArray(raw?.saved) ? raw.saved : []).filter(id => byId.has(id)))], read, lastId:byId.has(raw?.lastId) ? raw.lastId : (read.length ? read[read.length - 1] : null), settings:{...defaults.settings}, games:normalizeGames(raw?.games), positions:normalizePositions(raw?.positions), daily:normalizeDaily(raw?.daily), paths:normalizePaths(raw?.paths)};
   const settings = raw?.settings;
   if (settings && typeof settings === 'object') {
     if (['system','light','dark'].includes(settings.theme)) state.settings.theme = settings.theme;
@@ -2399,6 +2429,8 @@ try {
 } catch { state = structuredClone(defaults); storageAvailable = false; }
 let currentView = 'explore';
 let currentPathId = null;
+let pathContextId = null;
+let pendingPathActivity = null;
 let pendingQuizMode = null;
 let speechActiveId = null;
 let speechRunning = false;
@@ -2528,7 +2560,7 @@ function backupDate(date) {
 }
 function exportBackup() {
   const now = new Date();
-  const backup = {app: 'WonderBrain', format: BACKUP_FORMAT, exportedAt: now.toISOString(), saved: [...state.saved], read: [...state.read], lastId: state.lastId, settings: {...state.settings}, games: {best: {...state.games.best}, missed: {quiz: [...state.games.missed.quiz], sindarin: [...state.games.missed.sindarin]}}, positions: {...state.positions}, daily: {...ensureDaily()}};
+  const backup = {app: 'WonderBrain', format: BACKUP_FORMAT, exportedAt: now.toISOString(), saved: [...state.saved], read: [...state.read], lastId: state.lastId, settings: {...state.settings}, games: {best: {...state.games.best}, missed: {quiz: [...state.games.missed.quiz], sindarin: [...state.games.missed.sindarin]}}, positions: {...state.positions}, daily: {...ensureDaily()}, paths: pathBackupData()};
   try {
     const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], {type: 'application/json'}));
     const link = document.createElement('a');
@@ -2539,7 +2571,7 @@ function exportBackup() {
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
     const readCount = state.read.length;
-    setBackupStatus(`Backup file created with ${state.saved.length} saved and ${readCount} explored ${readCount === 1 ? 'discovery' : 'discoveries'}, plus game results, reading places, and display settings.`);
+    setBackupStatus(`Backup file created with ${state.saved.length} saved and ${readCount} explored ${readCount === 1 ? 'discovery' : 'discoveries'}, plus game results, reading places, path progress, and display settings.`);
   } catch {
     setBackupStatus('Could not create the backup file. Try again. Nothing was changed.', true);
   }
@@ -2569,7 +2601,8 @@ function parseBackup(raw) {
   const games = normalizeGames(raw.games);
   const positions = normalizePositions(raw.positions);
   const daily = normalizeDaily(raw.daily);
-  return {saved, read, lastId, settings, games, positions, daily};
+  const paths = normalizePaths(raw.paths);
+  return {saved, read, lastId, settings, games, positions, daily, paths};
 }
 async function handleBackupFile(file) {
   if (!file) return;
@@ -2591,6 +2624,7 @@ async function handleBackupFile(file) {
   state.games = imported.games;
   state.positions = imported.positions;
   state.daily = imported.daily;
+  state.paths = imported.paths;
   applySettings();
   persist();
   renderCards();
@@ -2598,7 +2632,7 @@ async function handleBackupFile(file) {
   if (currentView === 'games') mountGames($('#games-root'));
   if (currentView === 'paths') renderPaths();
   const readCount = state.read.length;
-  setBackupStatus(`Backup restored: ${state.saved.length} saved and ${readCount} explored ${readCount === 1 ? 'discovery' : 'discoveries'}, plus display settings, game results, and reading places.${storageAvailable ? '' : ' Browser storage is unavailable, so this may last only for this visit.'}`);
+  setBackupStatus(`Backup restored: ${state.saved.length} saved and ${readCount} explored ${readCount === 1 ? 'discovery' : 'discoveries'}, plus display settings, game results, reading places, and path progress.${storageAvailable ? '' : ' Browser storage is unavailable, so this may last only for this visit.'}`);
 }
 function updateStats() {
   $('#saved-count').textContent = String(state.saved.length);
@@ -2660,27 +2694,31 @@ function updateCatalogCounts() {
   }
 }
 function clearFilters() { $('#search').value = ''; currentSubject = 'All subjects'; currentFamily = 'all'; visibleLimit = 12; renderFilters(); renderCards(); }
+function pathState(pathId) {
+  const saved = state.paths && state.paths[pathId];
+  return {place: typeof saved?.place === 'string' ? saved.place : null, activityDone: saved?.activityDone === true};
+}
+function setPathState(pathId, patch) {
+  if (!GUIDED_PATHS.some(item => item.id === pathId)) return;
+  if (!state.paths || typeof state.paths !== 'object') state.paths = {};
+  const current = pathState(pathId);
+  const next = {place: patch.place !== undefined ? patch.place : current.place, activityDone: patch.activityDone !== undefined ? patch.activityDone : current.activityDone};
+  if (!next.place && !next.activityDone) delete state.paths[pathId];
+  else state.paths[pathId] = next;
+  persist();
+}
+function pathBackupData() {
+  const copy = {};
+  for (const [id, value] of Object.entries(state.paths || {})) copy[id] = {place: value.place || null, activityDone: value.activityDone === true};
+  return copy;
+}
 function pathProgress(path) {
   const visited = path.steps.filter(step => state.read.includes(step.id)).length;
-  return {visited, total:path.steps.length};
+  const {place, activityDone} = pathState(path.id);
+  return {visited, total:path.steps.length, place, activityDone, finished:visited === path.steps.length && activityDone};
 }
 function updatePathProgress() {
-  const detail = $('#path-detail');
-  if (!detail || detail.hidden || !currentPathId) return;
-  const path = GUIDED_PATHS.find(item => item.id === currentPathId);
-  if (!path) return;
-  let visited = 0;
-  for (const step of path.steps) {
-    const item = detail.querySelector(`[data-path-step="${step.id}"]`);
-    if (!item) continue;
-    const done = state.read.includes(step.id);
-    if (done) visited++;
-    item.classList.toggle('visited', done);
-    const label = item.querySelector('.path-step-status');
-    if (label) label.textContent = done ? 'Explored ✓' : 'Not yet explored';
-  }
-  const summary = $('#path-progress-label', detail);
-  if (summary) summary.textContent = `${visited} of ${path.steps.length} explored`;
+  if (currentView === 'paths') renderPaths();
 }
 function renderPaths() {
   const index = $('#path-index'), detail = $('#path-detail');
@@ -2690,24 +2728,37 @@ function renderPaths() {
     currentPathId = null;
     detail.hidden = true; detail.innerHTML = ''; index.hidden = false;
     index.innerHTML = GUIDED_PATHS.map(item => {
-      const {visited, total} = pathProgress(item);
+      const {visited, total, activityDone, finished} = pathProgress(item);
       const entries = item.steps.map(step => byId.get(step.id)).filter(Boolean);
       const minutes = entries.reduce((sum, entry) => sum + readingMinutes(entry), 0);
       const subjectCount = new Set(entries.map(entry => entry.subject)).size;
-      const label = visited === total ? 'Review path' : visited ? 'Continue path' : 'Open path';
-      return `<article class="path-card"><p class="eyebrow">${escapeHTML(item.eyebrow)}</p><h2>${escapeHTML(item.title)}</h2><p>${escapeHTML(item.summary)}</p><div class="path-card-meta"><span class="pill">${total} stops</span><span class="pill">About ${minutes} min</span><span class="pill">${subjectCount} ${subjectCount === 1 ? 'subject' : 'subjects'}</span></div><div class="path-card-footer"><span class="path-progress-text">${visited} of ${total} explored</span><button type="button" class="button${visited ? ' secondary' : ''}" data-open-path="${item.id}">${label} <span aria-hidden="true">→</span></button></div></article>`;
+      const label = finished ? 'Review path' : visited === total ? 'Finish path' : visited ? 'Continue path' : 'Open path';
+      const status = finished ? 'Finished ✓' : `${visited} of ${total} explored${activityDone ? ' · activity done' : ''}`;
+      return `<article class="path-card${finished ? ' finished' : ''}"><p class="eyebrow">${escapeHTML(item.eyebrow)}</p><h2>${escapeHTML(item.title)}</h2><p>${escapeHTML(item.summary)}</p><div class="path-card-meta"><span class="pill">${total} stops</span><span class="pill">About ${minutes} min</span><span class="pill">${subjectCount} ${subjectCount === 1 ? 'subject' : 'subjects'}</span>${finished ? '<span class="pill path-finished-pill">✓ Path finished</span>' : ''}</div><div class="path-card-footer"><span class="path-progress-text">${status}</span><button type="button" class="button${visited || activityDone ? ' secondary' : ''}" data-open-path="${item.id}">${label} <span aria-hidden="true">→</span></button></div></article>`;
     }).join('');
     return;
   }
   index.hidden = true; detail.hidden = false;
-  const {visited} = pathProgress(path);
+  const {visited, total, place, activityDone, finished} = pathProgress(path);
   const entries = path.steps.map(step => byId.get(step.id)).filter(Boolean);
   const minutes = entries.reduce((sum, entry) => sum + readingMinutes(entry), 0);
-  detail.innerHTML = `<button type="button" class="button secondary small path-back" data-path-back><span aria-hidden="true">←</span> All paths</button><div class="path-detail-head"><p class="eyebrow">Guided path · ${escapeHTML(path.eyebrow)}</p><h2 id="path-detail-title" tabindex="-1">${escapeHTML(path.title)}</h2><p>${escapeHTML(path.summary)}</p><div class="path-detail-progress"><span class="pill">${path.steps.length} stops</span><span class="pill">About ${minutes} min</span><span class="path-progress-text" id="path-progress-label">${visited} of ${path.steps.length} explored</span></div></div><ol class="path-steps">${path.steps.map((step, index) => {
+  const placeIndex = place ? path.steps.findIndex(step => step.id === place) : -1;
+  const placeEntry = placeIndex >= 0 ? byId.get(place) : null;
+  const finishMarkup = finished
+    ? `<section class="path-finish" role="status" aria-labelledby="path-finish-title"><p class="eyebrow">Path finished</p><h3 id="path-finish-title">You finished this path. ✓</h3><p>You explored all ${total} stops and tried “${escapeHTML(path.activity.title)}”. Revisit any stop whenever you like.</p></section>`
+    : visited === total
+      ? `<section class="path-finish" aria-labelledby="path-finish-title"><p class="eyebrow">One step left</p><h3 id="path-finish-title">Try the activity to finish.</h3><p>You explored all ${total} stops. Do the short activity below, then mark it done.</p></section>`
+      : '';
+  const continueMarkup = placeEntry && !finished
+    ? `<p class="path-continue-row"><button type="button" class="button small" data-path-stop-link="${place}">Continue at stop ${placeIndex + 1}: ${escapeHTML(placeEntry.title)} <span aria-hidden="true">→</span></button></p>`
+    : '';
+  const activityNote = finished ? 'This path is finished.' : activityDone ? 'Activity done. Finish the stops to complete the path.' : 'Mark this done when you have tried the activity.';
+  detail.innerHTML = `<button type="button" class="button secondary small path-back" data-path-back><span aria-hidden="true">←</span> All paths</button><div class="path-detail-head"><p class="eyebrow">Guided path · ${escapeHTML(path.eyebrow)}</p><h2 id="path-detail-title" tabindex="-1">${escapeHTML(path.title)}</h2><p>${escapeHTML(path.summary)}</p><div class="path-detail-progress"><span class="pill">${total} stops</span><span class="pill">About ${minutes} min</span><span class="path-progress-text" id="path-progress-label">${visited} of ${total} explored</span>${activityDone ? '<span class="pill">Activity done ✓</span>' : ''}</div>${continueMarkup}</div>${finishMarkup}<ol class="path-steps">${path.steps.map((step, index) => {
     const entry = byId.get(step.id);
     const done = state.read.includes(step.id);
-    return `<li class="path-step${done ? ' visited' : ''}" data-path-step="${step.id}"><span class="path-step-number" aria-hidden="true">${index + 1}</span><div class="path-step-content"><a class="path-step-link" href="#topic=${step.id}">${escapeHTML(entry.title)}</a><p class="path-step-why">${escapeHTML(step.why)}</p><span class="path-step-status">${done ? 'Explored ✓' : 'Not yet explored'}</span></div></li>`;
-  }).join('')}</ol><aside class="path-activity" aria-labelledby="path-activity-title"><p class="eyebrow">Try it yourself</p><h3 id="path-activity-title">${escapeHTML(path.activity.title)}</h3><p>${escapeHTML(path.activity.prompt)}</p><details><summary>One way to think about it</summary><p>${escapeHTML(path.activity.hint)}</p></details></aside>`;
+    const isPlace = step.id === place;
+    return `<li class="path-step${done ? ' visited' : ''}${isPlace ? ' place' : ''}" data-path-step="${step.id}"><span class="path-step-number" aria-hidden="true">${index + 1}</span><div class="path-step-content"><a class="path-step-link" href="#topic=${step.id}" data-path-stop-link="${step.id}"${isPlace ? ' aria-current="step"' : ''}>${escapeHTML(entry.title)}</a><p class="path-step-why">${escapeHTML(step.why)}</p><span class="path-step-status">${done ? 'Explored ✓' : 'Not yet explored'}</span>${isPlace ? '<span class="path-step-place">Your place</span>' : ''}</div></li>`;
+  }).join('')}</ol><aside class="path-activity${activityDone ? ' done' : ''}" aria-labelledby="path-activity-title"><p class="eyebrow">Try it yourself</p><h3 id="path-activity-title" tabindex="-1">${escapeHTML(path.activity.title)}</h3><p>${escapeHTML(path.activity.prompt)}</p><details><summary>One way to think about it</summary><p>${escapeHTML(path.activity.hint)}</p></details><div class="path-activity-actions"><button type="button" class="button small${activityDone ? '' : ' secondary'}" data-path-activity="${path.id}" aria-pressed="${activityDone}">${activityDone ? '✓ Activity done' : 'Mark activity done'}</button><span class="path-activity-note">${activityNote}</span></div></aside>`;
 }
 function openPath(id, focus = true) {
   const path = GUIDED_PATHS.find(item => item.id === id);
@@ -2719,6 +2770,21 @@ function openPath(id, focus = true) {
     if (title) { title.tabIndex = -1; title.focus({preventScroll:true}); }
     window.scrollTo({top:0, behavior:'instant'});
   }
+}
+function revealPathActivity(pathId) {
+  const path = GUIDED_PATHS.find(item => item.id === pathId);
+  if (!path) return;
+  if (currentView !== 'paths') {
+    const hash = '#paths';
+    if (location.hash !== hash) { try { history.pushState(null, '', location.pathname + location.search + hash); } catch {} }
+    switchView('paths', false);
+  }
+  openPath(pathId, false);
+  const title = $('#path-activity-title');
+  if (!title) return;
+  title.scrollIntoView({block:'center'});
+  title.focus({preventScroll:true});
+  announce(`Path activity: ${path.activity.title}. Mark it done when you finish.`);
 }
 function switchView(view, focus = true) {
   if (!['explore','paths','sharks','games','collection'].includes(view)) view = 'explore';
@@ -2871,7 +2937,7 @@ function guideMarkup(entry) {
   return `<section class="rabbit-guide" aria-label="Long rabbit hole progress"><div class="guide-copy"><p class="eyebrow">Long rabbit hole</p><p class="guide-line"><strong>Stop ${index + 1} of ${rabbitGuide.ids.length}</strong><span>${done ? 'You reached the end. Pick another door below.' : 'Keep going. Each page opens the next.'}</span></p><div class="guide-dots" aria-hidden="true">${dots}</div></div><div class="guide-actions">${action}<button type="button" class="guide-exit" data-guide-exit>Leave route</button></div></section>`;
 }
 function longRouteMarkup(entry) {
-  if (rabbitGuide) return '';
+  if (rabbitGuide || pathContextId) return '';
   const route = buildLongRoute(entry.id);
   if (route.length < 2) return '';
   return `<section class="long-rabbit" aria-labelledby="long-rabbit-title"><div><p class="eyebrow">The long way down</p><h3 id="long-rabbit-title">Take a ${route.length}-stop rabbit hole.</h3><p>One idea leads to the next. Start here and follow a guided trail through ${route.length} discoveries. Or pick any door below.</p></div><button type="button" class="button long-rabbit-start" data-long-start="${entry.id}">Start the route <span aria-hidden="true">→</span></button></section>`;
@@ -2998,19 +3064,34 @@ function scrollToParagraph(index) {
   articleDialog.scrollTop = Math.max(0, top);
   return paragraph;
 }
+function pathStopNavMarkup(entry) {
+  if (!pathContextId) return '';
+  const path = GUIDED_PATHS.find(item => item.id === pathContextId);
+  if (!path) return '';
+  const index = path.steps.findIndex(step => step.id === entry.id);
+  if (index === -1) return '';
+  const next = path.steps[index + 1];
+  const nextEntry = next ? byId.get(next.id) : null;
+  const action = next && nextEntry
+    ? `<a class="button path-next-stop" href="#topic=${next.id}" data-path-next="${next.id}" data-path-id="${path.id}">Next stop: ${escapeHTML(nextEntry.title)} <span aria-hidden="true">→</span></a>`
+    : `<p class="path-stop-end">You reached the last stop of this path.</p><button type="button" class="button path-finish-link" data-path-finish="${path.id}">Try the path activity <span aria-hidden="true">→</span></button>`;
+  return `<nav class="path-stop-nav" aria-label="Guided path next stop"><p class="eyebrow">Guided path · Stop ${index + 1} of ${path.steps.length}</p><p class="path-stop-path">${escapeHTML(path.title)}</p>${action}</nav>`;
+}
 function articleMarkup(entry) {
   const saved = state.saved.includes(entry.id);
   const nextUnseen = nextUnseenFrom(entry.id);
   const crumbs = trail.slice(-5);
-  return `${guideMarkup(entry)}<nav class="trail" aria-label="Your rabbit hole trail">${crumbs.length > 1 ? 'Your trail: ' + crumbs.map((id,index) => index === crumbs.length - 1 ? escapeHTML(byId.get(id).title) : `<button type="button" data-trail="${id}">${escapeHTML(byId.get(id).title)}</button>`).join(' <span aria-hidden="true">→</span> ') : 'A new rabbit hole begins here.'}</nav><p class="eyebrow" style="margin-top:22px">${escapeHTML(entry.subject)}${entry.subject.includes('lore') ? ' · Fictional worlds' : ''}</p><h2 id="article-title" tabindex="-1">${escapeHTML(entry.title)}</h2><p class="article-hook">${escapeHTML(entry.hook)}</p><div class="article-copy">${entry.body.map(p => `<p tabindex="-1">${escapeHTML(p)}</p>`).join('')}</div><div class="article-tools"><button type="button" class="button secondary article-save" data-save="${entry.id}" aria-pressed="${saved}" aria-label="${saved ? 'Unsave' : 'Save'} ${escapeHTML(entry.title)}">${bookmarkIcon}${saved ? 'Saved to collection' : 'Save discovery'}</button>${speechButtonMarkup(entry)}<button type="button" class="button secondary article-copy-link" data-copy-link="${entry.id}">${copyIcon}<span class="copy-label">Copy link</span></button>${nextUnseen ? `<button type="button" class="button article-next-unseen" data-next-unseen="${nextUnseen.id}" aria-label="Next unseen: ${escapeHTML(nextUnseen.title)}">Next unseen <span aria-hidden="true">→</span></button>` : ''}</div><aside class="thought"><h3>Pause & wonder</h3><p>${escapeHTML(entry.tryIt)}</p></aside>${longRouteMarkup(entry)}<section class="rabbit-section" aria-labelledby="rabbit-title"><p class="eyebrow">Pick your own door</p><h3 id="rabbit-title">${entry.links.length} connected ideas.</h3><p>Some share a method. Some share a mystery. Follow whichever one pulls you in.</p><div class="rabbit-links">${entry.links.map((id, index) => {const related = byId.get(id); return `<a class="rabbit-link" href="#topic=${id}"><span class="rabbit-num" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><span class="rabbit-copy"><small>${escapeHTML(related.subject)}</small><strong>${escapeHTML(related.title)}</strong></span><span class="rabbit-go" aria-hidden="true">↗</span></a>`;}).join('')}</div></section><div class="sources"><strong>Go a little deeper</strong><ul>${entry.sources.map(source => { const host = sourceHost(source.url); const date = source.date || SOURCE_DATES.get(source.url); const meta = [host, date ? 'Page date: ' + date : ''].filter(Boolean).join(' · '); return `<li><a href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source.label)} <span class="sr-only">(opens in a new tab)</span><span aria-hidden="true">↗</span></a>${meta ? `<small class="source-meta">${escapeHTML(meta)}</small>` : ''}</li>`; }).join('')}</ul><p>WonderBrain summaries are original introductions. Follow the sources for context and detail.</p></div>`;
+  return `${guideMarkup(entry)}<nav class="trail" aria-label="Your rabbit hole trail">${crumbs.length > 1 ? 'Your trail: ' + crumbs.map((id,index) => index === crumbs.length - 1 ? escapeHTML(byId.get(id).title) : `<button type="button" data-trail="${id}">${escapeHTML(byId.get(id).title)}</button>`).join(' <span aria-hidden="true">→</span> ') : 'A new rabbit hole begins here.'}</nav><p class="eyebrow" style="margin-top:22px">${escapeHTML(entry.subject)}${entry.subject.includes('lore') ? ' · Fictional worlds' : ''}</p><h2 id="article-title" tabindex="-1">${escapeHTML(entry.title)}</h2><p class="article-hook">${escapeHTML(entry.hook)}</p><div class="article-copy">${entry.body.map(p => `<p tabindex="-1">${escapeHTML(p)}</p>`).join('')}</div><div class="article-tools"><button type="button" class="button secondary article-save" data-save="${entry.id}" aria-pressed="${saved}" aria-label="${saved ? 'Unsave' : 'Save'} ${escapeHTML(entry.title)}">${bookmarkIcon}${saved ? 'Saved to collection' : 'Save discovery'}</button>${speechButtonMarkup(entry)}<button type="button" class="button secondary article-copy-link" data-copy-link="${entry.id}">${copyIcon}<span class="copy-label">Copy link</span></button>${nextUnseen ? `<button type="button" class="button article-next-unseen" data-next-unseen="${nextUnseen.id}" aria-label="Next unseen: ${escapeHTML(nextUnseen.title)}">Next unseen <span aria-hidden="true">→</span></button>` : ''}</div><aside class="thought"><h3>Pause & wonder</h3><p>${escapeHTML(entry.tryIt)}</p></aside>${pathStopNavMarkup(entry)}${longRouteMarkup(entry)}<section class="rabbit-section" aria-labelledby="rabbit-title"><p class="eyebrow">Pick your own door</p><h3 id="rabbit-title">${entry.links.length} connected ideas.</h3><p>Some share a method. Some share a mystery. Follow whichever one pulls you in.</p><div class="rabbit-links">${entry.links.map((id, index) => {const related = byId.get(id); return `<a class="rabbit-link" href="#topic=${id}"><span class="rabbit-num" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><span class="rabbit-copy"><small>${escapeHTML(related.subject)}</small><strong>${escapeHTML(related.title)}</strong></span><span class="rabbit-go" aria-hidden="true">↗</span></a>`;}).join('')}</div></section><div class="sources"><strong>Go a little deeper</strong><ul>${entry.sources.map(source => { const host = sourceHost(source.url); const date = source.date || SOURCE_DATES.get(source.url); const meta = [host, date ? 'Page date: ' + date : ''].filter(Boolean).join(' · '); return `<li><a href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source.label)} <span class="sr-only">(opens in a new tab)</span><span aria-hidden="true">↗</span></a>${meta ? `<small class="source-meta">${escapeHTML(meta)}</small>` : ''}</li>`; }).join('')}</ul><p>WonderBrain summaries are original introductions. Follow the sources for context and detail.</p></div>`;
 }
 function setTopicURL(id, replace) {
   const url = location.pathname + location.search + '#topic=' + encodeURIComponent(id);
   try { history[replace ? 'replaceState' : 'pushState'](null, '', url); }
   catch { location.hash = 'topic=' + encodeURIComponent(id); }
 }
-function navigateTopic(id, opener = null) {
+function navigateTopic(id, opener = null, pathId = null) {
   const entry = byId.get(id); if (!entry) return;
+  pathContextId = pathId && GUIDED_PATHS.some(path => path.id === pathId && path.steps.some(step => step.id === id)) ? pathId : null;
+  pendingPathActivity = null;
   setTopicURL(id, articleDialog.open);
   openArticle(id, opener);
 }
@@ -3029,6 +3110,11 @@ function openArticle(id, opener = null) {
   currentArticleId = id;
   const newlyExplored = !state.read.includes(id);
   if (newlyExplored) state.read.push(id);
+  if (pathContextId) {
+    const contextPath = GUIDED_PATHS.find(item => item.id === pathContextId);
+    if (!contextPath || !contextPath.steps.some(step => step.id === id)) pathContextId = null;
+    else if (pathState(pathContextId).place !== id) setPathState(pathContextId, {place: id});
+  }
   const savedIndex = Number.isInteger(state.positions[id]) && state.positions[id] > 0 ? state.positions[id] : 0;
   $('#article-content').innerHTML = articleMarkup(entry);
   if (!articleDialog.open) articleDialog.showModal();
@@ -3048,7 +3134,7 @@ function handleHash() {
   const hash = location.hash;
   if (hash.startsWith('#topic=')) {
     let id; try { id = decodeURIComponent(hash.slice(7)); } catch { return; }
-    if (byId.has(id)) openArticle(id);
+    if (byId.has(id)) { pathContextId = null; openArticle(id); }
     else { if (articleDialog.open) articleDialog.close(); announce('That discovery could not be found. Explore the library to find another.'); }
   } else {
     if (articleDialog.open) { saveReadingPosition(true); stopSpeech(); articleDialog.close(); }
@@ -3079,12 +3165,24 @@ articleDialog.addEventListener('close', () => {
   if (currentArticleId) { clearTimeout(positionSaveTimer); positionSaveTimer = null; persist(); }
   rabbitGuide = null;
   currentArticleId = null;
+  pathContextId = null;
   clearTopicURL();
   document.title = 'WonderBrain · A little more curious';
   const opener = dialogOpener;
   const openerHref = opener?.getAttribute('href');
+  const openerPathStop = opener?.dataset?.pathStopLink;
   renderCards();
-  if (opener?.isConnected && !opener.hidden) opener.focus({preventScroll:true});
+  if (pendingPathActivity) {
+    const pathId = pendingPathActivity;
+    pendingPathActivity = null;
+    if (GUIDED_PATHS.some(item => item.id === pathId)) revealPathActivity(pathId);
+    return;
+  }
+  if (openerPathStop && currentView === 'paths' && currentPathId) {
+    const target = $(`#path-detail [data-path-stop-link="${openerPathStop}"]`) || $('#path-detail-title');
+    target?.focus({preventScroll:true});
+  }
+  else if (opener?.isConnected && !opener.hidden) opener.focus({preventScroll:true});
   else if (opener?.id === 'next-unseen') $('#continue-open').focus({preventScroll:true});
   else if (openerHref?.startsWith('#topic=')) {
     const links = $$('a[href]', $('#' + currentView + '-view'));
@@ -3141,6 +3239,42 @@ document.addEventListener('click',event => {
   if (openPathButton) { openPath(openPathButton.dataset.openPath); return; }
   const pathBack = event.target.closest('[data-path-back]');
   if (pathBack) { const previous = currentPathId; currentPathId = null; renderPaths(); window.scrollTo({top:0, behavior:'instant'}); const button = previous ? $(`[data-open-path="${previous}"]`) : null; (button || $('#paths-title'))?.focus({preventScroll:true}); return; }
+  const pathStopLink = event.target.closest('[data-path-stop-link]');
+  if (pathStopLink) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const id = pathStopLink.dataset.pathStopLink;
+    if (byId.has(id) && currentPathId) navigateTopic(id, pathStopLink, currentPathId);
+    return;
+  }
+  const pathNext = event.target.closest('[data-path-next]');
+  if (pathNext) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const id = pathNext.dataset.pathNext;
+    if (byId.has(id)) navigateTopic(id, pathNext, pathNext.dataset.pathId || null);
+    return;
+  }
+  const pathFinish = event.target.closest('[data-path-finish]');
+  if (pathFinish) {
+    event.preventDefault();
+    pendingPathActivity = pathFinish.dataset.pathFinish;
+    closeArticle();
+    return;
+  }
+  const pathActivity = event.target.closest('[data-path-activity]');
+  if (pathActivity) {
+    event.preventDefault();
+    const pathId = pathActivity.dataset.pathActivity;
+    const path = GUIDED_PATHS.find(item => item.id === pathId);
+    if (!path) return;
+    const activityDone = !pathState(pathId).activityDone;
+    setPathState(pathId, {activityDone});
+    renderPaths();
+    $(`#path-detail [data-path-activity="${pathId}"]`)?.focus({preventScroll:true});
+    announce(activityDone ? (pathProgress(path).finished ? `Path finished: ${path.title}.` : 'Activity marked done.') : 'Activity marked not done.');
+    return;
+  }
   const todayOpen = event.target.closest('[data-today-open]');
   if (todayOpen) { const id = todayOpen.dataset.todayOpen; if (byId.has(id)) navigateTopic(id, todayOpen); return; }
   const reviewSaved = event.target.closest('[data-review-saved]');
