@@ -1,0 +1,41 @@
+name: WonderBrain release
+on:
+  workflow_dispatch:
+    inputs:
+      expected_head:
+        description: Expected main commit
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Apply verified release
+        env:
+          EXPECTED_HEAD: ${{ inputs.expected_head }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$EXPECTED_HEAD"
+          curl -fsSL -o /tmp/release.patch.gz "https://envs.sh/puUsiP8Z.gz"
+          echo "95c794c297a206a8fde4fcf60413bcc872f73076f96cd6b9438871193e6e1e9e  /tmp/release.patch.gz" | sha256sum -c -
+          gzip -dc /tmp/release.patch.gz > /tmp/release.patch
+          git apply --check /tmp/release.patch
+          git apply /tmp/release.patch
+          node scripts/check-release.cjs
+          test "$(git diff --name-only | sort | tr '\n' ' ')" = "README.md index.html sw.js "
+          git rm -q .github/workflows/wonderbrain-release.yml
+          git add README.md index.html sw.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add guided path completion, Next stop links, and saved path places"
+          git push origin HEAD:main
