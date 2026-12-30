@@ -433,6 +433,7 @@ dialog::backdrop{background:rgba(10,16,42,.62);backdrop-filter:blur(5px)}
 .fact-dialog h2{font-size:clamp(1.55rem,3.6vw,2.25rem);line-height:1.28;letter-spacing:-.025em;margin:0 0 12px;overflow-wrap:anywhere}
 .fact-source{font-size:.82rem;color:var(--muted);margin:0}
 .fact-source strong{color:var(--ink);font-weight:750}
+.fact-goal{font-size:.82rem;color:var(--ink);font-weight:600;margin:14px 0 0;line-height:1.5}
 .fact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .fact-note{font-size:.72rem;color:var(--muted);margin-top:16px;max-width:60ch}
 #fact-title:focus,#fact-title:focus-visible{outline:none;box-shadow:none}
@@ -513,7 +514,7 @@ dialog::backdrop{background:rgba(10,16,42,.62);backdrop-filter:blur(5px)}
   <path d="M14.55 91.29A56 22-28 0 0 113.45 38.71" stroke="#ef9273" stroke-width="4.8" stroke-linecap="round"/>
   <path d="M108 16L111.2 24.8L120 28L111.2 31.2L108 40L104.8 31.2L96 28L104.8 24.8Z" fill="#e8cf68" stroke="#112c38" stroke-width="2.5" stroke-linejoin="round"/>
 </svg></span>Stay wonderfully curious.</span><p>WonderBrain v3.1 · Small questions. Bigger worlds.<br>Science follows evidence. Tolkien and D&D entries explore fictional worlds.</p></div></footer>
-<dialog id="fact-dialog" class="fact-dialog" aria-labelledby="fact-title"><div class="dialog-bar"><span class="eyebrow">Fact of the day</span><button type="button" class="icon-button" id="fact-close" aria-label="Close fact of the day"><span aria-hidden="true">✕</span></button></div><div class="dialog-body"><p class="eyebrow" id="fact-subject"></p><h2 id="fact-title" tabindex="-1"></h2><p class="fact-source" id="fact-source"></p><div class="fact-actions"><button type="button" class="button" id="fact-pursue">Pursue it further <span aria-hidden="true">→</span></button><button type="button" class="button secondary" id="fact-dismiss">Not now</button></div><p class="fact-note" id="fact-note"></p></div></dialog>
+<dialog id="fact-dialog" class="fact-dialog" aria-labelledby="fact-title"><div class="dialog-bar"><span class="eyebrow">Fact of the day</span><button type="button" class="icon-button" id="fact-close" aria-label="Close fact of the day"><span aria-hidden="true">✕</span></button></div><div class="dialog-body"><p class="eyebrow" id="fact-subject"></p><h2 id="fact-title" tabindex="-1"></h2><p class="fact-source" id="fact-source"></p><p class="fact-goal" id="fact-goal"></p><div class="fact-actions"><button type="button" class="button" id="fact-pursue">Pursue it further <span aria-hidden="true">→</span></button><button type="button" class="button secondary" id="fact-dismiss">Not now</button></div><p class="fact-note" id="fact-note"></p></div></dialog>
 <dialog id="article-dialog" aria-labelledby="article-title"><div class="dialog-bar"><span class="eyebrow">Down the rabbit hole</span><div class="dialog-bar-actions"><button type="button" class="icon-button" id="article-top" data-start-top hidden aria-label="Back to top of discovery" title="Back to top"><span aria-hidden="true">↑</span></button><button type="button" class="icon-button" id="article-close" aria-label="Close discovery"><span aria-hidden="true">✕</span></button></div></div><div id="article-content" class="dialog-body"></div></dialog>
 <dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"><div class="dialog-bar"><span class="eyebrow">Make yourself comfortable</span><button type="button" class="icon-button" id="settings-close" aria-label="Close settings"><span aria-hidden="true">✕</span></button></div><div class="dialog-body"><h2 id="settings-title">Your way to wander.</h2><p class="settings-intro">Adjust WonderBrain to suit you. Every activity works with a keyboard, without a time limit.</p><div class="setting-row"><label for="theme">Appearance</label><select id="theme"><option value="system">Use device setting</option><option value="light">Light</option><option value="dark">Dark</option></select></div><div class="setting-row"><label for="text-size">Text size</label><select id="text-size"><option value="standard">Standard</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="contrast">Higher contrast<small>Stronger text and borders.</small></label><input id="contrast" type="checkbox"></div><div class="setting-row"><label for="spacing">Roomier reading<small>More space between lines and words.</small></label><input id="spacing" type="checkbox"></div><div class="setting-row"><label for="motion">Reduce motion<small>Your device's reduced motion preference is also respected.</small></label><input id="motion" type="checkbox"></div><div class="setting-row" data-speech-setting><label for="read-voice">Read-aloud voice<small>Used by Listen on discoveries.</small></label><select id="read-voice"><option value="auto">Device default</option></select></div><div class="setting-row" data-speech-setting><label for="read-rate">Reading speed<small>How fast WonderBrain reads aloud.</small></label><select id="read-rate"><option value="0.8">Slower</option><option value="1">Normal</option><option value="1.25">Faster</option><option value="1.5">Fastest</option></select></div><div class="setting-row" data-notify-setting><label for="daily-notify">Daily fact notifications<small>Show today’s fact as a phone or computer notification. Your browser must allow notifications.</small></label><input id="daily-notify" type="checkbox"></div><p class="backup-status" id="notify-status" role="status"></p><div class="setting-row backup-row"><div><span class="setting-title">Backup</span><small>Save your saved topics, explored topics, path progress, game results, reading places, and display, read-aloud, and notification settings to a file. Restore them on this device or another one.</small></div><div class="backup-actions"><button type="button" class="button secondary small" id="backup-export">Export my progress</button><button type="button" class="button secondary small" id="backup-import">Import backup</button><input type="file" id="backup-file" accept=".json,application/json" hidden></div></div><p class="backup-status" id="backup-status" role="status"></p><p class="backup-last" id="backup-last"></p><p class="storage-status">Use Tab to move, Enter or Space to activate buttons, and Escape to close a dialog. Settings save on this device when browser storage is available.</p></div></dialog>
 <dialog id="install-dialog" class="install-dialog" aria-labelledby="install-title"><div class="dialog-bar"><span class="eyebrow">A home for your curiosity</span><button type="button" id="install-close" class="icon-button" aria-label="Close installation help"><span aria-hidden="true">✕</span></button></div><div class="dialog-body"><div class="install-brand"><img src="./icons/icon-192.png" width="72" height="72" alt=""><div><p class="eyebrow">Take WonderBrain with you</p><h2 id="install-title">Install WonderBrain.</h2></div></div><p>Add WonderBrain to your home screen. It opens like an app and works offline.</p><p id="offline-state" class="install-state" role="status" aria-live="polite">Preparing offline access…</p><button type="button" id="install-confirm" class="button" hidden>Install WonderBrain <span aria-hidden="true">↗</span></button><p id="install-result" class="install-result" role="status" aria-live="polite" hidden></p><section class="install-help" aria-labelledby="install-steps-title"><div class="install-help-title"><h3 id="install-steps-title">Add to your Home screen</h3><span id="install-device-note" class="install-device-note" hidden></span></div><div class="install-tabs" role="group" aria-label="Choose your phone"><button type="button" class="install-tab" data-install-platform="ios" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 5h3"/></svg>iPhone / iPad</button><button type="button" class="install-tab" data-install-platform="android" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg>Android</button></div><div class="install-panel" data-install-panel="ios"><ol class="install-steps-list" role="list"><li>Open this page in <strong>Safari</strong>. If you are in another app, copy the link into Safari first.</li><li>Tap the <strong>Share</strong> button (the square with an up arrow).</li><li>Scroll down and tap <strong>Add to Home Screen</strong>.</li><li>Turn on <strong>Open as Web App</strong> if you see it, then tap <strong>Add</strong>.</li></ol></div><div class="install-panel" data-install-panel="android" hidden><ol class="install-steps-list" role="list"><li>Open this page in <strong>Chrome</strong>. If you are in another app, copy the link into Chrome first.</li><li>Tap the <strong>⋮</strong> menu in the top corner.</li><li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>Tap <strong>Install</strong> if asked, then <strong>Add</strong>. If you already have an old shortcut with the Chrome badge, remove it after the new app appears.</li></ol></div></section><p class="install-hint">Installation steps depend on your browser and phone. The app cannot add the icon for you; you must confirm the final step in Safari or Chrome.</p></div></dialog>
@@ -1920,6 +1921,7 @@ function mountGames(container) {
     const launchMode = pendingQuizMode;
     pendingQuizMode = null;
     if (launchMode === 'saved' && savedEntries().length) start('saved', false);
+    else if (launchMode === 'normal') start('normal', true);
     else menu(false);
   }
   function match(host, status) {
@@ -2530,6 +2532,13 @@ function ensureDaily() {
   if (!state.daily || state.daily.date !== today) { state.daily = {date:today, ideaRead:false, quizDone:false, factSeen:false}; persist(); }
   return state.daily;
 }
+function dailyGoalPrompt() {
+  const daily = ensureDaily();
+  if (daily.ideaRead && daily.quizDone) return 'Today’s goal is complete. You can still revisit this idea.';
+  if (daily.ideaRead) return 'This idea is already read. Answer one quiz question to finish today’s goal.';
+  if (daily.quizDone) return 'You already answered a quiz question. Pursuing this idea finishes today’s goal.';
+  return 'Pursuing this idea counts toward today’s goal. Then answer one quiz question to finish it.';
+}
 function updateDailyGoalUI() {
   const card = $('#today-card');
   if (!card || !card.children.length) return;
@@ -2544,14 +2553,37 @@ function updateDailyGoalUI() {
     li.setAttribute('aria-label', `${label}: ${done ? 'done' : 'not done'}`);
   }
   const status = $('#today-status', card);
-  if (status) status.textContent = doneCount === 2 ? 'Today’s goal is complete. Nicely done.' : `${doneCount} of 2 done today.`;
+  if (status) status.textContent = doneCount === 2
+    ? 'Today’s goal is complete. Nicely done.'
+    : doneCount === 1
+      ? `1 of 2 done today. Next: ${daily.ideaRead ? 'answer one quiz question' : 'read today’s idea'}.`
+      : '0 of 2 done today.';
+  const openButton = $('#today-open', card);
+  if (openButton) {
+    const openLabel = daily.ideaRead ? 'Read today’s idea again' : daily.factSeen ? 'Pursue today’s idea' : 'Open today’s idea';
+    if (openButton.dataset.label !== openLabel) {
+      openButton.dataset.label = openLabel;
+      openButton.innerHTML = `${openLabel} <span aria-hidden="true">→</span>`;
+    }
+    openButton.classList.toggle('secondary', daily.ideaRead && !daily.quizDone);
+  }
+  const quizButton = $('#today-quiz', card);
+  if (quizButton) {
+    quizButton.hidden = !daily.ideaRead;
+    quizButton.classList.toggle('secondary', daily.quizDone);
+    const quizLabel = daily.quizDone ? 'Play another quiz round' : 'Answer today’s quiz';
+    if (quizButton.dataset.label !== quizLabel) {
+      quizButton.dataset.label = quizLabel;
+      quizButton.innerHTML = `${quizLabel} <span aria-hidden="true">→</span>`;
+    }
+  }
 }
 function renderToday() {
   const card = $('#today-card');
   if (!card) return;
   renderedDay = localDayKey();
   const entry = todaysEntry();
-  card.innerHTML = `<div class="today-copy"><p class="eyebrow">Today’s idea · ${escapeHTML(entry.subject)}</p><h2 id="today-title">${escapeHTML(entry.title)}</h2><p>${escapeHTML(entry.hook)}</p><div class="today-actions"><button type="button" class="button" id="today-open" data-today-open="${entry.id}">Open today’s idea <span aria-hidden="true">→</span></button><span class="pill">${readingMinutes(entry)} min read</span></div></div><aside class="today-goal" aria-labelledby="today-goal-title"><p class="eyebrow" id="today-goal-title">Today’s small goal</p><ul class="daily-goal"><li data-daily-item="idea"><span class="daily-check" aria-hidden="true">○</span><span>Read today’s idea</span></li><li data-daily-item="quiz"><span class="daily-check" aria-hidden="true">○</span><span>Answer one quiz question</span></li></ul><p class="today-status" id="today-status" role="status"></p></aside>`;
+  card.innerHTML = `<div class="today-copy"><p class="eyebrow">Today’s idea · ${escapeHTML(entry.subject)}</p><h2 id="today-title">${escapeHTML(entry.title)}</h2><p>${escapeHTML(entry.hook)}</p><div class="today-actions"><button type="button" class="button" id="today-open" data-today-open="${entry.id}">Open today’s idea <span aria-hidden="true">→</span></button><button type="button" class="button secondary" id="today-quiz" data-daily-quiz hidden>Answer today’s quiz <span aria-hidden="true">→</span></button><span class="pill">${readingMinutes(entry)} min read</span></div></div><aside class="today-goal" aria-labelledby="today-goal-title"><p class="eyebrow" id="today-goal-title">Today’s small goal</p><ul class="daily-goal"><li data-daily-item="idea"><span class="daily-check" aria-hidden="true">○</span><span>Read today’s idea</span></li><li data-daily-item="quiz"><span class="daily-check" aria-hidden="true">○</span><span>Answer one quiz question</span></li></ul><p class="today-status" id="today-status" role="status"></p></aside>`;
   updateDailyGoalUI();
 }
 function syncToday() {
@@ -2560,14 +2592,16 @@ function syncToday() {
 }
 function markDailyIdea(id) {
   const entry = todaysEntry();
-  if (!entry || entry.id !== id) return;
+  if (!entry || entry.id !== id) return false;
   const daily = ensureDaily();
-  if (!daily.ideaRead) { daily.ideaRead = true; persist(); updateDailyGoalUI(); }
+  if (!daily.ideaRead) { daily.ideaRead = true; persist(); updateDailyGoalUI(); return true; }
+  return false;
 }
 function renderFactDialog(entry) {
-  $('#fact-subject').textContent = `Fact of the day · ${entry.subject}${entry.subject.includes('lore') ? ' · Fictional worlds' : ''}`;
+  $('#fact-subject').textContent = `Today’s idea · ${entry.subject}${entry.subject.includes('lore') ? ' · Fictional worlds' : ''}`;
   $('#fact-title').textContent = entry.hook;
   $('#fact-source').innerHTML = `From <strong>${escapeHTML(entry.title)}</strong>`;
+  $('#fact-goal').textContent = dailyGoalPrompt();
   $('#fact-note').textContent = notificationSupported() ? 'A new fact appears each day. Turn on daily fact notifications in Settings to get it on your phone.' : 'A new fact appears each day when you open WonderBrain.';
   $('#fact-pursue').dataset.factPursue = entry.id;
 }
@@ -2584,6 +2618,7 @@ function showDailyFact(entry) {
   if (daily.factSeen) return;
   daily.factSeen = true;
   persist();
+  updateDailyGoalUI();
   renderFactDialog(entry);
   factOpener = document.activeElement;
   factDialog.showModal();
@@ -3609,7 +3644,11 @@ $('#settings-open').addEventListener('click',() => { setBackupStatus(''); setNot
 $('#settings-close').addEventListener('click',() => settingsDialog.close());
 $('#fact-close').addEventListener('click', () => factDialog.close());
 $('#fact-dismiss').addEventListener('click', () => factDialog.close());
-$('#fact-pursue').addEventListener('click', event => { factPursueId = event.currentTarget.dataset.factPursue || null; factDialog.close(); });
+$('#fact-pursue').addEventListener('click', event => {
+  factPursueId = event.currentTarget.dataset.factPursue || null;
+  if (factPursueId) markDailyIdea(factPursueId);
+  factDialog.close();
+});
 factDialog.addEventListener('close', () => {
   const pursueId = factPursueId;
   factPursueId = null;
@@ -3714,6 +3753,13 @@ document.addEventListener('click',event => {
   }
   const todayOpen = event.target.closest('[data-today-open]');
   if (todayOpen) { const id = todayOpen.dataset.todayOpen; if (byId.has(id)) navigateTopic(id, todayOpen); return; }
+  const dailyQuiz = event.target.closest('[data-daily-quiz]');
+  if (dailyQuiz) {
+    pendingQuizMode = 'normal';
+    if (location.hash !== '#games') history.pushState(null,'',location.pathname + location.search + '#games');
+    switchView('games', false);
+    return;
+  }
   const reviewSaved = event.target.closest('[data-review-saved]');
   if (reviewSaved) {
     if (!state.saved.length) return;
