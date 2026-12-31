@@ -417,6 +417,14 @@ dialog::backdrop{background:rgba(10,16,42,.62);backdrop-filter:blur(5px)}
 .backup-reminder p:not(.eyebrow){font-size:.82rem;color:var(--muted);max-width:68ch}
 .backup-reminder-actions{display:flex;flex-wrap:wrap;gap:9px;flex-shrink:0}
 .backup-last{font-size:.72rem;color:var(--muted);margin:-4px 0 14px}
+.transfer-dialog{width:min(600px,100% - 32px)}
+.transfer-step{border-top:1px solid var(--line);padding:16px 0 2px}
+.transfer-step h3{font-size:.92rem;font-weight:700;margin-bottom:4px}
+.transfer-step p{font-size:.78rem;color:var(--muted);margin-bottom:8px}
+.transfer-step textarea{width:100%;min-height:82px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);font:inherit;font-size:.78rem;line-height:1.5;overflow-wrap:anywhere;margin-bottom:10px}
+.transfer-step textarea::placeholder{color:var(--muted)}
+.backup-reminder-status{flex-basis:100%;margin:0}
+.backup-reminder-status:empty{display:none}
 .article-pause[hidden]{display:none}
 .setting-row[hidden]{display:none}
 #read-voice{max-width:210px}
@@ -479,7 +487,7 @@ dialog::backdrop{background:rgba(10,16,42,.62);backdrop-filter:blur(5px)}
   <path d="M108 16L111.2 24.8L120 28L111.2 31.2L108 40L104.8 31.2L96 28L104.8 24.8Z" fill="#e8cf68" stroke="#112c38" stroke-width="2.5" stroke-linejoin="round"/>
 </svg></div><span class="wonder-chip one"><b aria-hidden="true">✦</b> Small questions. Big worlds.</span><span class="wonder-chip two"><b aria-hidden="true">⌁</b> 18 doors in every discovery.</span><span class="wonder-star" aria-hidden="true">✳</span><span class="wonder-dot"></span><span class="orbit-word" aria-hidden="true">Curiosity has no edges</span></div></section>
 <aside class="discovery-band" aria-label="Your exploration progress"><div class="band-text"><span class="band-symbol" aria-hidden="true">↳</span><div><strong>A little wonder goes a long way.</strong><p>Every discovery opens 18 connected ideas and a 12-stop rabbit hole.</p></div></div><div class="progress-pill"><div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div><span id="progress-label">0 discoveries explored</span></div></aside>
-<aside class="backup-reminder" id="backup-reminder" aria-labelledby="backup-reminder-title" hidden><div class="backup-reminder-copy"><p class="eyebrow">A gentle reminder</p><h2 id="backup-reminder-title">Keep your progress safe.</h2><p id="backup-reminder-text"></p></div><div class="backup-reminder-actions"><button type="button" class="button small" id="backup-reminder-export">Export my progress</button><button type="button" class="button secondary small" id="backup-reminder-snooze">Remind me later</button></div></aside>
+<aside class="backup-reminder" id="backup-reminder" aria-labelledby="backup-reminder-title" hidden><div class="backup-reminder-copy"><p class="eyebrow">A gentle reminder</p><h2 id="backup-reminder-title">Keep your progress safe.</h2><p id="backup-reminder-text"></p></div><div class="backup-reminder-actions"><button type="button" class="button small" id="backup-reminder-export">Export my progress</button><button type="button" class="button secondary small" id="backup-reminder-share">Share backup</button><button type="button" class="button secondary small" id="backup-reminder-snooze">Remind me later</button></div><p class="backup-status backup-reminder-status" id="backup-reminder-status" role="status"></p></aside>
 <section class="today-card" id="today-card" aria-labelledby="today-title"></section>
 <section class="pathways" aria-labelledby="pathways-title"><div class="section-heading"><div><p class="eyebrow">Pick a starting point</p><h2 id="pathways-title">A world for every kind of curious.</h2></div><p>Four paths in. Countless connections out.</p></div><div class="pathway-grid">
 <button type="button" class="pathway cosmos" data-family="cosmos"><span class="path-icon" aria-hidden="true">✦</span><span class="path-arrow" aria-hidden="true">↗</span><strong>Cosmos & matter</strong><span class="path-desc">Stars, strange physics, and the patterns behind it all.</span><span class="path-count">7 subjects · 21 discoveries</span></button>
@@ -516,7 +524,8 @@ dialog::backdrop{background:rgba(10,16,42,.62);backdrop-filter:blur(5px)}
 </svg></span>Stay wonderfully curious.</span><p>WonderBrain v3.1 · Small questions. Bigger worlds.<br>Science follows evidence. Tolkien and D&D entries explore fictional worlds.</p></div></footer>
 <dialog id="fact-dialog" class="fact-dialog" aria-labelledby="fact-title"><div class="dialog-bar"><span class="eyebrow">Fact of the day</span><button type="button" class="icon-button" id="fact-close" aria-label="Close fact of the day"><span aria-hidden="true">✕</span></button></div><div class="dialog-body"><p class="eyebrow" id="fact-subject"></p><h2 id="fact-title" tabindex="-1"></h2><p class="fact-source" id="fact-source"></p><p class="fact-goal" id="fact-goal"></p><div class="fact-actions"><button type="button" class="button" id="fact-pursue">Pursue it further <span aria-hidden="true">→</span></button><button type="button" class="button secondary" id="fact-dismiss">Not now</button></div><p class="fact-note" id="fact-note"></p></div></dialog>
 <dialog id="article-dialog" aria-labelledby="article-title"><div class="dialog-bar"><span class="eyebrow">Down the rabbit hole</span><div class="dialog-bar-actions"><button type="button" class="icon-button" id="article-top" data-start-top hidden aria-label="Back to top of discovery" title="Back to top"><span aria-hidden="true">↑</span></button><button type="button" class="icon-button" id="article-close" aria-label="Close discovery"><span aria-hidden="true">✕</span></button></div></div><div id="article-content" class="dialog-body"></div></dialog>
-<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"><div class="dialog-bar"><span class="eyebrow">Make yourself comfortable</span><button type="button" class="icon-button" id="settings-close" aria-label="Close settings"><span aria-hidden="true">✕</span></button></div><div class="dialog-body"><h2 id="settings-title">Your way to wander.</h2><p class="settings-intro">Adjust WonderBrain to suit you. Every activity works with a keyboard, without a time limit.</p><div class="setting-row"><label for="theme">Appearance</label><select id="theme"><option value="system">Use device setting</option><option value="light">Light</option><option value="dark">Dark</option></select></div><div class="setting-row"><label for="text-size">Text size</label><select id="text-size"><option value="standard">Standard</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="contrast">Higher contrast<small>Stronger text and borders.</small></label><input id="contrast" type="checkbox"></div><div class="setting-row"><label for="spacing">Roomier reading<small>More space between lines and words.</small></label><input id="spacing" type="checkbox"></div><div class="setting-row"><label for="motion">Reduce motion<small>Your device's reduced motion preference is also respected.</small></label><input id="motion" type="checkbox"></div><div class="setting-row" data-speech-setting><label for="read-voice">Read-aloud voice<small>Used by Listen on discoveries.</small></label><select id="read-voice"><option value="auto">Device default</option></select></div><div class="setting-row" data-speech-setting><label for="read-rate">Reading speed<small>How fast WonderBrain reads aloud.</small></label><select id="read-rate"><option value="0.8">Slower</option><option value="1">Normal</option><option value="1.25">Faster</option><option value="1.5">Fastest</option></select></div><div class="setting-row" data-notify-setting><label for="daily-notify">Daily fact notifications<small>Show today’s fact as a phone or computer notification. Your browser must allow notifications.</small></label><input id="daily-notify" type="checkbox"></div><p class="backup-status" id="notify-status" role="status"></p><div class="setting-row backup-row"><div><span class="setting-title">Backup</span><small>Save your saved topics, explored topics, path progress, game results, reading places, and display, read-aloud, and notification settings to a file. Restore them on this device or another one.</small></div><div class="backup-actions"><button type="button" class="button secondary small" id="backup-export">Export my progress</button><button type="button" class="button secondary small" id="backup-import">Import backup</button><input type="file" id="backup-file" accept=".json,application/json" hidden></div></div><p class="backup-status" id="backup-status" role="status"></p><p class="backup-last" id="backup-last"></p><p class="storage-status">Use Tab to move, Enter or Space to activate buttons, and Escape to close a dialog. Settings save on this device when browser storage is available.</p></div></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"><div class="dialog-bar"><span class="eyebrow">Make yourself comfortable</span><button type="button" class="icon-button" id="settings-close" aria-label="Close settings"><span aria-hidden="true">✕</span></button></div><div class="dialog-body"><h2 id="settings-title">Your way to wander.</h2><p class="settings-intro">Adjust WonderBrain to suit you. Every activity works with a keyboard, without a time limit.</p><div class="setting-row"><label for="theme">Appearance</label><select id="theme"><option value="system">Use device setting</option><option value="light">Light</option><option value="dark">Dark</option></select></div><div class="setting-row"><label for="text-size">Text size</label><select id="text-size"><option value="standard">Standard</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="contrast">Higher contrast<small>Stronger text and borders.</small></label><input id="contrast" type="checkbox"></div><div class="setting-row"><label for="spacing">Roomier reading<small>More space between lines and words.</small></label><input id="spacing" type="checkbox"></div><div class="setting-row"><label for="motion">Reduce motion<small>Your device's reduced motion preference is also respected.</small></label><input id="motion" type="checkbox"></div><div class="setting-row" data-speech-setting><label for="read-voice">Read-aloud voice<small>Used by Listen on discoveries.</small></label><select id="read-voice"><option value="auto">Device default</option></select></div><div class="setting-row" data-speech-setting><label for="read-rate">Reading speed<small>How fast WonderBrain reads aloud.</small></label><select id="read-rate"><option value="0.8">Slower</option><option value="1">Normal</option><option value="1.25">Faster</option><option value="1.5">Fastest</option></select></div><div class="setting-row" data-notify-setting><label for="daily-notify">Daily fact notifications<small>Show today’s fact as a phone or computer notification. Your browser must allow notifications.</small></label><input id="daily-notify" type="checkbox"></div><p class="backup-status" id="notify-status" role="status"></p><div class="setting-row backup-row"><div><span class="setting-title">Backup</span><small>Save your saved topics, explored topics, path progress, game results, reading places, and display, read-aloud, and notification settings to a file or share them as text. Restore them on this device or another one with the file or by pasting the text.</small></div><div class="backup-actions"><button type="button" class="button secondary small" id="backup-export">Export my progress</button><button type="button" class="button secondary small" id="backup-import">Import backup</button><button type="button" class="button secondary small" id="backup-share">Share backup</button><button type="button" class="button secondary small" id="backup-transfer">Transfer progress</button><input type="file" id="backup-file" accept=".json,application/json" hidden></div></div><p class="backup-status" id="backup-status" role="status"></p><p class="backup-last" id="backup-last"></p><p class="storage-status">Use Tab to move, Enter or Space to activate buttons, and Escape to close a dialog. Settings save on this device when browser storage is available.</p></div></dialog>
+<dialog id="transfer-dialog" class="settings transfer-dialog" aria-labelledby="transfer-title"><div class="dialog-bar"><span class="eyebrow">No account needed</span><button type="button" class="icon-button" id="transfer-close" aria-label="Close transfer"><span aria-hidden="true">✕</span></button></div><div class="dialog-body"><h2 id="transfer-title">Transfer your progress.</h2><p class="settings-intro">Move progress between phones, browsers, or the installed app. Share or copy the backup text from this device, send it to the other device, then paste it there and restore. Nothing is sent to a server.</p><section class="transfer-step" aria-labelledby="transfer-out-title"><h3 id="transfer-out-title">1. From this device</h3><p>Share or copy this backup text and send it to your other device.</p><label class="sr-only" for="transfer-out">Backup text from this device</label><textarea id="transfer-out" rows="4" readonly></textarea><div class="backup-actions"><button type="button" class="button small" id="transfer-share" hidden>Share backup text</button><button type="button" class="button secondary small" id="transfer-copy">Copy backup text</button></div></section><section class="transfer-step" aria-labelledby="transfer-in-title"><h3 id="transfer-in-title">2. On the other device</h3><p>Open Settings, choose Transfer progress, paste the text here, then choose Restore progress.</p><label class="sr-only" for="transfer-in">Pasted backup text</label><textarea id="transfer-in" rows="4" placeholder="Paste your backup text here"></textarea><div class="backup-actions"><button type="button" class="button small" id="transfer-restore">Restore progress</button></div></section><p class="backup-status" id="transfer-status" role="status"></p></div></dialog>
 <dialog id="install-dialog" class="install-dialog" aria-labelledby="install-title"><div class="dialog-bar"><span class="eyebrow">A home for your curiosity</span><button type="button" id="install-close" class="icon-button" aria-label="Close installation help"><span aria-hidden="true">✕</span></button></div><div class="dialog-body"><div class="install-brand"><img src="./icons/icon-192.png" width="72" height="72" alt=""><div><p class="eyebrow">Take WonderBrain with you</p><h2 id="install-title">Install WonderBrain.</h2></div></div><p>Add WonderBrain to your home screen. It opens like an app and works offline.</p><p id="offline-state" class="install-state" role="status" aria-live="polite">Preparing offline access…</p><button type="button" id="install-confirm" class="button" hidden>Install WonderBrain <span aria-hidden="true">↗</span></button><p id="install-result" class="install-result" role="status" aria-live="polite" hidden></p><section class="install-help" aria-labelledby="install-steps-title"><div class="install-help-title"><h3 id="install-steps-title">Add to your Home screen</h3><span id="install-device-note" class="install-device-note" hidden></span></div><div class="install-tabs" role="group" aria-label="Choose your phone"><button type="button" class="install-tab" data-install-platform="ios" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 5h3"/></svg>iPhone / iPad</button><button type="button" class="install-tab" data-install-platform="android" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg>Android</button></div><div class="install-panel" data-install-panel="ios"><ol class="install-steps-list" role="list"><li>Open this page in <strong>Safari</strong>. If you are in another app, copy the link into Safari first.</li><li>Tap the <strong>Share</strong> button (the square with an up arrow).</li><li>Scroll down and tap <strong>Add to Home Screen</strong>.</li><li>Turn on <strong>Open as Web App</strong> if you see it, then tap <strong>Add</strong>.</li></ol></div><div class="install-panel" data-install-panel="android" hidden><ol class="install-steps-list" role="list"><li>Open this page in <strong>Chrome</strong>. If you are in another app, copy the link into Chrome first.</li><li>Tap the <strong>⋮</strong> menu in the top corner.</li><li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>Tap <strong>Install</strong> if asked, then <strong>Add</strong>. If you already have an old shortcut with the Chrome badge, remove it after the new app appears.</li></ol></div></section><p class="install-hint">Installation steps depend on your browser and phone. The app cannot add the icon for you; you must confirm the final step in Safari or Chrome.</p></div></dialog>
 <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 <script>
@@ -2508,6 +2517,7 @@ let copyResetTimer;
 const articleDialog = $('#article-dialog');
 const settingsDialog = $('#settings-dialog');
 const factDialog = $('#fact-dialog');
+const transferDialog = $('#transfer-dialog');
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 const bookmarkIcon = '<svg width="15" height="18" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 2h12v18l-6-4-6 4z"/></svg>';
 const copyIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
@@ -2720,13 +2730,13 @@ function updateBackupUI() {
       const summary = backupSummary();
       const detail = state.backup.lastExport ? `Your last backup was on ${formatBackupDate(state.backup.lastExport)}.` : 'You have not exported a backup yet.';
       const progressLine = summary ? `Your progress on this device: ${summary}. It lives only in this browser. ` : 'Your progress lives only in this browser. ';
-      $('#backup-reminder-text').textContent = `${progressLine}${detail} Export a backup file to keep your saved progress, path places, and game results safe. It stays on your device, and no account is needed.`;
+      $('#backup-reminder-text').textContent = `${progressLine}${detail} Export a backup file or share the backup text to keep your saved progress, path places, and game results safe. It stays on your device, and no account is needed.`;
     }
   }
   const last = $('#backup-last');
   if (last) {
     const dateText = state.backup.lastExport ? formatBackupDate(state.backup.lastExport) : '';
-    last.textContent = dateText ? `Last backup on this device: ${dateText}.` : 'No backup exported on this device yet.';
+    last.textContent = dateText ? `Last backup on this device: ${dateText}.` : 'No backup made on this device yet.';
   }
 }
 function notificationSupported() {
@@ -2895,10 +2905,68 @@ async function disableDailyFactNotifications() {
   await unregisterDailyNotificationSync();
   await deleteDailyFactData();
 }
-function setBackupStatus(message, error = false) {
-  const status = $('#backup-status');
+function setStatusMessage(id, message, error = false) {
+  const status = $('#' + id);
+  if (!status) return;
   status.textContent = message;
   status.dataset.kind = error ? 'error' : '';
+}
+function setBackupStatus(message, error = false) { setStatusMessage('backup-status', message, error); }
+function setTransferStatus(message, error = false) { setStatusMessage('transfer-status', message, error); }
+function backupContentsSummary() {
+  const readCount = state.read.length;
+  return `${state.saved.length} saved and ${readCount} explored ${readCount === 1 ? 'discovery' : 'discoveries'}, plus display, read-aloud, and notification settings, game results, reading places, path progress, and today’s goal.`;
+}
+function buildBackupText() {
+  const backup = {app: 'WonderBrain', format: BACKUP_FORMAT, exportedAt: new Date().toISOString(), saved: [...state.saved], read: [...state.read], lastId: state.lastId, settings: {...state.settings}, games: {best: {...state.games.best}, missed: {quiz: [...state.games.missed.quiz], sindarin: [...state.games.missed.sindarin]}}, positions: {...state.positions}, daily: {...ensureDaily()}, backup: {...state.backup}, paths: pathBackupData()};
+  return JSON.stringify(backup);
+}
+function markBackupMade() {
+  state.backup.lastExport = new Date().toISOString();
+  state.backup.snoozedUntil = null;
+  if (!state.backup.since) state.backup.since = localDayKey();
+  persist();
+}
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+  } catch {}
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '0';
+    area.style.left = '-9999px';
+    document.body.append(area);
+    area.focus();
+    area.select();
+    area.setSelectionRange(0, text.length);
+    const copied = document.execCommand('copy');
+    area.remove();
+    return copied;
+  } catch { return false; }
+}
+async function shareBackupText(statusId, existingText) {
+  const text = existingText || buildBackupText();
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share({title: 'WonderBrain progress backup', text});
+      markBackupMade();
+      setStatusMessage(statusId, `Backup shared with ${backupContentsSummary()}`);
+      announce('Backup shared.');
+      return;
+    } catch (error) {
+      if (error && error.name === 'AbortError') { setStatusMessage(statusId, 'Sharing cancelled. Nothing was changed.'); return; }
+    }
+  }
+  if (await copyText(text)) {
+    markBackupMade();
+    setStatusMessage(statusId, `Backup text copied with ${backupContentsSummary()} Send it to your other device and paste it there.`);
+    announce('Backup text copied.');
+  } else {
+    setStatusMessage(statusId, 'Could not share or copy the backup text. Open Transfer progress to copy it by hand.', true);
+  }
 }
 function backupDate(date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
@@ -2915,13 +2983,9 @@ function exportBackup() {
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
-    state.backup.lastExport = now.toISOString();
-    state.backup.snoozedUntil = null;
-    if (!state.backup.since) state.backup.since = localDayKey();
-    persist();
+    markBackupMade();
     announce('Backup file created.');
-    const readCount = state.read.length;
-    setBackupStatus(`Backup file created with ${state.saved.length} saved and ${readCount} explored ${readCount === 1 ? 'discovery' : 'discoveries'}, plus game results, reading places, path progress, and display, read-aloud, and notification settings.`);
+    setBackupStatus(`Backup file created with ${backupContentsSummary()}`);
   } catch {
     setBackupStatus('Could not create the backup file. Try again. Nothing was changed.', true);
   }
@@ -2956,18 +3020,18 @@ function parseBackup(raw) {
   const paths = normalizePaths(raw.paths);
   return {saved, read, lastId, settings, games, positions, daily, paths, backup: normalizeBackupMeta(raw.backup)};
 }
-async function handleBackupFile(file) {
-  if (!file) return;
-  if (file.size > BACKUP_LIMIT_BYTES) { setBackupStatus('That file is too large to be a WonderBrain backup. Nothing was changed.', true); return; }
-  let text;
-  try { text = await file.text(); } catch { setBackupStatus('Could not read that file. Nothing was changed.', true); return; }
+function parseBackupText(text) {
+  const untouched = ' Nothing was changed.';
+  if (typeof text !== 'string' || !text.trim()) return {error: 'Paste a WonderBrain backup text first.' + untouched};
+  if (new Blob([text]).size > BACKUP_LIMIT_BYTES) return {error: 'That backup text is too large to be a WonderBrain backup.' + untouched};
   let raw;
-  try { raw = JSON.parse(text); } catch { setBackupStatus('That file is not valid backup data. Choose a WonderBrain backup file. Nothing was changed.', true); return; }
-  const imported = parseBackup(raw);
-  if (imported.error) { setBackupStatus(imported.error, true); return; }
+  try { raw = JSON.parse(text); } catch { return {error: 'That text is not valid backup data. Paste a WonderBrain backup or transfer text.' + untouched}; }
+  return parseBackup(raw);
+}
+function restoreImportedBackup(imported) {
   if (state.saved.length + state.read.length > 0) {
     const proceed = window.confirm(`Replace your current progress (${state.saved.length} saved, ${state.read.length} explored) with this backup (${imported.saved.length} saved, ${imported.read.length} explored)?`);
-    if (!proceed) { setBackupStatus('Import cancelled. Nothing was changed.'); return; }
+    if (!proceed) return false;
   }
   state.saved = imported.saved;
   state.read = imported.read;
@@ -2985,8 +3049,41 @@ async function handleBackupFile(file) {
   if (currentView === 'games') mountGames($('#games-root'));
   if (currentView === 'paths') renderPaths();
   syncDailyNotificationState();
+  return true;
+}
+function restoreSummary() {
   const readCount = state.read.length;
-  setBackupStatus(`Backup restored: ${state.saved.length} saved and ${readCount} explored ${readCount === 1 ? 'discovery' : 'discoveries'}, plus display, read-aloud, and notification settings, game results, reading places, and path progress.${storageAvailable ? '' : ' Browser storage is unavailable, so this may last only for this visit.'}`);
+  return `Backup restored: ${state.saved.length} saved and ${readCount} explored ${readCount === 1 ? 'discovery' : 'discoveries'}, plus display, read-aloud, and notification settings, game results, reading places, and path progress.${storageAvailable ? '' : ' Browser storage is unavailable, so this may last only for this visit.'}`;
+}
+async function handleBackupFile(file) {
+  if (!file) return;
+  if (file.size > BACKUP_LIMIT_BYTES) { setBackupStatus('That file is too large to be a WonderBrain backup. Nothing was changed.', true); return; }
+  let text;
+  try { text = await file.text(); } catch { setBackupStatus('Could not read that file. Nothing was changed.', true); return; }
+  let raw;
+  try { raw = JSON.parse(text); } catch { setBackupStatus('That file is not valid backup data. Choose a WonderBrain backup file. Nothing was changed.', true); return; }
+  const imported = parseBackup(raw);
+  if (imported.error) { setBackupStatus(imported.error, true); return; }
+  if (!restoreImportedBackup(imported)) { setBackupStatus('Import cancelled. Nothing was changed.'); return; }
+  setBackupStatus(restoreSummary());
+}
+function restoreTransferText() {
+  const imported = parseBackupText($('#transfer-in').value);
+  if (imported.error) { setTransferStatus(imported.error, true); return; }
+  if (!restoreImportedBackup(imported)) { setTransferStatus('Restore cancelled. Nothing was changed.'); return; }
+  $('#transfer-in').value = '';
+  const message = restoreSummary();
+  setTransferStatus(message);
+  setBackupStatus(message);
+  announce('Progress restored from pasted text.');
+}
+function openTransferDialog() {
+  $('#transfer-out').value = buildBackupText();
+  $('#transfer-in').value = '';
+  setTransferStatus('');
+  $('#transfer-share').hidden = typeof navigator.share !== 'function';
+  transferDialog.showModal();
+  $('#transfer-out').focus({preventScroll:true});
 }
 function updateStats() {
   $('#saved-count').textContent = String(state.saved.length);
@@ -3662,13 +3759,26 @@ articleDialog.addEventListener('close', () => maybeShowDailyFact());
 settingsDialog.addEventListener('close', () => maybeShowDailyFact());
 $('#backup-export').addEventListener('click', exportBackup);
 $('#backup-import').addEventListener('click', () => $('#backup-file').click());
+$('#backup-share').addEventListener('click', () => shareBackupText('backup-status'));
+$('#backup-transfer').addEventListener('click', openTransferDialog);
+$('#transfer-close').addEventListener('click', () => transferDialog.close());
+$('#transfer-copy').addEventListener('click', async () => {
+  const text = $('#transfer-out').value || buildBackupText();
+  if (await copyText(text)) {
+    markBackupMade();
+    setTransferStatus(`Backup text copied with ${backupContentsSummary()} Send it to your other device and paste it there.`);
+    announce('Backup text copied.');
+  } else setTransferStatus('Could not copy the backup text. Select the text above and copy it by hand.', true);
+});
+$('#transfer-share').addEventListener('click', () => shareBackupText('transfer-status', $('#transfer-out').value || undefined));
+$('#transfer-restore').addEventListener('click', restoreTransferText);
 $('#backup-file').addEventListener('change', event => {
   event.stopPropagation();
   const file = event.target.files?.[0];
   event.target.value = '';
   handleBackupFile(file);
 });
-for (const dialog of [articleDialog,settingsDialog,factDialog]) dialog.addEventListener('click',event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) { if (dialog === articleDialog) { saveReadingPosition(true); stopSpeech(); } dialog.close(); } } });
+for (const dialog of [articleDialog,settingsDialog,factDialog,transferDialog]) dialog.addEventListener('click',event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) { if (dialog === articleDialog) { saveReadingPosition(true); stopSpeech(); } dialog.close(); } } });
 $('#settings-dialog').addEventListener('change', event => {
   if (event.target?.id === 'daily-notify') return;
   const rate = Number($('#read-rate').value);
@@ -3804,6 +3914,10 @@ window.addEventListener('focus', () => { syncToday(); maybeShowDailyFact(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { syncToday(); maybeShowDailyFact(); } });
 $('#backup-reminder-export').addEventListener('click', () => {
   exportBackup();
+  if ($('#backup-reminder').hidden) { const next = $('#today-open') || $('#hero-title'); next?.focus({preventScroll:true}); }
+});
+$('#backup-reminder-share').addEventListener('click', async () => {
+  await shareBackupText('backup-reminder-status');
   if ($('#backup-reminder').hidden) { const next = $('#today-open') || $('#hero-title'); next?.focus({preventScroll:true}); }
 });
 $('#backup-reminder-snooze').addEventListener('click', () => {
