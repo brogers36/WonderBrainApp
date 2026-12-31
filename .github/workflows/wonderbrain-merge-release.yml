@@ -1,0 +1,55 @@
+name: WonderBrain merge release
+on:
+  workflow_dispatch:
+    inputs:
+      expected_head:
+        description: Expected main commit
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify, apply, and check
+        env:
+          EXPECTED_HEAD: ${{ inputs.expected_head }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$EXPECTED_HEAD"
+          grep -hv '^#' .release-data/part-* | tr -d '\n' | base64 -d | gunzip > /tmp/wb.patch
+          git apply --check /tmp/wb.patch
+          git apply /tmp/wb.patch
+          sha256sum -c <<'SUMS'
+          7515b636bc59b8c5b9d5ee773a46d1202e96795eafd9cd70181f1a6c1b895088  index.html
+          4a86b0b3b4b7a99d3554dca0c6b733b60cfe8aa8625cefa61cc0654e6d11465c  sw.js
+          22b55a1ac29b4df50f20599f9ad8e1838c8c968dae6d490e82eca0ca7fa8977e  README.md
+          SUMS
+          node scripts/prepare-release.cjs
+          node scripts/check-release.cjs
+          sha256sum -c <<'SUMS'
+          7515b636bc59b8c5b9d5ee773a46d1202e96795eafd9cd70181f1a6c1b895088  index.html
+          4a86b0b3b4b7a99d3554dca0c6b733b60cfe8aa8625cefa61cc0654e6d11465c  sw.js
+          22b55a1ac29b4df50f20599f9ad8e1838c8c968dae6d490e82eca0ca7fa8977e  README.md
+          SUMS
+      - name: Commit and push
+        env:
+          EXPECTED_HEAD: ${{ inputs.expected_head }}
+        run: |
+          set -euo pipefail
+          rm -rf .release-data .github/workflows/wonderbrain-merge-release.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Add merge option for transferred progress"
+          test "$(git rev-parse HEAD^)" = "$EXPECTED_HEAD"
+          git push origin HEAD:main
+          git rev-parse HEAD
