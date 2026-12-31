@@ -2,7 +2,7 @@
    Run node scripts/prepare-release.cjs after changing the published app files. */
 'use strict';
 
-const VERSION = 'v3.1-389c2aa2c0b91a7111e266f7beacee1541cc5095087ee80922a81a55b2c006ed';
+const VERSION = 'v3.1-0a6207d7dcbb134d89cdba7ab27d5bc0c06635ddb886b30c75ecc89609094ee2';
 const SCOPE = new URL(self.registration.scope);
 const CACHE_PREFIX = `wonderbrain:${encodeURIComponent(SCOPE.href)}:`;
 const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`;
